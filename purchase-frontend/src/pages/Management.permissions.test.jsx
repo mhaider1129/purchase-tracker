@@ -82,12 +82,15 @@ test("saves direct grants only, with review version and required reason", async 
   });
   fireEvent.click(save);
   await waitFor(() =>
-    expect(api.put).toHaveBeenCalledWith("/permissions/users/12", {
-      contract_version: 2,
-      direct_permissions: [],
-      expected_version: view.version,
-      reason: "Review direct grant allocation",
-    }),
+    expect(api.put).toHaveBeenCalledWith(
+      "/permissions/users/12/direct-grants",
+      {
+        contract_version: 2,
+        direct_permissions: [],
+        expected_version: view.version,
+        reason: "Review direct grant allocation",
+      },
+    ),
   );
 });
 test("old backend response cannot enable editing or write effective permission arrays", async () => {
@@ -129,4 +132,35 @@ test("stale write failure disables further saves until fresh review", async () =
   expect(
     screen.getByRole("button", { name: "Save permissions" }),
   ).toBeDisabled();
+});
+
+test("Management exposes the actual Access administrators configuration tab", async () => {
+  const fallback = api.get.getMockImplementation();
+  api.get.mockImplementation((path, ...args) =>
+    path === "/permissions/administration"
+      ? Promise.resolve({
+          data: {
+            installed: false,
+            user_id: 7,
+            institute_id: 10,
+            can_configure: false,
+            schema_patch:
+              "sql/operator-configuration/permission-administration-schema.sql",
+            bootstrap_patch:
+              "sql/operator-configuration/permission-administration-bootstrap.sql",
+          },
+        })
+      : fallback(path, ...args),
+  );
+  render(<Management />);
+  fireEvent.click(
+    await screen.findByRole("button", {
+      name: "Access administrators",
+      exact: true,
+    }),
+  );
+  await screen.findByText(
+    "sql/operator-configuration/permission-administration-schema.sql",
+  );
+  expect(api.get).toHaveBeenCalledWith("/permissions/administration");
 });
