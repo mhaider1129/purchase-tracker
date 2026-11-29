@@ -1,5 +1,5 @@
 {
-  "status": "PROPOSAL_ONLY_APPROVAL_REQUIRED",
+  "status": "AUTHORIZED_REFRESH_APPLIED_2026_11_29",
   "changedSources": [
     {
       "path": "controllers/requests/procurementItemEventsController.js",
@@ -30,5 +30,11 @@
   ],
   "permittedBundleChanges": "Source aggregate digest and new release reference only; SQL body comparison must pass before applying",
   "historicalSQLChanges": false,
-  "databaseExecutionAuthorized": false
+  "databaseExecutionAuthorized": false,
+  "oldBundleReleaseRef": "wici-priority-queue-2026-11-27-r1",
+  "oldBundleSha256": "e2d36085084522e6c9714e22d99907ee75a5da989a86834ba59b578d6f706b71",
+  "newBundleSha256": "0511865c2a5f161ae0d2b8c1011f684c5c3bb3a3aee6a1ab4101f957c0056145",
+  "verifiedUnchangedArtifacts": 104,
+  "bundleComparison": "Byte-identical after only source digest and release reference substitutions",
+  "governanceFindings": []
 }
