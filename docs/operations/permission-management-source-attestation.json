@@ -1,0 +1,40 @@
+{
+  "status": "AUTHORIZED_SOURCE_ATTESTATION_REFRESH_APPLIED",
+  "oldApplicationDigest": "4b5ed6c3f20c2d4e912a7c5e8bd95fca4eea9eb16b56e06928915e8fcd870c2d",
+  "newApplicationDigest": "23c51ac70586f35436641152fddfe5f51692c03978012d13ab5bd8d1525da256",
+  "releaseRef": "wici-permission-administration-2026-11-30-r1",
+  "sources": [
+    {
+      "path": "controllers/permissionsController.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "b090397e85c2ce741c8d9d98ac4ffda6a68bf8450ebf3bd8d5d67c7ed9016c26",
+      "newSha256": "39fbcea2ac43a2cb9454d068cfd6c884f9af1aeb5d0f450f65398a6deebd6a29"
+    },
+    {
+      "path": "config/permissionAdministrationPolicy.json",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT",
+      "oldSha256": null,
+      "newSha256": "5b5e4e46290af07c47ffadc315165b4cf3d7ac8db52e21b579f00dbb1b993dfe"
+    },
+    {
+      "path": "services/permissionAdministrationService.js",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT",
+      "oldSha256": null,
+      "newSha256": "fb6eb5b6d185dd22e8f64bf2b745562edb36203c00667cb7274fd75c207d0f52"
+    }
+  ],
+  "protectedFiles": [
+    "purchase-backend/database/releases/migration-inventory.json",
+    "purchase-backend/sql/operator-recovery/wici-production-recovery.sql",
+    "purchase-backend/tests/wiciRecoveryProfiles.test.js"
+  ],
+  "historicalSqlChanges": false,
+  "permittedBundleChanges": "Source aggregate and new release reference only; exact normalized byte comparison required",
+  "sqlExecutionAuthorized": false,
+  "authorization": "Owner explicitly approved the exact PR122 three-source refresh after reviewing the scope.",
+  "oldBundleSha256": "bd9faf414e0db80e1eacb3f684cbc1e90d77f6d0248e3548335a80df6127000f",
+  "newBundleSha256": "b1c8e8836d3f38a46f9a542e51b2d69d2a33ad5ce1724980c211ec3c44c823e9",
+  "normalizedBundleIdentical": true,
+  "unchangedOtherArtifacts": 104,
+  "remainingFindings": 0
+}

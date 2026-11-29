@@ -1011,5 +1011,18 @@
   "This request is closed. Outstanding or unverified fulfillment remains recorded; closure does not confirm delivery.": "هذا الطلب مغلق. تبقى التلبية غير المكتملة أو غير الموثقة مسجلة؛ ولا يؤكد الإغلاق التسليم.",
   "Closed with outstanding or unverified fulfillment": "مغلق مع تلبية غير مكتملة أو غير موثقة",
   "This request has governed sourcing or fulfillment records. Use its existing receipt, issue and completion workflow.": "هذا الطلب مرتبط بسجلات توريد أو تلبية محكومة. استخدم مسار الاستلام والصرف والإكمال الحالي.",
-  "One or more item decisions are not final. Review pending and partial items before closing procurement.": "قرار مادة أو أكثر غير نهائي. راجع المواد المعلقة والجزئية قبل إغلاق الشراء."
+  "One or more item decisions are not final. Review pending and partial items before closing procurement.": "قرار مادة أو أكثر غير نهائي. راجع المواد المعلقة والجزئية قبل إغلاق الشراء.",
+  "Direct grant": "منح مباشر",
+  "Effective access": "الصلاحية الفعلية",
+  "Inherited from role": "موروثة من الدور",
+  "Removing a direct grant does not remove role-inherited access.": "إزالة المنح المباشر لا تلغي الصلاحية الموروثة من الدور.",
+  "Implicit administrator access; not an individual grant.": "صلاحية مسؤول ضمنية وليست منحاً فردياً.",
+  "Read only: outside your delegated editing authority.": "للقراءة فقط: خارج صلاحية التعديل المفوضة لك.",
+  "Checkboxes edit direct grants only. Role-inherited access remains visible separately.": "تعدل مربعات الاختيار المنح المباشر فقط وتظهر صلاحيات الأدوار الموروثة بشكل منفصل.",
+  "This permission editor is read only. A reviewed administrator delegation is required; self and administrator accounts are protected.": "محرر الصلاحيات للقراءة فقط. يتطلب تفويضاً إدارياً معتمداً؛ حسابك وحسابات المسؤولين محمية.",
+  "Reason for access change": "سبب تغيير الصلاحيات",
+  "Refresh access": "تحديث الصلاحيات",
+  "Effective access after save": "الصلاحية الفعلية بعد الحفظ",
+  "Enter 10 to 2000 characters before saving.": "أدخل من 10 إلى 2000 حرف قبل الحفظ.",
+  "Review the projected access. Changes take effect only after saving succeeds.": "راجع الصلاحيات المتوقعة. لا تسري التغييرات إلا بعد نجاح الحفظ."
 }

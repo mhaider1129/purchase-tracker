@@ -1,9 +1,10 @@
+import DirectPermissionChoice from '../components/DirectPermissionChoice';
 import useUiTranslation from "../utils/useUiTranslation";
 import ProcurementIdentitySettings from '../components/itemMaster/ProcurementIdentitySettings';
 import MaintenanceApprovalReportingSettings from '../components/MaintenanceApprovalReportingSettings';
 import TechnicalReviewSettings from '../components/TechnicalReviewSettings';
 import SurgicalConsignmentSettings from '../components/SurgicalConsignmentSettings';
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import api from '../api/axios';
 import { useAuth } from '../hooks/useAuth';
 import { useAccessControl } from '../hooks/useAccessControl';
@@ -322,6 +323,9 @@ const Management = () => {
   const [inlinePermissionsEditorOpen, setInlinePermissionsEditorOpen] = useState(false);
   const [selectedUserPermissions, setSelectedUserPermissions] = useState([]);
   const [savingPermissions, setSavingPermissions] = useState(false);
+  const [permissionBreakdown, setPermissionBreakdown] = useState(null);
+  const [permissionChangeReason, setPermissionChangeReason] = useState('');
+  const permissionLoadSequence = useRef(0);
   const [editingAccessKey, setEditingAccessKey] = useState('');
   const [editingAccessPermissions, setEditingAccessPermissions] = useState([]);
   const [editingAccessRequireAll, setEditingAccessRequireAll] = useState(false);
@@ -846,15 +850,22 @@ const Management = () => {
     setPermissionsLoading(true);
     setPermissionsError('');
     setPermissionsSuccess('');
+    setPermissionBreakdown(null);
+    setPermissionChangeReason('');
+    const sequence = ++permissionLoadSequence.current;
     try {
       const res = await api.get(`/permissions/users/${userId}`);
-      setSelectedUserPermissions(res.data?.permissions || []);
+      if(sequence!==permissionLoadSequence.current)return;
+      if(res.data?.contract_version!==2 || !Array.isArray(res.data.direct_permissions) || !res.data.version)throw new Error('Permission editor requires the updated backend');
+      setPermissionBreakdown(res.data);
+      setSelectedUserPermissions(res.data.direct_permissions);
     } catch (err) {
+      if(sequence!==permissionLoadSequence.current)return;
       console.error('Failed to load user permissions', err);
       setPermissionsError('Failed to load user permissions.');
       setSelectedUserPermissions([]);
     } finally {
-      setPermissionsLoading(false);
+      if(sequence===permissionLoadSequence.current)setPermissionsLoading(false);
     }
   };
 
@@ -869,19 +880,25 @@ const Management = () => {
   };
 
   const saveUserPermissions = async () => {
-    if (!canManagePermissions || !selectedPermissionUserId) {
+    if (!canManagePermissions || !selectedPermissionUserId || !permissionBreakdown?.can_edit || permissionBreakdown.user_id!==Number(selectedPermissionUserId) || permissionChangeReason.trim().length<10 || permissionChangeReason.trim().length>2000) {
       return;
     }
+    const saveSequence = permissionLoadSequence.current;
     setSavingPermissions(true);
     setPermissionsError('');
     setPermissionsSuccess('');
     try {
-      await api.put(`/permissions/users/${selectedPermissionUserId}`, {
-        permissions: selectedUserPermissions,
+      const result = await api.put(`/permissions/users/${selectedPermissionUserId}`, {
+        contract_version: 2, direct_permissions: selectedUserPermissions, expected_version: permissionBreakdown.version, reason: permissionChangeReason.trim(),
       });
+      if(saveSequence!==permissionLoadSequence.current)return;
+      setPermissionBreakdown(result.data);
+      setSelectedUserPermissions(result.data.direct_permissions || []);
       setPermissionsSuccess('Permissions updated successfully.');
     } catch (err) {
+      if(saveSequence!==permissionLoadSequence.current)return;
       console.error('Failed to update user permissions', err);
+      setPermissionBreakdown(null);
       setPermissionsError(err?.response?.data?.message || 'Failed to update user permissions.');
     } finally {
       setSavingPermissions(false);
@@ -889,7 +906,9 @@ const Management = () => {
   };
 
   const openUserPermissionsEditor = (targetUser) => {
-    if (!canManagePermissions || !targetUser?.id) return;
+    if (!canManagePermissions || savingPermissions || !targetUser?.id) return;
+    permissionLoadSequence.current++;
+    setPermissionBreakdown(null);
     setInlinePermissionsEditorOpen(true);
     setSelectedPermissionUserId(String(targetUser.id));
     fetchUserPermissions(targetUser.id);
@@ -912,38 +931,20 @@ const Management = () => {
     return [selectedPermissionUser, ...matchingPermissionUsers];
   }, [matchingPermissionUsers, selectedPermissionUser]);
 
-  const renderInlineUserPermissionsEditor = () => {
-    if (!canManagePermissions || !inlinePermissionsEditorOpen || !selectedPermissionUserId) return null;
+  const renderInlineUserPermissionsEditor = (standalone = false) => {
+    if (!canManagePermissions || (!standalone && !inlinePermissionsEditorOpen) || !selectedPermissionUserId) return null;
 
-    const urgentPermission = availablePermissions.find(
+    const visiblePermissions = availablePermissions.filter(p=>matchesManagementSearch(p.name,p.description,p.code));
+    const urgentPermission = visiblePermissions.find(
       (permission) => permission.code === 'requests.mark-urgent-on-submit',
     );
-    const remainingPermissions = availablePermissions.filter(
+    const remainingPermissions = visiblePermissions.filter(
       (permission) => permission.code !== 'requests.mark-urgent-on-submit',
     );
 
-    const renderPermissionCheckbox = (permission, extraClassName = '') => {
-      const checked = selectedUserPermissions.includes(permission.code);
-      return (
-        <label
-          key={permission.code}
-          className={`flex cursor-pointer items-start gap-3 rounded border border-gray-200 bg-gray-50 p-3 hover:border-blue-300 ${extraClassName}`}
-        >
-          <input
-            type="checkbox"
-            className="mt-1 h-4 w-4"
-            checked={checked}
-            onChange={() => togglePermissionForUser(permission.code)}
-            disabled={permissionsLoading || savingPermissions}
-          />
-          <div>
-            <div className="text-sm font-semibold text-gray-800">{permission.name}</div>
-            <p className="text-xs text-gray-600">{permission.description}</p>
-            <p className="text-xs text-gray-400">Code: {permission.code}</p>
-          </div>
-        </label>
-      );
-    };
+    const renderPermissionCheckbox = (permission, extraClassName = '') => <DirectPermissionChoice
+      key={permission.code} permission={permission} selected={selectedUserPermissions.includes(permission.code)}
+      breakdown={permissionBreakdown} disabled={permissionsLoading || savingPermissions} onToggle={togglePermissionForUser} className={extraClassName} />;
 
     return (
       <div className="mb-4 rounded border border-blue-200 bg-blue-50 p-4 shadow-sm">
@@ -960,6 +961,7 @@ const Management = () => {
             type="button"
             className="text-sm font-semibold text-blue-700 hover:underline"
             onClick={() => setInlinePermissionsEditorOpen(false)}
+            hidden={standalone}
           >
             Close
           </button>
@@ -1001,12 +1003,20 @@ const Management = () => {
           </>
         )}
 
+        <p className="mt-3 text-sm">{uiText('Checkboxes edit direct grants only. Role-inherited access remains visible separately.')}</p>
+        {!permissionBreakdown?.can_edit ? <p role="status" className="text-sm text-amber-800">{uiText('This permission editor is read only. A reviewed administrator delegation is required; self and administrator accounts are protected.')}</p> : null}
+        <label className="mt-3 block text-sm">{uiText('Reason for access change')}
+          <textarea value={permissionChangeReason} onChange={e=>setPermissionChangeReason(e.target.value)} maxLength={2000} disabled={!permissionBreakdown?.can_edit || savingPermissions} className="block w-full rounded border p-2" />
+        </label>
+        <p className="text-xs text-gray-600">{uiText('Enter 10 to 2000 characters before saving.')}</p>
+        <p className="text-xs text-gray-600">{uiText('Review the projected access. Changes take effect only after saving succeeds.')}</p>
+        <button type="button" disabled={savingPermissions} onClick={()=>fetchUserPermissions(selectedPermissionUserId)} className="mt-2 text-sm text-blue-700">{uiText('Refresh access')}</button>
         <div className="mt-4 flex justify-end">
           <button
             onClick={saveUserPermissions}
-            disabled={savingPermissions || permissionsLoading || !selectedPermissionUserId}
+            disabled={savingPermissions || permissionsLoading || !permissionBreakdown?.can_edit || permissionBreakdown.user_id!==Number(selectedPermissionUserId) || permissionChangeReason.trim().length<10}
             className={`rounded px-4 py-2 text-white ${
-              savingPermissions || permissionsLoading || !selectedPermissionUserId
+              savingPermissions || permissionsLoading || !permissionBreakdown?.can_edit || permissionBreakdown.user_id!==Number(selectedPermissionUserId) || permissionChangeReason.trim().length<10
                 ? 'bg-gray-400'
                 : 'bg-blue-600 hover:bg-blue-700'
             }`}
@@ -3011,8 +3021,7 @@ const Management = () => {
       );
     }
 
-    const filteredPermissions = availablePermissions.filter((permission) =>
-      matchesManagementSearch(permission.name, permission.description, permission.code));
+
 
     return (
       <div className="space-y-4">
@@ -3040,8 +3049,9 @@ const Management = () => {
             <select
               className="mt-1 w-full rounded border border-gray-300 p-2"
               value={selectedPermissionUserId}
+              disabled={savingPermissions}
               onChange={(e) => {
-                setSelectedPermissionUserId(e.target.value);
+                permissionLoadSequence.current++; setPermissionBreakdown(null); setSelectedPermissionUserId(e.target.value);
                 setPermissionUserSearch('');
               }}
             >
@@ -3070,60 +3080,7 @@ const Management = () => {
             )}
           </div>
         </div>
-        <div className="rounded border border-gray-200 bg-white p-4 shadow-sm">
-          {permissionsLoading ? (
-            <p>Loading permissions...</p>
-          ) : !selectedPermissionUserId ? (
-            <p className="text-sm text-gray-600">
-              Select a user to view and update their permissions.
-            </p>
-          ) : availablePermissions.length === 0 ? (
-            <p className="text-sm text-gray-600">No permissions available.</p>
-          ) : filteredPermissions.length === 0 ? (
-            <p className="text-sm text-gray-600">
-              No permissions match “{managementSearch.trim()}”.
-            </p>
-          ) : (
-            <div className="grid gap-3 md:grid-cols-2">
-              {filteredPermissions.map((permission) => {
-                const checked = selectedUserPermissions.includes(permission.code);
-                return (
-                  <label
-                    key={permission.code}
-                    className="flex cursor-pointer items-start gap-3 rounded border border-gray-200 bg-gray-50 p-3 hover:border-blue-300"
-                  >
-                    <input
-                      type="checkbox"
-                      className="mt-1 h-4 w-4"
-                      checked={checked}
-                      onChange={() => togglePermissionForUser(permission.code)}
-                    />
-                    <div>
-                      <div className="text-sm font-semibold text-gray-800">
-                        {permission.name}
-                      </div>
-                      <p className="text-xs text-gray-600">{permission.description}</p>
-                      <p className="text-xs text-gray-400">Code: {permission.code}</p>
-                    </div>
-                  </label>
-                );
-              })}
-            </div>
-          )}
-        </div>
-        <div className="flex justify-end">
-          <button
-            onClick={saveUserPermissions}
-            disabled={savingPermissions || !selectedPermissionUserId}
-            className={`rounded px-4 py-2 text-white ${
-              savingPermissions || !selectedPermissionUserId
-                ? 'bg-gray-400'
-                : 'bg-blue-600 hover:bg-blue-700'
-            }`}
-          >
-            {savingPermissions ? uiText("Saving...") : 'Save permissions'}
-          </button>
-        </div>
+        {renderInlineUserPermissionsEditor(true)}
       </div>
     );
   };

@@ -1011,5 +1011,18 @@
   "This request is closed. Outstanding or unverified fulfillment remains recorded; closure does not confirm delivery.": "This request is closed. Outstanding or unverified fulfillment remains recorded; closure does not confirm delivery.",
   "Closed with outstanding or unverified fulfillment": "Closed with outstanding or unverified fulfillment",
   "This request has governed sourcing or fulfillment records. Use its existing receipt, issue and completion workflow.": "This request has governed sourcing or fulfillment records. Use its existing receipt, issue and completion workflow.",
-  "One or more item decisions are not final. Review pending and partial items before closing procurement.": "One or more item decisions are not final. Review pending and partial items before closing procurement."
+  "One or more item decisions are not final. Review pending and partial items before closing procurement.": "One or more item decisions are not final. Review pending and partial items before closing procurement.",
+  "Direct grant": "Direct grant",
+  "Effective access": "Effective access",
+  "Inherited from role": "Inherited from role",
+  "Removing a direct grant does not remove role-inherited access.": "Removing a direct grant does not remove role-inherited access.",
+  "Implicit administrator access; not an individual grant.": "Implicit administrator access; not an individual grant.",
+  "Read only: outside your delegated editing authority.": "Read only: outside your delegated editing authority.",
+  "Checkboxes edit direct grants only. Role-inherited access remains visible separately.": "Checkboxes edit direct grants only. Role-inherited access remains visible separately.",
+  "This permission editor is read only. A reviewed administrator delegation is required; self and administrator accounts are protected.": "This permission editor is read only. A reviewed administrator delegation is required; self and administrator accounts are protected.",
+  "Reason for access change": "Reason for access change",
+  "Refresh access": "Refresh access",
+  "Effective access after save": "Effective access after save",
+  "Enter 10 to 2000 characters before saving.": "Enter 10 to 2000 characters before saving.",
+  "Review the projected access. Changes take effect only after saving succeeds.": "Review the projected access. Changes take effect only after saving succeeds."
 }
