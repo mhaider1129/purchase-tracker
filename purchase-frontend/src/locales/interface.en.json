@@ -996,5 +996,20 @@
   "Required approvals must be completed before request completion.": "Required approvals must be completed before request completion.",
   "A pending technical inspection must be resolved before request completion.": "A pending technical inspection must be resolved before request completion.",
   "Completion evidence is inconsistent or incomplete and requires review.": "Completion evidence is inconsistent or incomplete and requires review.",
-  "Fully purchasing the items does not complete delivery. Record accepted receipt or verified warehouse issue before completing this request.": "Fully purchasing the items does not complete delivery. Record accepted receipt or verified warehouse issue before completing this request."
+  "Fully purchasing the items does not complete delivery. Record accepted receipt or verified warehouse issue before completing this request.": "Fully purchasing the items does not complete delivery. Record accepted receipt or verified warehouse issue before completing this request.",
+  "Close with exceptions": "Close with exceptions",
+  "Close this request with exceptions? This does not confirm delivery or settle financial obligations. Review the final decisions and enter a reason (10 to 2000 characters).": "Close this request with exceptions? This does not confirm delivery or settle financial obligations. Review the final decisions and enter a reason (10 to 2000 characters).",
+  "A closure reason of 10 to 2000 characters is required.": "A closure reason of 10 to 2000 characters is required.",
+  "Closure failed. Refresh and review the current item decisions.": "Closure failed. Refresh and review the current item decisions.",
+  "Final item decisions are recorded. You may close this legacy request with exceptions; outstanding or unverified fulfillment will be preserved.": "Final item decisions are recorded. You may close this legacy request with exceptions; outstanding or unverified fulfillment will be preserved.",
+  "Request closed": "Request closed",
+  "Review recorded closure exceptions and fulfillment evidence": "Review recorded closure exceptions and fulfillment evidence",
+  "Final item decisions recorded": "Final item decisions recorded",
+  "Close with exceptions after reviewing the final item decisions": "Close with exceptions after reviewing the final item decisions",
+  "Procurement closed": "Procurement closed",
+  "Final decisions recorded": "Final decisions recorded",
+  "This request is closed. Outstanding or unverified fulfillment remains recorded; closure does not confirm delivery.": "This request is closed. Outstanding or unverified fulfillment remains recorded; closure does not confirm delivery.",
+  "Closed with outstanding or unverified fulfillment": "Closed with outstanding or unverified fulfillment",
+  "This request has governed sourcing or fulfillment records. Use its existing receipt, issue and completion workflow.": "This request has governed sourcing or fulfillment records. Use its existing receipt, issue and completion workflow.",
+  "One or more item decisions are not final. Review pending and partial items before closing procurement.": "One or more item decisions are not final. Review pending and partial items before closing procurement."
 }

@@ -85,7 +85,9 @@ export default function ProcurementCompletionPanel({
       {completion.legacy_completion_without_fulfillment && (
         <p role="note" className="text-amber-800">
           {text(
-            "The historical completion label is preserved. Current fulfillment evidence is incomplete.",
+            String(completion.stored_status || '').trim().toLowerCase()==='closed'
+              ? 'This request is closed. Outstanding or unverified fulfillment remains recorded; closure does not confirm delivery.'
+              : 'The historical completion label is preserved. Current fulfillment evidence is incomplete.',
           )}
         </p>
       )}

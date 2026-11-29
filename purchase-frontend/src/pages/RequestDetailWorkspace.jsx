@@ -244,6 +244,7 @@ const RequestDetailWorkspace = () => {
 
   const selectedProcurementItem = items.find((item) => String(item.item_id || item.id) === String(procurementForm.item_id));
 
+  const dispositionClosure=workspace?.completion?.final_disposition_closure;
   const completionReadiness = useMemo(() => ({
     canComplete: workspace?.completion?.can_complete === true,
     incompleteItems: (workspace?.completion?.items || []).filter(line => line.eligible && !line.fulfillment_complete),
@@ -259,7 +260,11 @@ const RequestDetailWorkspace = () => {
           ? "A pending technical inspection must be resolved before request completion."
           : workspace.completion.evidence_gap
             ? "Completion evidence is inconsistent or incomplete and requires review."
-            : "Fully purchasing the items does not complete delivery. Record accepted receipt or verified warehouse issue before completing this request.";
+            : dispositionClosure?.code==='GOVERNED_FULFILLMENT_REQUIRED'
+              ? 'This request has governed sourcing or fulfillment records. Use its existing receipt, issue and completion workflow.'
+              : dispositionClosure?.code==='ITEM_DECISIONS_NOT_FINAL'
+                ? 'One or more item decisions are not final. Review pending and partial items before closing procurement.'
+                : "Fully purchasing the items does not complete delivery. Record accepted receipt or verified warehouse issue before completing this request.";
 
   useEffect(() => {
     if (!procurementModalOpen || filteredProcurementItems.length === 0) return;
@@ -337,6 +342,21 @@ const RequestDetailWorkspace = () => {
     try { await api.patch(`/requests/${requestId}/mark-received`, { item_id: line.requested_item_id }); await fetchWorkspace(true); }
     catch (err) { alert(err.response?.data?.message || uiText('Failed to confirm physical receipt.')); }
     finally { setSubmitting(false); }
+  };
+
+  const closeFinalDispositions = async () => {
+    if(!dispositionClosure?.can_close || submitting) return;
+    const summary=dispositionClosure.items.map(item => `${item.item_name}: ${uiText(workflowLabel(item.procurement_status))}; ${item.purchased_quantity}/${item.quantity} ${item.unit_of_measure || ''}`).join('\n');
+    const reason=window.prompt(`${uiText('Close this request with exceptions? This does not confirm delivery or settle financial obligations. Review the final decisions and enter a reason (10 to 2000 characters).')}\n\n${summary}`);
+    if(reason===null) return;
+    if(reason.trim().length<10 || reason.trim().length>2000){alert(uiText('A closure reason of 10 to 2000 characters is required.'));return;}
+    setSubmitting(true);
+    try {
+      await api.patch(`/requests/${requestId}/mark-completed`,{resolution:'final_dispositions',reason:reason.trim(),snapshot:dispositionClosure.snapshot});
+      await fetchWorkspace(true);
+      setActiveTab('Overview');
+    } catch(err) {alert(err.response?.data?.message || uiText('Closure failed. Refresh and review the current item decisions.'));}
+    finally {setSubmitting(false);}
   };
 
   const markRequestCompleted = async () => {
@@ -437,7 +457,7 @@ const RequestDetailWorkspace = () => {
               {actions.has('create_po') ? <Link to={`/requests/${requestId}/procure-to-pay/purchase-orders`} title={uiText("Create a governed purchase order from approved supplier awards")} className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700">{uiText("Create Purchase Order")}</Link> : null}
               <Link to={`/device-demos?request=${requestId}`} className="rounded-lg border border-indigo-200 px-4 py-2 text-sm font-semibold text-indigo-700">{uiText("Device demos")}</Link>
               {actions.has('add_note') ? <button onClick={() => setNoteModalOpen(true)} className="rounded-lg bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">{uiText("Add Note")}</button> : null}
-              {actions.has('mark_request_completed') ? <button onClick={markRequestCompleted} disabled={submitting || !completionReadiness.canComplete} aria-describedby={!completionReadiness.canComplete ? "request-completion-blocker" : undefined} title={completionReadiness.canComplete ? uiText("Complete this request") : uiText(completionBlockedReason)} className={`rounded-lg px-4 py-2 text-sm font-semibold text-white ${completionReadiness.canComplete ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-slate-300 cursor-not-allowed'}`}>{uiText("Mark Completed")}</button> : null}
+              {dispositionClosure?.can_close && !completionReadiness.canComplete ? <button onClick={closeFinalDispositions} disabled={submitting} className="rounded-lg bg-amber-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{uiText('Close with exceptions')}</button> : actions.has('mark_request_completed') ? <button onClick={markRequestCompleted} disabled={submitting || !completionReadiness.canComplete} aria-describedby={!completionReadiness.canComplete ? "request-completion-blocker" : undefined} title={completionReadiness.canComplete ? uiText("Complete this request") : uiText(completionBlockedReason)} className={`rounded-lg px-4 py-2 text-sm font-semibold text-white ${completionReadiness.canComplete ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-slate-300 cursor-not-allowed'}`}>{uiText("Mark Completed")}</button> : null}
               {actions.has('export_pdf') ? <button onClick={printWorkspace} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold hover:bg-slate-100">{uiText("Print / PDF")}</button> : null}
               <button onClick={() => fetchWorkspace(true)} disabled={refreshing} className="rounded-lg border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 disabled:opacity-50">{refreshing ? uiText("Refreshing…") : uiText("Refresh")}</button>
             </div>
@@ -450,7 +470,7 @@ const RequestDetailWorkspace = () => {
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <RequestActionContext request={request} />
-        {actions.has('mark_request_completed') && !completionReadiness.canComplete ? <p id="request-completion-blocker" role="status" className="my-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{uiText(completionBlockedReason)}</p> : null}
+        {dispositionClosure?.can_close && !completionReadiness.canComplete ? <p role="status" className="my-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{uiText('Final item decisions are recorded. You may close this legacy request with exceptions; outstanding or unverified fulfillment will be preserved.')}</p> : actions.has('mark_request_completed') && !completionReadiness.canComplete ? <p id="request-completion-blocker" role="status" className="my-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{uiText(completionBlockedReason)}</p> : null}
         <ProcurementCompletionPanel completion={workspace?.completion} onAcknowledge={actions.has('acknowledge_verified_receipt') ? acknowledgeReceipt : undefined} submitting={submitting} />
         {activeTab === 'Overview' && (
           <div className="space-y-6">
@@ -473,11 +493,11 @@ const RequestDetailWorkspace = () => {
               <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm print:hidden">
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                   <div>
-                    <h2 className="text-lg font-bold text-emerald-950">{uiText("Request completion")}</h2>
-                    <p className="text-sm text-emerald-800">{uiText("Complete the request when every eligible demand line has verified accepted receiving or department handoff evidence.")}</p>
+                    <h2 className="text-lg font-bold text-emerald-950">{uiText(dispositionClosure?.can_close && !completionReadiness.canComplete ? "Close with exceptions" : "Request completion")}</h2>
+                    <p className="text-sm text-emerald-800">{uiText(dispositionClosure?.can_close && !completionReadiness.canComplete ? "Final item decisions are recorded. You may close this legacy request with exceptions; outstanding or unverified fulfillment will be preserved." : "Complete the request when every eligible demand line has verified accepted receiving or department handoff evidence.")}</p>
                     {completionReadiness.incompleteItems.length > 0 ? <p className="mt-1 text-xs font-semibold text-rose-700">{completionReadiness.incompleteItems.length}{" "}{uiText("demand line(s) still need verified fulfillment evidence.")}</p> : null}
                   </div>
-                  <button onClick={markRequestCompleted} disabled={submitting || !completionReadiness.canComplete} aria-describedby={!completionReadiness.canComplete ? "request-completion-blocker" : undefined} className={`rounded-lg px-4 py-2 text-sm font-semibold text-white ${completionReadiness.canComplete ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-slate-300 cursor-not-allowed'}`}>{uiText("Mark Request as Completed")}</button>
+                  <button onClick={dispositionClosure?.can_close && !completionReadiness.canComplete ? closeFinalDispositions : markRequestCompleted} disabled={submitting || (!completionReadiness.canComplete && !dispositionClosure?.can_close)} aria-describedby={!completionReadiness.canComplete && !dispositionClosure?.can_close ? "request-completion-blocker" : undefined} className={`rounded-lg px-4 py-2 text-sm font-semibold text-white ${completionReadiness.canComplete ? 'bg-emerald-600 hover:bg-emerald-700' : dispositionClosure?.can_close ? 'bg-amber-700 hover:bg-amber-800' : 'bg-slate-300 cursor-not-allowed'}`}>{dispositionClosure?.can_close && !completionReadiness.canComplete ? uiText('Close with exceptions') : uiText("Mark Request as Completed")}</button>
                 </div>
               </section>
             ) : null}

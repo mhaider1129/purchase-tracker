@@ -1633,7 +1633,8 @@
       "empty": "No active approvals in this view.",
       "savedTarget": "Saved organization target (days)",
       "overrideHelp": "Editing the target here changes this view only. Administrators can save the organization target in Management → Approval reporting.",
-      "policyError": "Saved target could not be loaded. You can set a temporary target for this view."
+      "policyError": "Saved target could not be loaded. You can set a temporary target for this view.",
+      "closed": "Closed"
     },
     "eyebrow": "Maintenance operations",
     "errors": {
