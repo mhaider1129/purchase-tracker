@@ -1,0 +1,3296 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "495f06c023b117c9b35a82d84b1cba0c945de680",
+  "scope": "OFFLINE_SOURCE_DISCOVERY_ONLY_NOT_LIVE_ACCESS_CERTIFICATION",
+  "method": "UTF-8 line-based token discovery in backend and frontend JS/JSX/TS/TSX. Includes SQL embedded in source. Excludes tests/integration/build/dependencies. All matched line numbers are retained; role literals and tokens are hints, not confirmed authorization bypasses. Nonmatching dynamic aliases, stored SQL/RLS, background consumers and external clients require manual review.",
+  "scannedFiles": 741,
+  "candidateFiles": 227,
+  "signalCounts": {
+    "role_tokens": 983,
+    "medication_flag": 28,
+    "role_literal_hint": 285
+  },
+  "liveDatabaseAccessed": false,
+  "pendingProposalsTreatedAsRequirements": false,
+  "lockedArtifactCount": 105,
+  "files": [
+    {
+      "path": "purchase-backend/app.js",
+      "sha256": "51996eb7feb1ed786ee8b479d278a7657b4575c2d5849c9a8f2ba6aa3f0e55e3",
+      "signals": {
+        "role_tokens": [
+          314,
+          395
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/config/capabilityMatrix.js",
+      "sha256": "700f6c90d7617305cb415c1386aee762f0cc1f9169f0f5d949642d5e58713978",
+      "signals": {
+        "role_tokens": [
+          24,
+          26,
+          27
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/approvalRoutesController.js",
+      "sha256": "2e6c0f0c9f2d041dede396f08e71123a426d843ec2ecf2245010547a165969ff",
+      "signals": {
+        "role_tokens": [
+          46,
+          73,
+          240
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/approvalsController.js",
+      "sha256": "acb0b9c0d990c79da71b9a98ffcee0aa7ed752daaed00624c22551a93fca009f",
+      "signals": {
+        "role_tokens": [
+          55,
+          177,
+          351,
+          362,
+          635,
+          908,
+          1455,
+          1783,
+          1788,
+          1806,
+          1822,
+          1823,
+          1824,
+          1907,
+          2023,
+          2045
+        ],
+        "role_literal_hint": [
+          177,
+          183,
+          334,
+          463,
+          744,
+          908,
+          1455,
+          1909
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/auditRegistryController.js",
+      "sha256": "a8e585fa2211bbb8995bf8d3a99757484f2aa8963eb71b8d4e02d3e4a49e8678",
+      "signals": {
+        "role_tokens": [
+          24,
+          26,
+          31,
+          36,
+          41,
+          46,
+          51,
+          132,
+          133,
+          134,
+          170,
+          174
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/authController.js",
+      "sha256": "fb8c714311361df3a721af39997432158f148af13f58f0cc90b9d51a05f92388",
+      "signals": {
+        "role_tokens": [
+          21,
+          42,
+          61
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/contractEvaluationsController.js",
+      "sha256": "f936d9e9fd15f7a605877a0aa0a0f6ad8d908a26ba16d780f404166484e56e83",
+      "signals": {
+        "role_tokens": [
+          4,
+          5,
+          288,
+          290,
+          327,
+          367,
+          371,
+          383,
+          473,
+          478
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/contractsController.js",
+      "sha256": "35a9165774f6a726d1bc3b0948b3e691e3192d8ce4f9323909a3485a561c7e3f",
+      "signals": {
+        "role_tokens": [
+          230,
+          233,
+          234,
+          244,
+          247,
+          248,
+          269,
+          272,
+          309,
+          322,
+          326,
+          370,
+          371,
+          376,
+          377,
+          422,
+          429,
+          430,
+          494,
+          507,
+          527,
+          2149,
+          2154,
+          2201,
+          2227,
+          2239,
+          2381,
+          2384,
+          2444,
+          2522
+        ],
+        "role_literal_hint": [
+          272,
+          326,
+          349,
+          2071,
+          2154
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/custodyController.js",
+      "sha256": "7a7db3290b9bee7767a5f0cfae493b9730143ed864edcdee68d28cec250991f9",
+      "signals": {
+        "role_tokens": [
+          13,
+          36,
+          65,
+          66,
+          286,
+          287,
+          386
+        ],
+        "role_literal_hint": [
+          5,
+          7,
+          9,
+          10,
+          36,
+          287,
+          298,
+          302,
+          387,
+          395,
+          399,
+          420,
+          429
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/dashboardController.js",
+      "sha256": "5b13b50eb707c65be510a2c61f683149aed7ae6d1a00d6b7ef82a547368a5d3b",
+      "signals": {
+        "role_tokens": [
+          604,
+          618,
+          678
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/departmentRequestedItemsController.js",
+      "sha256": "4790265d485c27963de40f52848c00070a616075928fa2121ad528579f4237e3",
+      "signals": {
+        "role_tokens": [
+          33,
+          42,
+          43,
+          44,
+          48,
+          52,
+          54,
+          172
+        ],
+        "role_literal_hint": [
+          7,
+          8,
+          48,
+          52,
+          54,
+          243
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/itemRecallsController.js",
+      "sha256": "0bec0cf5e7338cbdd7736a11f4bef4bfa6e934d7263094390c3563c11d79604c",
+      "signals": {
+        "role_tokens": [
+          84
+        ],
+        "role_literal_hint": [
+          69,
+          70
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/permissionsController.js",
+      "sha256": "b090397e85c2ce741c8d9d98ac4ffda6a68bf8450ebf3bd8d5d67c7ed9016c26",
+      "signals": {
+        "role_tokens": [
+          110,
+          114
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/requestAutoAssignmentRulesController.js",
+      "sha256": "6aa7eb9f755957b9cdfbf79f062701dde638c0c10365aaeb54be2d21320e744b",
+      "signals": {
+        "role_tokens": [
+          94
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/requests/createRequestController.js",
+      "sha256": "eec48bec2410f3d6d382289ec615624f3ab485e945f40175d903f5c07b025e7e",
+      "signals": {
+        "role_tokens": [
+          70,
+          78,
+          80,
+          88,
+          114,
+          139,
+          166,
+          179,
+          180,
+          578,
+          612,
+          639,
+          664,
+          987,
+          988,
+          991,
+          992,
+          1017,
+          1064,
+          1126
+        ],
+        "medication_flag": [
+          579
+        ],
+        "role_literal_hint": [
+          78,
+          83,
+          88,
+          109,
+          114,
+          132,
+          139,
+          166,
+          578,
+          612,
+          639,
+          649,
+          664,
+          979,
+          994,
+          1126
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/requests/directPurchaseCommunicationController.js",
+      "sha256": "8d4bedeb19d112963b45b508f57ff5894ff2915b9ed508bfd3d457a614f09853",
+      "signals": {
+        "role_tokens": [
+          12,
+          110,
+          121
+        ],
+        "role_literal_hint": [
+          6,
+          74,
+          110,
+          121
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/requests/fetchRequestsController.js",
+      "sha256": "a25b9542c90bcd603153d360261ecb19570589380dfcf7bdf3dc4cdbb207c7b2",
+      "signals": {
+        "role_tokens": [
+          128,
+          147,
+          171,
+          331,
+          445,
+          553,
+          632,
+          772,
+          884,
+          886,
+          898,
+          899,
+          902,
+          1021,
+          1124,
+          1145,
+          1189,
+          1201,
+          1206,
+          1210,
+          1249,
+          1307,
+          1328,
+          1434,
+          1521
+        ],
+        "role_literal_hint": [
+          1191,
+          1207,
+          1212
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/requests/historicalRequestController.js",
+      "sha256": "e2778cd26d18d249b76dc074297d831f5d30d9887a057a831c0329677e3d3fd1",
+      "signals": {
+        "role_tokens": [
+          277
+        ],
+        "role_literal_hint": [
+          277
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/requests/printRequestController.js",
+      "sha256": "80da9bdf0370f3d8dadabd3dd85882a17546327f8eb92145973e5cc8e3362c77",
+      "signals": {
+        "role_tokens": [
+          34,
+          73,
+          87,
+          165
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/requests/procurementHistoryController.js",
+      "sha256": "2d5290fa0e9bfc98097ed144bd1a75b5912fdc129c40702f94d0720a93a73945",
+      "signals": {
+        "role_tokens": [
+          35
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/requests/procurementItemEventsController.js",
+      "sha256": "8461f60f9d79af8bbc031ed6e6b59f8a1d7dfee47b6cd52a6496555e1548dddd",
+      "signals": {
+        "role_tokens": [
+          45,
+          386
+        ],
+        "role_literal_hint": [
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/requests/requestWorkspaceController.js",
+      "sha256": "e16136d703e78768f032ee7dc94e41fd26ab89f54d059bf474cf48b46f8d28a9",
+      "signals": {
+        "role_tokens": [
+          40,
+          41,
+          65,
+          67,
+          158,
+          466,
+          472,
+          473,
+          476,
+          487
+        ],
+        "role_literal_hint": [
+          11,
+          12,
+          13,
+          487
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/requests/statusCommunicationController.js",
+      "sha256": "bc3f6c2db3eb3c997a2e798f4fe37de242bc7b2fe7f284c224a145822666bfc7",
+      "signals": {
+        "role_tokens": [
+          5,
+          15,
+          25
+        ],
+        "role_literal_hint": [
+          7,
+          15
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/requests/updateRequestsController.js",
+      "sha256": "60df42833238167bf49598a775d17c5d2cebd0b0ddb32e9bafa34846699ee701",
+      "signals": {
+        "role_tokens": [
+          226,
+          229,
+          250,
+          277,
+          524,
+          604,
+          1060,
+          1354
+        ],
+        "role_literal_hint": [
+          214,
+          252,
+          525,
+          605,
+          710,
+          1060,
+          1354,
+          1435
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/rolesController.js",
+      "sha256": "3f5b470a1e8270ecc16b11dc65fa89caee099bcde99c8cee29734ed1a1660887",
+      "signals": {
+        "role_tokens": [
+          4,
+          11,
+          19,
+          22,
+          23,
+          36,
+          44,
+          45,
+          61,
+          74,
+          75,
+          85,
+          93,
+          94
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/supplierEvaluationsController.js",
+      "sha256": "a1632da492999e7147a5889969ab67e83fb27981b5921bf894dac3acfcfe1679",
+      "signals": {
+        "role_tokens": [
+          1324,
+          1343,
+          1349,
+          1350,
+          1362,
+          1364,
+          1365,
+          1392,
+          1399,
+          1406,
+          1424,
+          1428
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/supplierPrincipalsController.js",
+      "sha256": "8deb1a11f3f351caa13a688632be0c20c3780200e3502ddfaf18f77c1f0c0b75",
+      "signals": {
+        "role_tokens": [
+          94,
+          96,
+          97
+        ],
+        "role_literal_hint": [
+          96,
+          97
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/usersController.js",
+      "sha256": "fc84a6cd1d249b34aec0d85e5ba6aafa16dfdb4e54537a1a5c771886b4a2f008",
+      "signals": {
+        "role_tokens": [
+          44,
+          90,
+          91,
+          173,
+          182,
+          190,
+          191,
+          194,
+          195,
+          197,
+          199,
+          201,
+          207,
+          208,
+          213,
+          217,
+          221,
+          229,
+          234,
+          254,
+          297,
+          299,
+          302,
+          303
+        ],
+        "medication_flag": [
+          91,
+          147,
+          150,
+          151,
+          152,
+          153,
+          157,
+          160,
+          258
+        ],
+        "role_literal_hint": [
+          182,
+          232,
+          233
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/utils/approvalRouteVersioning.js",
+      "sha256": "419e3c45addc30240ddae5c90bb376c2d53b43fdcbd3293e9b17d80414c011e5",
+      "signals": {
+        "role_tokens": [
+          28,
+          41,
+          71,
+          78
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/utils/approvalRoutes.js",
+      "sha256": "f6aa6ca8205a84a2309b825b6424667a87960eece682e713ac10b78e5fdafee4",
+      "signals": {
+        "role_tokens": [
+          58
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/utils/getApproverIdByRole.js",
+      "sha256": "fb4dbbc418ec2a07996f356092a1077e51a290b2a297e1cce188f600028b5139",
+      "signals": {
+        "role_tokens": [
+          3,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        "role_literal_hint": [
+          4
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/utils/initializeApprovals.js",
+      "sha256": "81e084a58b34e0e3eb1d722e2d5bfeaafb7bcd8c026ed9019c4bf566ee30b1b0",
+      "signals": {
+        "role_tokens": [
+          54,
+          57,
+          69,
+          96
+        ],
+        "role_literal_hint": [
+          42,
+          71
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/utils/reassignPendingApprovals.js",
+      "sha256": "8605c4cd365cb298c563c5e14b9c012abe273d6acd7a485291ba2cb77bd60ad5",
+      "signals": {
+        "role_tokens": [
+          16,
+          26,
+          31,
+          33,
+          62,
+          84,
+          90,
+          97
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/controllers/warehouseSupplyController.js",
+      "sha256": "b3a1acdee199be60870a8bcec7285c618b7aef8d9a2af4785203590c00515ad9",
+      "signals": {
+        "role_tokens": [
+          561
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/middleware/authMiddleware.js",
+      "sha256": "0a79a2c923e4458fd6f7f54c86b1601ceab823c6c5b3d085f91440ac7591f73c",
+      "signals": {
+        "role_tokens": [
+          56,
+          85
+        ],
+        "medication_flag": [
+          57,
+          88
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/middleware/writeAuditTrail.js",
+      "sha256": "9f1d5ccf70c5575d40945c3942fdd88b3643eb89440e0b1db761e7640dd1e5f7",
+      "signals": {
+        "role_tokens": [
+          48
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/modules/ai-intelligence/providers/ollamaProvider.js",
+      "sha256": "39bdc198e63b96c5dd0cf04fc613a0449fb5f435fcee6b5cca56d57c7ddf2c16",
+      "signals": {
+        "role_tokens": [
+          72,
+          73,
+          102,
+          156
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/modules/ai-intelligence/providers/openaiProvider.js",
+      "sha256": "5090995a536677bb128aad969061c6899aaac5ffe132938e80eb5f8eba1e0b39",
+      "signals": {
+        "role_tokens": [
+          35
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/policies/contractApprovalPolicy.js",
+      "sha256": "1f77ff8139a30abf1683cd4eda00f5dcdb77102803e461431b2fdab9c593016d",
+      "signals": {
+        "role_tokens": [
+          11,
+          12,
+          34,
+          38
+        ],
+        "role_literal_hint": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/repositories/organizationRepository.js",
+      "sha256": "ae59ea7861f617bf7922eb5815469145da03988652cfc2cf2444414967fca5ec",
+      "signals": {
+        "role_tokens": [
+          27,
+          28,
+          32,
+          34,
+          35
+        ],
+        "role_literal_hint": [
+          27,
+          32,
+          34
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/routes/adminTools.js",
+      "sha256": "d211cac8f733bdfd416c4e59db05579482095a428240c3b67329df82b01300c9",
+      "signals": {
+        "role_tokens": [
+          12,
+          15,
+          22
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/routes/approvals.js",
+      "sha256": "932f41ee604eadb65adfdbd4fe62133cb6b330536fbebda8803eedef78f97370",
+      "signals": {
+        "role_tokens": [
+          50,
+          73,
+          84
+        ],
+        "role_literal_hint": [
+          50,
+          84
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/routes/auth.js",
+      "sha256": "620b7593991a45046de4990b696bf774de077173f13b05f2ffeecb26c740c0d5",
+      "signals": {
+        "role_tokens": [
+          25,
+          92,
+          109,
+          117,
+          168,
+          170,
+          255,
+          272,
+          342,
+          345,
+          348,
+          405,
+          410,
+          426,
+          483,
+          608,
+          635,
+          714
+        ],
+        "role_literal_hint": [
+          24,
+          342,
+          343
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/routes/departments.js",
+      "sha256": "d0232a53d7156a8f2d40b052a124a5f41ff944dd9c11d23db42c1536216d13cf",
+      "signals": {
+        "role_tokens": [
+          84,
+          91,
+          130
+        ],
+        "role_literal_hint": [
+          84,
+          91,
+          130
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/routes/documentBranding.js",
+      "sha256": "dd6d8b485cf4e183d0171681a80cbd530b076cffaafb220b1f51e9b6a0c454e3",
+      "signals": {
+        "role_tokens": [
+          14,
+          15
+        ],
+        "role_literal_hint": [
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/routes/printServiceRequests.js",
+      "sha256": "100e16e59ea2b89ebe5e6498b84f3b3c9f2898ac7569ade57140cde0395ed4c2",
+      "signals": {
+        "role_tokens": [
+          20,
+          21
+        ],
+        "role_literal_hint": [
+          21
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/routes/requests.js",
+      "sha256": "99ff6ebc6b443688261e95a024fc97e1169a1ba343db854a2bf5500e32262e2c",
+      "signals": {
+        "role_tokens": [
+          139,
+          224
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/routes/tasks.js",
+      "sha256": "b67cf40bb624a6574f9964ff206f163479da6c538cd949175d5529772bb85f69",
+      "signals": {
+        "role_tokens": [
+          24,
+          68,
+          71
+        ],
+        "role_literal_hint": [
+          7,
+          71
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/routes/users.js",
+      "sha256": "0a8a4169868a4eb3ff47516f36841f11e7ab43df68732be085cc5d4614f265e8",
+      "signals": {
+        "role_tokens": [
+          53,
+          103,
+          115
+        ],
+        "medication_flag": [
+          60,
+          106
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/scripts/databaseRelease.js",
+      "sha256": "b04b9f195e5485fb48716756b9ab184c477f1d7982dad54896f37ea884d6d425",
+      "signals": {
+        "role_tokens": [
+          21,
+          121
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/scripts/lib/databaseRelease/catalog.js",
+      "sha256": "bffd487d4529cd28972a5351a0d218e007b200b53f2dc776493aa523ca8a6d1c",
+      "signals": {
+        "role_tokens": [
+          10,
+          11,
+          12,
+          92
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/scripts/lib/databaseRelease/reviewedAlternatives.js",
+      "sha256": "c9667af375480f2b7bda74fcedb3af65bcce54ac83350a0aafe1e3bd4a9e4e23",
+      "signals": {
+        "role_literal_hint": [
+          76,
+          85
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/scripts/lib/p2pBaseline.js",
+      "sha256": "171b41ead6af51813842c22d77f0d6c45fa5620e21590805bf16458618968b6c",
+      "signals": {
+        "role_tokens": [
+          66,
+          228,
+          230
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/scripts/prepareRuntimeIdentity.js",
+      "sha256": "1c92b2f1b5499e4d55603fd658779051860ed350c73175a1fe1b96f20100fb3c",
+      "signals": {
+        "role_tokens": [
+          8,
+          13,
+          20,
+          22,
+          33,
+          39,
+          71
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/scripts/testBackendContractRefresh.js",
+      "sha256": "5cf4bef9605c422b0301729438e8bdfaf3a3749ebf6b00693733e60c7ea02e4a",
+      "signals": {
+        "role_tokens": [
+          221,
+          226,
+          354,
+          756
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/scripts/testBackendSchemaReconciliation.js",
+      "sha256": "e962697d5524c5b150b09f7ee4e4191c85fca6ee0f074305cc75506ce2119305",
+      "signals": {
+        "role_tokens": [
+          27,
+          48,
+          318,
+          319,
+          320,
+          321
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/approvalContinuationService.js",
+      "sha256": "d7ceb3eba7f02aa2b6ffbbb65160924d8e93bc29a15febabe9c27b2121812a02",
+      "signals": {
+        "role_tokens": [
+          93,
+          105,
+          268
+        ],
+        "role_literal_hint": [
+          93,
+          268
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/approvalPolicyEngine.js",
+      "sha256": "9453c48c04d7b60148343f1f2a2db76b1cce076cccdf3c22fffd43531881e273",
+      "signals": {
+        "role_literal_hint": [
+          4,
+          46
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/approvalPolicyService.js",
+      "sha256": "4768ff33596fba2613cef9be7548f932562ed9d396312eacedb375eb3cbf2644",
+      "signals": {
+        "role_tokens": [
+          60
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/approvalPolicyShadowService.js",
+      "sha256": "ce1d3d25ed628c2e0d35d73fc1fce386f6433214b605744ca7a534258cdd4738",
+      "signals": {
+        "role_tokens": [
+          7
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/approvalRouteResolver.js",
+      "sha256": "945b6ef04be4ce19a71a802380674653ebda76d9477d5241151258a5cebcae15",
+      "signals": {
+        "role_tokens": [
+          15,
+          17,
+          18,
+          22,
+          40
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/attachmentAuthorizationService.js",
+      "sha256": "0f446def8cee4cb0835974ef779e0bd3db7d099f31483b579965902e895ee0e6",
+      "signals": {
+        "role_tokens": [
+          25,
+          133
+        ],
+        "role_literal_hint": [
+          132
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/contractAuthorizationService.js",
+      "sha256": "f4335513f31855da26e21bb6c6f0e87d23b44aa114ff7bcf4d33797b55efd61b",
+      "signals": {
+        "role_tokens": [
+          41,
+          76,
+          79,
+          80,
+          81
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/databaseReleaseService.js",
+      "sha256": "40d55bcad09d9c7e3a209d9f3211b241b890b4fb62f17496922ecebf9f2e2135",
+      "signals": {
+        "role_tokens": [
+          55,
+          60,
+          178,
+          189,
+          199,
+          230,
+          356,
+          417,
+          418
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/deliveryInspectionService.js",
+      "sha256": "75838cfc381b3c1587ad603b99c1bfa2fde4289ebd5d1c51b54bc629310c39d0",
+      "signals": {
+        "role_tokens": [
+          182,
+          186,
+          370
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/deviceDemoModel.js",
+      "sha256": "0625d80c6b2ac00cbc5ba3839df822c3bc907939464a7dff8f703d6157c143c0",
+      "signals": {
+        "role_tokens": [
+          10,
+          11,
+          16,
+          20,
+          23,
+          166
+        ],
+        "role_literal_hint": [
+          16
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/deviceDemoService.js",
+      "sha256": "a6c4ba55879d1e416b8eb735edee73fc8c152d18b1e0ac29afa515287378a2d2",
+      "signals": {
+        "role_tokens": [
+          8,
+          65,
+          172,
+          243,
+          346
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/guidedRequestService.js",
+      "sha256": "6c417bf425021bbce1847ae29a6f281598d85f2d969abbf8f72e52f9b1a577fe",
+      "signals": {
+        "role_tokens": [
+          54,
+          75,
+          78,
+          449,
+          450,
+          472,
+          480
+        ],
+        "medication_flag": [
+          55,
+          79
+        ],
+        "role_literal_hint": [
+          78,
+          449
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/p2pAuthorization.js",
+      "sha256": "bb2f6599ee78ef38033bffaf165be9ed307252f4467c74d29cc3982913f514d6",
+      "signals": {
+        "role_tokens": [
+          55
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/planningAuthorizationService.js",
+      "sha256": "64b954991f5f63ff660a8f1c6c612a1fdaf020636b9da2d05b16c52ab3de342e",
+      "signals": {
+        "role_tokens": [
+          20
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/preprocurementTechnicalReviewModel.js",
+      "sha256": "6b8ff659bbc860fe657bead6a71f63a04bb239b2ba0dd5624e5f647a37557265",
+      "signals": {
+        "role_tokens": [
+          108
+        ],
+        "role_literal_hint": [
+          107
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/preprocurementTechnicalReviewService.js",
+      "sha256": "3652ae6b57f294e6229b19defd02b830f195f54185d91ffd2aa098b31e6de6b6",
+      "signals": {
+        "role_tokens": [
+          119,
+          186,
+          554,
+          672
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/procurementAssignmentPolicy.js",
+      "sha256": "b450f87274831bb107091dafada4acfaa18f5682f3427314a93cfd6f1ca9e6a5",
+      "signals": {
+        "role_tokens": [
+          23,
+          26,
+          27,
+          36,
+          120,
+          143
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/procurementPriority/activePrioritySql.js",
+      "sha256": "828b2fe468eb8bf1c64abd295c8268f3678da255a5d3b62bda974790bc37c428",
+      "signals": {
+        "role_tokens": [
+          28
+        ],
+        "role_literal_hint": [
+          28
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/procurementPriority/departmentPriorityCoverageService.js",
+      "sha256": "1828c37bdece88fce4e5b76bff6036910ae814ef296525af5973b177a16ad897",
+      "signals": {
+        "role_tokens": [
+          61
+        ],
+        "role_literal_hint": [
+          61
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/procurementReportingService.js",
+      "sha256": "13b002577e55b3cd67d1ce71df2f8454d1b660dcad29cc4fa71efd56a6c7c066",
+      "signals": {
+        "role_tokens": [
+          178
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/requestReclassificationService.js",
+      "sha256": "21af51e836c780ed424a69d7c7be1587bbe10e1abff4844a3ed9c70d92253298",
+      "signals": {
+        "role_tokens": [
+          18,
+          19,
+          29,
+          38,
+          40,
+          70
+        ],
+        "role_literal_hint": [
+          20,
+          29,
+          39
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/rfidEventProcessor.js",
+      "sha256": "4739de96df9e267897f21c420de5da3c8df1997354c495461ded0e7700bd17eb",
+      "signals": {
+        "role_tokens": [
+          3,
+          9
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/rfxAuthorization.js",
+      "sha256": "b9e4b54f48435dabe11a23aafe20e1498274ac45441378ffb9f630cf25c2dabc",
+      "signals": {
+        "role_tokens": [
+          14
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/scmRequestInterventionService.js",
+      "sha256": "27407023de2aaede85cd8928f46c1618308f95b2431b070ee4189c601755d98d",
+      "signals": {
+        "role_tokens": [
+          5,
+          10,
+          17
+        ],
+        "role_literal_hint": [
+          10,
+          17,
+          61
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/surgicalConsignmentModel.js",
+      "sha256": "94288d804e4ae9f10dc0c3df4401c59f47c5b3f20f062903aa9710a5c5c1bedf",
+      "signals": {
+        "role_tokens": [
+          58,
+          59,
+          63,
+          68,
+          173
+        ],
+        "role_literal_hint": [
+          63
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/surgicalConsignmentRoutingService.js",
+      "sha256": "c3a1ed5da9e1e6926fa2b89d157b6c47d5c4253dd771d09b299afce37c5a77ef",
+      "signals": {
+        "role_tokens": [
+          16,
+          107,
+          136,
+          150,
+          155,
+          159,
+          206,
+          288,
+          320
+        ],
+        "role_literal_hint": [
+          136,
+          150,
+          159,
+          160,
+          320
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/surgicalConsignmentService.js",
+      "sha256": "211ac8f9b6852e557c470d7f382aa85aaab94c51644e1a47c5ebb9e1d43dad0c",
+      "signals": {
+        "role_tokens": [
+          83,
+          91,
+          307,
+          313,
+          319,
+          320,
+          321,
+          449,
+          513,
+          519,
+          596,
+          873,
+          874,
+          875,
+          876,
+          878,
+          887,
+          889,
+          908,
+          909,
+          911,
+          927,
+          947
+        ],
+        "role_literal_hint": [
+          313,
+          321,
+          453,
+          519,
+          596
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/technicalReviewAutomation.js",
+      "sha256": "76fe1b2ca64f5b28e56062653d73968b6bd6e66f78ebc317e37caed607d9b6f4",
+      "signals": {
+        "role_tokens": [
+          90
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/services/technicalReviewProfiles.js",
+      "sha256": "d4d1e5a33fa15d3aeab5b50a380e2393c4149aa3001c610a492f285f9be000fd",
+      "signals": {
+        "role_tokens": [
+          105,
+          143
+        ],
+        "role_literal_hint": [
+          105
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/utils/emailService.js",
+      "sha256": "2ee322b627c4e0c594cf941581ff379ba4360baa67511b8bd03124759aa49e4c",
+      "signals": {
+        "role_tokens": [
+          197,
+          198
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/utils/evaluationCriteriaSeeder.js",
+      "sha256": "2a9b785bb9e30b5111694bddc45ae6617e71568da28cd0536d2055c4cdfc1c67",
+      "signals": {
+        "role_tokens": [
+          7,
+          18,
+          29,
+          39,
+          49,
+          59
+        ],
+        "role_literal_hint": [
+          7,
+          18,
+          29,
+          59
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/utils/maintenanceNotifications.js",
+      "sha256": "891d509c757ce204b7e26d7a02987ef405f00c7a146b5656a463e770c2dbd068",
+      "signals": {
+        "role_tokens": [
+          11,
+          12,
+          16,
+          17
+        ],
+        "role_literal_hint": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/utils/notificationVisibility.js",
+      "sha256": "700cdd53fb41820c1995a36021a22038b7713d487a1e437b399c8977e480e4ab",
+      "signals": {
+        "role_tokens": [
+          6
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/utils/permissionService.js",
+      "sha256": "491f5dbf79f8c1cfc037d5923db2fa04642efe3e731236204c3b5e1d7f28ff73",
+      "signals": {
+        "role_tokens": [
+          3,
+          4,
+          35,
+          213,
+          214,
+          215,
+          272,
+          273,
+          342,
+          347,
+          351,
+          352,
+          353,
+          357,
+          365,
+          378,
+          379,
+          380,
+          393,
+          397,
+          400,
+          426,
+          437,
+          453,
+          463,
+          493,
+          503
+        ],
+        "role_literal_hint": [
+          395
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/utils/runtimeDatabaseIdentity.js",
+      "sha256": "97985213f68fc602088ca5a1289b4e427f74d1c2f49096f0f198d7f86d1c8d89",
+      "signals": {
+        "role_tokens": [
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/utils/storage.js",
+      "sha256": "fc46189ed447699d0d080a79cff9f409e073f1448c85c5a7bc3d739c0bd8c014",
+      "signals": {
+        "role_tokens": [
+          53
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/utils/uiAccessService.js",
+      "sha256": "b8de738f6d2447c1923165bbecefceba7c73a352636db3732d477d564943caf8",
+      "signals": {
+        "role_tokens": [
+          104
+        ]
+      }
+    },
+    {
+      "path": "purchase-backend/utils/workflowEmailNotifications.js",
+      "sha256": "b4d5094a2f7702849b5d4c90a583c76005fdf8604e6ae3099166e9f17ca9a1af",
+      "signals": {
+        "role_tokens": [
+          22
+        ],
+        "role_literal_hint": [
+          22
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/App.js",
+      "sha256": "18e911340692df0deb219b72a2109089b4fd802992d4740a38a65cf6754f7170",
+      "signals": {
+        "role_tokens": [
+          186,
+          188
+        ],
+        "role_literal_hint": [
+          289,
+          370,
+          386,
+          397,
+          420,
+          431,
+          442,
+          452,
+          462,
+          472,
+          482,
+          493,
+          503,
+          513,
+          523,
+          533,
+          544,
+          555,
+          583,
+          618,
+          645,
+          654,
+          757,
+          830,
+          857,
+          858,
+          862,
+          878,
+          879,
+          881,
+          895,
+          896,
+          898
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/ApprovalTimeline.jsx",
+      "sha256": "b0fa7fe3b4de22bb1b94b703948766ea55dfcc73b1ebcee9a3b304ed9cdd9b37",
+      "signals": {
+        "role_tokens": [
+          12,
+          119,
+          146
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/AssignRequestPanel.jsx",
+      "sha256": "f5116638819788f0f661fce4e1b7c7da879269864be11929849a11c2d07284dc",
+      "signals": {
+        "role_tokens": [
+          178,
+          231
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/AssignedPurchaseEntry.jsx",
+      "sha256": "41c5e049fd847a38ad7b00228ef890c00e1a23af3b41b464bc01be5dd40c91ee",
+      "signals": {
+        "role_tokens": [
+          144,
+          253
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/CompletionReportingSummary.jsx",
+      "sha256": "42064851c0bd7181bcf843a4b26d5b1e432bd8e31ce7fd2c967fca4157eb52ac",
+      "signals": {
+        "role_tokens": [
+          33,
+          59
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/ContractCanonicalFinancials.jsx",
+      "sha256": "bfaf1cc86bf4392c30a14b4b1415b28daff74e332740c90aec979c3bd4a7d426",
+      "signals": {
+        "role_tokens": [
+          56,
+          58,
+          72,
+          80
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/ContractEvaluationForm.jsx",
+      "sha256": "1f195b571baa5b90c0cfd14a3af48187882d38c3e5339edfc43531cace6ce013",
+      "signals": {
+        "role_tokens": [
+          145,
+          225,
+          253
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/ContractFinancialHistoryNotice.jsx",
+      "sha256": "a58b2ccc52407c5ab93536672241fd1ab178e04d7c204bf6f92dbf7e85541910",
+      "signals": {
+        "role_tokens": [
+          9
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/ContractFinancialReconciliation.jsx",
+      "sha256": "613ae17a6d9fb79dc517f2fe41a5a739b7c496e6198809d525613edbfcdb3c72",
+      "signals": {
+        "role_tokens": [
+          79,
+          172,
+          250,
+          251
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/ContractForm.jsx",
+      "sha256": "8700c18d5f90b74f664f922e5a2560ec87d0b8d17203bf462b675b9a4da92871",
+      "signals": {
+        "role_tokens": [
+          479
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/DeliveryInspectionDetail.jsx",
+      "sha256": "7d42db37a86b7d18a096cdaf9742cf721b5930c6d582c76ffd46033d7478c23a",
+      "signals": {
+        "role_tokens": [
+          97,
+          103
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/HistoricalInspectionDetail.jsx",
+      "sha256": "d585a39fb5ba6af57597f86030d399e3b7e312b3404fb71ea6ef0080d77d53c7",
+      "signals": {
+        "role_tokens": [
+          35,
+          36
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/MaintenanceApprovalReportingSettings.jsx",
+      "sha256": "b0c2548cd0f50320668b270caaa5faf0256ab8e05c07fd3d47f88e95b2bfc521",
+      "signals": {
+        "role_tokens": [
+          36,
+          37,
+          40
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/Navbar.js",
+      "sha256": "7ac8f1a562ad6cdea7cf739295f58b1f2b929356fd7d06ec1fdb8196d3e7d78c",
+      "signals": {
+        "role_tokens": [
+          179,
+          892,
+          905,
+          951,
+          1024
+        ],
+        "role_literal_hint": [
+          205,
+          206,
+          392,
+          598,
+          830
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/ProcurementCompletionPanel.jsx",
+      "sha256": "7b3d8563a2089bcc7122f119ce3f43f5955331ed4b66ab574d43c8f35f1b783a",
+      "signals": {
+        "role_tokens": [
+          28,
+          58,
+          86,
+          95
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/QuickProcurementEntry.jsx",
+      "sha256": "41bd6d70ff7f62074365aea964be86bcac3cebae80162bc4685fadc136f4227b",
+      "signals": {
+        "role_tokens": [
+          94,
+          101,
+          171
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/ScmRequestIntervention.jsx",
+      "sha256": "c2840fad9f651506a7cc3a02d7b27bab56ec8a5480900f3b8c9f8ed8ba7d22e8",
+      "signals": {
+        "role_tokens": [
+          27,
+          31
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/SurgicalConsignmentSettings.jsx",
+      "sha256": "c440a43a5e4b2142166b169aa550a465bbae45c5e2b32e3dc58a4049192f3863",
+      "signals": {
+        "role_tokens": [
+          14,
+          15,
+          91,
+          107,
+          113,
+          126,
+          131,
+          135,
+          137
+        ],
+        "role_literal_hint": [
+          107
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/TechnicalReviewSettings.jsx",
+      "sha256": "fab86e72b7aab508394d48c3f29ef99566ef2e118ec955c6a36f81bf1b2b02ba",
+      "signals": {
+        "role_tokens": [
+          64,
+          68,
+          252
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/ai/AiAssistantDrawer.jsx",
+      "sha256": "52e1c19e02c66c748dc7eefd54c123a0214bc34d4debe8a40c8cf230539d73d5",
+      "signals": {
+        "role_tokens": [
+          31,
+          37
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/ai/AiConversation.jsx",
+      "sha256": "115ffff9b89ae33f2439435208f099dccd761cb8004d885b3bd49a85104a321e",
+      "signals": {
+        "role_tokens": [
+          153,
+          164,
+          227,
+          254,
+          266
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/analytics/AnalyticsStates.jsx",
+      "sha256": "0cf9f3c95a1c99315b8362ddc0f6ef7bb3f3428d42fe4335f3173497268f21a6",
+      "signals": {
+        "role_tokens": [
+          12
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/approvals/ApprovalRequestCard.jsx",
+      "sha256": "6607fb890826d1457408aeba34e34a0aa11b8f77092a40aae89c2af06f36c8dc",
+      "signals": {
+        "role_literal_hint": [
+          40
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/approvals/ApprovalsFilters.jsx",
+      "sha256": "ac4a6f1346267558e6e3f699ee41c4fe1654100aa0a261b46512e5ac8f0fe65d",
+      "signals": {
+        "role_tokens": [
+          56,
+          63
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/approvals/ApprovalsWorkspace.jsx",
+      "sha256": "fc59cdf5f3bfe748b183360392428c45e4c507b2cd132ce20a8a8bf93b6bbeee",
+      "signals": {
+        "role_tokens": [
+          552,
+          649,
+          752,
+          1416
+        ],
+        "role_literal_hint": [
+          552,
+          1416
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/approvals/AttachmentsPanel.jsx",
+      "sha256": "125f73e60902e613a10aaf4090921132401c6684730e4d366d3197099f066995",
+      "signals": {
+        "role_tokens": [
+          46
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/approvals/ItemDecisionTable.jsx",
+      "sha256": "722cad50c25b11f7b25729ca9bc0c8b31c3da9e2afed2092887a56a800d9647d",
+      "signals": {
+        "role_tokens": [
+          290
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/itemMaster/ItemHierarchyCreateForm.jsx",
+      "sha256": "a5f15109fcc996345f2ac50690237fe07f55a388b7dbcfb0b1d51157612d42ca",
+      "signals": {
+        "role_tokens": [
+          325,
+          342,
+          344,
+          349
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/itemMaster/ItemHierarchyWorkspace.jsx",
+      "sha256": "26c6c25395caff07f7a0fa23e17d005a8b362fa3a6035a80a39bce1a58ea06b2",
+      "signals": {
+        "role_tokens": [
+          75,
+          77,
+          84
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/itemMaster/PendingItemWorkspace.jsx",
+      "sha256": "fd8dacd3bda1aec4200119a736319d31e6b385afd93923ca40eb8263781367c9",
+      "signals": {
+        "role_tokens": [
+          71,
+          144
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/itemMaster/ProcurementIdentitySettings.jsx",
+      "sha256": "85854abfaa44f32064a95a3558f1714a8b908f5c5a791a1ea31aacc0f5202b36",
+      "signals": {
+        "role_tokens": [
+          65,
+          70,
+          86
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/itemMaster/ReferenceDataEditor.jsx",
+      "sha256": "668843272910fa4e5cc302d83caac5a53971bcbff9610e051ab69c02496faa80",
+      "signals": {
+        "role_tokens": [
+          64
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/layout/AppExperience.jsx",
+      "sha256": "353dc07be1394df1e31953d7049ea436a1cbb177970dd13306fff4d78a1e4344",
+      "signals": {
+        "role_tokens": [
+          61
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/planning/ForecastingDemandModuleCard.jsx",
+      "sha256": "d7c055c921b6b05082fe329a3e0d3db3ae07f847a4607804b13b0e01d1a09862",
+      "signals": {
+        "role_tokens": [
+          89,
+          90,
+          91
+        ],
+        "role_literal_hint": [
+          88
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/priority/DepartmentPriorityPlacementDialog.jsx",
+      "sha256": "cfe192153afbe579b3b10f04dc44e55cff246a27c545506abf365cf9f7ef1eca",
+      "signals": {
+        "role_tokens": [
+          184,
+          206,
+          211
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/priority/PriorityAssessmentDialog.jsx",
+      "sha256": "1e8456febf67912bde35b93cc5f1018681060a1c0ff49c562fd968e3760395bc",
+      "signals": {
+        "role_tokens": [
+          64
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/priority/ProcurementPriorityViews.jsx",
+      "sha256": "89c2520af1a230d2c26c5d16b80db3957149a9048fb0b22d470f99c8c4f194fe",
+      "signals": {
+        "role_tokens": [
+          18
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/projects/ProjectSelector.js",
+      "sha256": "6df7379f84cec54e95b4eabb9e85e2dfb7c8f6c786c39096ba6a48c23e69bd2a",
+      "signals": {
+        "role_tokens": [
+          16,
+          17,
+          18,
+          91
+        ],
+        "role_literal_hint": [
+          17
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/requests/GenericItemSelector.jsx",
+      "sha256": "bc20660eb209a85ead79e68319b3e003a677ca7bfe16058429fe189b6c830869",
+      "signals": {
+        "role_tokens": [
+          75,
+          76,
+          87
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/requests/IncompleteRequestsDashboard.jsx",
+      "sha256": "bf0ece677bffd8e73b2b83061e753f3c18424facbb596609f1cde91fbf246051",
+      "signals": {
+        "role_tokens": [
+          246,
+          348,
+          355,
+          478
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/requests/ItemIdentityResolutionDialog.jsx",
+      "sha256": "8c9f891f9c03542973bb16b9ff120ccf171a78e5a10c31397a619a0a64927b8c",
+      "signals": {
+        "role_tokens": [
+          52,
+          93
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/requests/RequestApprovalsReview.jsx",
+      "sha256": "eaebc579e53aeff45743397a85501791f9595578a9a3437d56edf0a229fbe0dd",
+      "signals": {
+        "role_tokens": [
+          47,
+          78
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/requests/RequestItemIdentityFields.jsx",
+      "sha256": "7d93a61f21976b0f065105482d2e867e3ec87ba03f56ee0dd73e0981d75089d6",
+      "signals": {
+        "role_tokens": [
+          161
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/requests/RequestItemsFocus.jsx",
+      "sha256": "cb3d6761ee64d739034249bcb77ef9affa2de5497f2bc17eccaf55e89001cd67",
+      "signals": {
+        "role_tokens": [
+          18,
+          34
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/requests/RequestTimeline.jsx",
+      "sha256": "3fa591d001ba2598fd3fb5d6be3342a24e7314e63b6415049e54cf06a10b12f2",
+      "signals": {
+        "role_tokens": [
+          169
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/requests/RequestViewModeToggle.jsx",
+      "sha256": "dda8289f412eb9e51ccc0249522fb6b2e7f2c23fbcb09209883a1ef5496fa38d",
+      "signals": {
+        "role_tokens": [
+          41
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/ui/NotificationBell.jsx",
+      "sha256": "ef4e237cb2af625e4589951f9aa25c18aeb5ed01d851b021860e9a293ee90086",
+      "signals": {
+        "role_tokens": [
+          377
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/ui/NotificationProvider.jsx",
+      "sha256": "f095c9e08a2bafcf8b242fa718d6dd2e4525211aa65f7e76139c57982d4b954d",
+      "signals": {
+        "role_tokens": [
+          73
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/workspaces/ApprovalDecisionSummary.jsx",
+      "sha256": "c6a29e60369729fb16e17935799dbf862cb1ef574ffbca73bd958850653d391a",
+      "signals": {
+        "role_tokens": [
+          11
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/components/workspaces/WorkspaceTableScroll.jsx",
+      "sha256": "edce0e885c762573f3e38b1e5898c7910443ad3ec6ff9fad5b15a68096eb7c85",
+      "signals": {
+        "role_tokens": [
+          16
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/config/contractApprovalRules.js",
+      "sha256": "530509a8fe6bd6523329588a5a2cb2ba0c79a6fc56ac5f0c5856a783c7cb6f01",
+      "signals": {
+        "role_literal_hint": [
+          3,
+          37
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/config/featureRegistry.js",
+      "sha256": "af54b937a367f506a680fc0d1d86bb2989a1c24e440461e267d6a887e7e81dc7",
+      "signals": {
+        "role_literal_hint": [
+          6,
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/hooks/useApprovalsData.js",
+      "sha256": "007c73de1b729fb50c090a99ba8750e6f398bdcb57042b338b1c6dee6f1228d5",
+      "signals": {
+        "role_tokens": [
+          54,
+          97,
+          98,
+          179,
+          182,
+          256,
+          258,
+          664,
+          665,
+          727,
+          757,
+          780,
+          815,
+          903
+        ],
+        "role_literal_hint": [
+          54,
+          97,
+          179,
+          256,
+          664,
+          727,
+          757,
+          780,
+          815,
+          903
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/hooks/useDirectPurchaseCommunications.js",
+      "sha256": "8021345a6b57f11047f6a39f98441b38f72bf389d4604953effb7d8875001737",
+      "signals": {
+        "role_tokens": [
+          4,
+          7,
+          15
+        ],
+        "role_literal_hint": [
+          5
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/hooks/useStatusCommunications.js",
+      "sha256": "a76f56431e3efa0382ecccdc9b6e9abe8df805e94d12f1aeb0ee63e931c4e75c",
+      "signals": {
+        "role_tokens": [
+          4,
+          6,
+          14,
+          94
+        ],
+        "role_literal_hint": [
+          16,
+          20
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/AdminTools.jsx",
+      "sha256": "75c1f4f0939fb4a9b74c593729853d645fb1bbbfe2d87e262364a67e98f22e9c",
+      "signals": {
+        "role_tokens": [
+          157,
+          158,
+          416
+        ],
+        "role_literal_hint": [
+          158
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/AiAssistantPage.jsx",
+      "sha256": "1ea2a0a404239d4414d6e7409e8fb37bb68b3c57c4beaa7eba4395d8e623d2da",
+      "signals": {
+        "role_tokens": [
+          118,
+          131
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/AllRequestsPage.jsx",
+      "sha256": "ba2336b6d542a252a85548f9f2a97d1f6c3fad2b7ab9c51974972c2f2a5f8bcb",
+      "signals": {
+        "role_tokens": [
+          150,
+          411,
+          423,
+          491
+        ],
+        "role_literal_hint": [
+          80,
+          493,
+          891
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ApprovalDelegationsPage.jsx",
+      "sha256": "a7168969ad83091dc724c89497eab0f019e2c596c80994058cf85c0b09e52aff",
+      "signals": {
+        "role_tokens": [
+          145,
+          192,
+          197,
+          202
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ApprovalHistory.jsx",
+      "sha256": "d94b6856cc7ff7aecb0ee6230483a751933b93bff62c5be713ce0f9eaeb6c192",
+      "signals": {
+        "role_tokens": [
+          45
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ApprovalPoliciesPage.jsx",
+      "sha256": "df65b6fb714070a3eda05ac0418652869fd4b01b31cef4373cf2b4b73b713ccc",
+      "signals": {
+        "role_tokens": [
+          636,
+          644,
+          660,
+          1107,
+          1505,
+          1728,
+          1811,
+          1961,
+          2002
+        ],
+        "role_literal_hint": [
+          42,
+          107,
+          108,
+          109
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ApprovalsPanel.jsx",
+      "sha256": "e4b17a2d51a01139d695c0d46553a8d6fa338e10ba2847dbd0c6a09b297eb4ca",
+      "signals": {
+        "role_tokens": [
+          457,
+          604,
+          788,
+          910,
+          980
+        ],
+        "role_literal_hint": [
+          457,
+          604,
+          734,
+          788,
+          980
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/AssignedRequestsPage.jsx",
+      "sha256": "9bc321a8ad7d759f333985f4ea5c4bd8dc92b9dfb16446d8f3ef2f87a00b594c",
+      "signals": {
+        "role_tokens": [
+          1645
+        ],
+        "role_literal_hint": [
+          744
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/AuditRegistryPage.jsx",
+      "sha256": "fe058a9d5a5317309f777e0ca9fc9b8cbd8ccc7925b4b1b84b7b4da2f13c7b47",
+      "signals": {
+        "role_tokens": [
+          34
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/AuditRequestsPage.jsx",
+      "sha256": "95f8647648af95719ecf5231fb8d2108e95530df07431676e439377829bc3014",
+      "signals": {
+        "role_literal_hint": [
+          59,
+          252
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/BudgetControlPage.jsx",
+      "sha256": "f38fae6a05a7de8da11701f1e408e419f2df534c0101406598c02f605f03b425",
+      "signals": {
+        "role_tokens": [
+          79
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ChangePassword.jsx",
+      "sha256": "1dd4b2d6f55374e6e3c8a01391c56f467d06f9a70a6f3db0be43b07b377d9ada",
+      "signals": {
+        "role_tokens": [
+          81
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ClosedRequestsPage.jsx",
+      "sha256": "64665f0b32ef93e5f4c38259ef10395c11cc9e937eb3d493cea741b57405d6b7",
+      "signals": {
+        "role_tokens": [
+          291,
+          744
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/CompletedAssignedRequestsPage.jsx",
+      "sha256": "905921ab579e2bf93fff14127ab4e9839789bf75760eca222290445a273e88c3",
+      "signals": {
+        "role_literal_hint": [
+          47,
+          357
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ContractApprovalStageMonitor.jsx",
+      "sha256": "9648bc58a48fd9b6c8c7641bda44db2cbb9fc2460faee87a01276331521f1ad0",
+      "signals": {
+        "role_tokens": [
+          55,
+          165,
+          207,
+          260,
+          276,
+          284
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ContractsPage.jsx",
+      "sha256": "8e02d1b0f45a9abcb36a13dee744643a8af34581d7e62ad0872f5e4504dbeca0",
+      "signals": {
+        "role_tokens": [
+          90,
+          400,
+          1766
+        ],
+        "role_literal_hint": [
+          403
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/DepartmentPrioritiesPage.jsx",
+      "sha256": "e6c34c824bdaeae21b49e87f5d9a1f8542958ba15cf690263e8eb7c7a4d3656f",
+      "signals": {
+        "role_tokens": [
+          62,
+          72
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/DepartmentRequestedItemsBoard.jsx",
+      "sha256": "c03a3b8efe3bee1d9e28fa61c20e50677ab4a732dcddba384e0f5453e2054f8a",
+      "signals": {
+        "role_tokens": [
+          453,
+          456
+        ],
+        "role_literal_hint": [
+          80,
+          360
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/DeviceDemosPage.jsx",
+      "sha256": "78aadc82dac5bad1e428180a3eb055136ca8a454436cd349ad01bd06d5be419a",
+      "signals": {
+        "role_tokens": [
+          220,
+          332,
+          346,
+          475,
+          478,
+          505,
+          520,
+          634,
+          807,
+          836,
+          839,
+          846,
+          1316,
+          1360
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/EquipmentManagementPage.jsx",
+      "sha256": "67c0d9bebaeebeaf47963e6c7b89308a2bbcf1cddfae082eeedcba4b9f696071",
+      "signals": {
+        "role_tokens": [
+          62
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/EvaluationDetailsPage.jsx",
+      "sha256": "0074f86c2680c8b5357a558854841d82270059cfbb4557ab7e0eb81b813929ce",
+      "signals": {
+        "role_tokens": [
+          87,
+          111,
+          276,
+          316
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/FixedAssetsWorkspace.jsx",
+      "sha256": "b02dfbb88fe20fa767e252aed0f89d6181b0a1e22d79f16be2bc64d6e7ecd115",
+      "signals": {
+        "role_tokens": [
+          16,
+          22
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/HistoricalRequestsImportPage.jsx",
+      "sha256": "0b6d7adadb18259dbe4bd65a7b29978c776ac899d2dcf58aa462b058e09df2a8",
+      "signals": {
+        "role_tokens": [
+          516,
+          517,
+          624
+        ],
+        "role_literal_hint": [
+          516
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/InstitutionalPrioritiesPage.jsx",
+      "sha256": "0c6cd2090da8499396635a0b19d19df9e8b47bedad904995fbe16d4cf650f69a",
+      "signals": {
+        "role_tokens": [
+          7
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ItemRecallsPage.jsx",
+      "sha256": "25ddc43e28dee86fbfb495da679ea7b178cb7b462de1be8bac05a777908e8002",
+      "signals": {
+        "role_tokens": [
+          68,
+          69,
+          72,
+          73
+        ],
+        "role_literal_hint": [
+          13,
+          15,
+          20,
+          22
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/LegacyTechnicalInspectionsPage.jsx",
+      "sha256": "d3c5367939fd9fe500db14600bb4c214d6cb2dd579614307ecbc14b3b9cbb1c9",
+      "signals": {
+        "role_literal_hint": [
+          833
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/Login.jsx",
+      "sha256": "6a1b728e00a91bfc44905c7cb64240c8577b13d45ebe3d1e1074a38c2a8a44d7",
+      "signals": {
+        "role_tokens": [
+          97
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/Management.jsx",
+      "sha256": "db88f27e82eea93da7a8fd00cdbbdc249875d5bea908049483e2091b63b466c1",
+      "signals": {
+        "role_tokens": [
+          21,
+          35,
+          61,
+          102,
+          155,
+          216,
+          257,
+          262,
+          285,
+          292,
+          381,
+          391,
+          400,
+          435,
+          518,
+          521,
+          522,
+          764,
+          769,
+          775,
+          776,
+          797,
+          802,
+          810,
+          819,
+          823,
+          1121,
+          1140,
+          1148,
+          1444,
+          1445,
+          1479,
+          1484,
+          1537,
+          1539,
+          1542,
+          1543,
+          1544,
+          1545,
+          1614,
+          1615,
+          1618,
+          1619,
+          1620,
+          1625,
+          2247,
+          2251,
+          2256,
+          2257,
+          2258,
+          2263,
+          2352,
+          2414,
+          2415,
+          2418,
+          2419,
+          2420,
+          2541,
+          2729,
+          2744,
+          2751,
+          2760,
+          2772,
+          2775,
+          2786,
+          2796,
+          2813,
+          2820,
+          2821,
+          2833,
+          2834,
+          2836,
+          2845,
+          2849,
+          2865,
+          2870,
+          2872,
+          2874,
+          3407,
+          3436,
+          3586,
+          3605
+        ],
+        "medication_flag": [
+          25,
+          1129,
+          1153,
+          1717,
+          1721,
+          1725
+        ],
+        "role_literal_hint": [
+          262,
+          285,
+          339
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/MyEvaluationsPage.jsx",
+      "sha256": "b6ab34c336d810bc894bbcaa2e5590dc930dc54fbf92963b786082ae87161540",
+      "signals": {
+        "role_tokens": [
+          81,
+          284
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/MyMaintenanceRequests.jsx",
+      "sha256": "09318c9fd35aedbed4cbc65a85bce1b0f58e24b4048d9535ba3e8f1ea1813185",
+      "signals": {
+        "role_tokens": [
+          104,
+          691,
+          928,
+          937,
+          947
+        ],
+        "role_literal_hint": [
+          1004,
+          1008
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/OpenRequestsPage.jsx",
+      "sha256": "b94a66021d993cfbed0751449ba0345ba9f9e1e6613c1c76505075a9f5deb95d",
+      "signals": {
+        "role_tokens": [
+          160,
+          1014
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/OrganizationHierarchy.jsx",
+      "sha256": "a76a2e890772a6ba4376772a2c2d7750851a825ea581733030f4a4e13474e01f",
+      "signals": {
+        "role_tokens": [
+          102,
+          105,
+          120,
+          1196,
+          1200,
+          1202,
+          1303
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/PlanningWorkbench.jsx",
+      "sha256": "17f41fed5b2f2e95e5b4c7f901472cc928fb236e70a87cb68632a7d6eaf6c54d",
+      "signals": {
+        "role_tokens": [
+          665,
+          805,
+          1002,
+          1021,
+          1311
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/PreprocurementTechnicalReviewsPage.jsx",
+      "sha256": "4e461dcc49a2cdfa6b15d42a41c6af2bbe5061c4a517763cbfec1dc9d8f5ffb9",
+      "signals": {
+        "role_tokens": [
+          225,
+          315,
+          329,
+          784,
+          787,
+          813,
+          917,
+          1115
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ProcureToPayDashboardPage.jsx",
+      "sha256": "d23c7cb7faf1fde06d82ee8d92fa19f339f55b9e79b8256321060f2413486d52",
+      "signals": {
+        "role_tokens": [
+          100
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ProcureToPayGoodsReceiptsPage.jsx",
+      "sha256": "c967f79ff6dae94179d506aec093d0202578084aed4e37444306116d270e6db6",
+      "signals": {
+        "role_tokens": [
+          409,
+          410,
+          430,
+          431
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ProcureToPayInvoicesPage.jsx",
+      "sha256": "14cb53dc97cfb015e4f062282136f40550bf2c0c2042e19a603be17bb178064f",
+      "signals": {
+        "role_tokens": [
+          194
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ProcureToPayLifecyclePage.jsx",
+      "sha256": "aa4c89f7969b311034e3e3a2d9680ea030388286401ac8b9d2ec481ea26ad797",
+      "signals": {
+        "role_tokens": [
+          94,
+          95
+        ],
+        "role_literal_hint": [
+          94
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ProcureToPayPurchaseOrdersPage.jsx",
+      "sha256": "b78bdcd62d4de3f890c121237e96c5a8972be5309a39a1ec675c7ee6c81a5ac7",
+      "signals": {
+        "role_tokens": [
+          368,
+          369
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ProcurementEvaluationsPage.jsx",
+      "sha256": "06f49784b3af4df9bc4025c223be35a67b9e69ebab5f632549adc81976661438",
+      "signals": {
+        "role_tokens": [
+          190,
+          254
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ProcurementPlansPage.jsx",
+      "sha256": "c516a46e830051b535a4b751e5280a84b18d51c6baa77fc8d09e389572a0ee20",
+      "signals": {
+        "role_tokens": [
+          451
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/ProcurementPriorityManagementPage.jsx",
+      "sha256": "062d7adb5362bf57514b539ff584e05abbce99822859da2373d9ba4086c24b37",
+      "signals": {
+        "role_tokens": [
+          263,
+          268,
+          333,
+          426,
+          432,
+          437,
+          439,
+          802,
+          926,
+          957,
+          1084,
+          1087,
+          1119,
+          1151,
+          1167
+        ],
+        "role_literal_hint": [
+          248
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/Register.jsx",
+      "sha256": "5aadb4adab8fee9b2742ae18fe55975f3aa96f5ce1e997adf532aac22db01c57",
+      "signals": {
+        "role_tokens": [
+          14,
+          39,
+          183,
+          184,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198
+        ],
+        "role_literal_hint": [
+          14,
+          38,
+          189,
+          190,
+          196,
+          197
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/RequestAccount.jsx",
+      "sha256": "3eac9364ad9b88707a14239a4c84818b2456b8cb5b1690f82a3199ae5c634307",
+      "signals": {
+        "role_tokens": [
+          220
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/RequestDetailWorkspace.jsx",
+      "sha256": "f9c999d399b967ffa6247ffa45d7ddf3066a45a006f11506add5212574697767",
+      "signals": {
+        "role_tokens": [
+          465,
+          466,
+          473,
+          490,
+          627
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/RfxPortalPage.jsx",
+      "sha256": "3ac0589aa24264ed7d3b2db89d52da9e32aba9ce6c66023382794740663e532f",
+      "signals": {
+        "role_tokens": [
+          558,
+          559,
+          560
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/SparePartDetailPage.jsx",
+      "sha256": "3ce3e224b8558e0401db08d95ac8a25811910dc8ce196ce6e9552d7b030cc973",
+      "signals": {
+        "role_tokens": [
+          2
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/SparePartFormPage.jsx",
+      "sha256": "c470b3f4a27ee19712fcfefa2c7b00bffbe50eb5f7b56d6a4cbd3ce8758a77d4",
+      "signals": {
+        "role_tokens": [
+          21,
+          26
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/SparePartsRegisterPage.jsx",
+      "sha256": "359e1aeb252e6742fc7aa01131067a7ae68b304cd7c9207bd71fdd8bb1518b11",
+      "signals": {
+        "role_tokens": [
+          11
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/StockItemMappingWorkspace.jsx",
+      "sha256": "38ec4cbe8fe1209012cb9c2759467e01877adbc8619952c4c254a83075042e73",
+      "signals": {
+        "role_tokens": [
+          125,
+          129,
+          239,
+          405,
+          652
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/SupplierEvaluationsPage.jsx",
+      "sha256": "4d09728a02919420c1e8ac270ff240a7ca507324e8b58e9183a8bc714dde02d1",
+      "signals": {
+        "role_tokens": [
+          189
+        ],
+        "role_literal_hint": [
+          191,
+          192,
+          193
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/SupplierPortalReadinessPage.jsx",
+      "sha256": "38476dda5cf74579dec40beb8778e5ef7be2f46b785ad5023d44496848c05f05",
+      "signals": {
+        "role_tokens": [
+          9
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/SupplyChainPerformancePage.jsx",
+      "sha256": "c622ff30c51218ef29228fddcb3784d546e306eff8fcb6bc7816e719d04a8258",
+      "signals": {
+        "role_tokens": [
+          15,
+          46
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/SurgicalConsignmentsPage.jsx",
+      "sha256": "1afea2cdfb5d62366a4998af7b1785818395fb4a52b242a7657c4a45e14f78a6",
+      "signals": {
+        "role_tokens": [
+          382,
+          402,
+          493,
+          499,
+          707,
+          711,
+          781,
+          923,
+          925,
+          1015,
+          1029,
+          1635,
+          1665,
+          1797,
+          1798
+        ],
+        "role_literal_hint": [
+          734,
+          925,
+          1015,
+          1029
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/TaskManagementPage.jsx",
+      "sha256": "ff91178d888cfae8bfb43d428d11cec5eecdf590c18176ffff1e8ad1d939e96c",
+      "signals": {
+        "role_tokens": [
+          12,
+          13,
+          116
+        ],
+        "role_literal_hint": [
+          13
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/TechnicalInspectionsPage.jsx",
+      "sha256": "7ca4cfc9c77742b102e35cdbdaa21cbcc56363d2334ef1a8181ed18d1f986a93",
+      "signals": {
+        "role_tokens": [
+          225,
+          235,
+          243,
+          255,
+          285
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/WarehouseSupplyRequestsPage.jsx",
+      "sha256": "d81c83aa57db642696284f6c59fbcca8b3884e41fad937a1fe34bb3acaf7c0f4",
+      "signals": {
+        "role_tokens": [
+          560
+        ],
+        "role_literal_hint": [
+          559
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/WarehouseSupplyTemplatesPage.jsx",
+      "sha256": "a328055842d192c096d8ce11c23b845aacd47427e4725134ba20c5ca0e47ae26",
+      "signals": {
+        "role_tokens": [
+          130
+        ],
+        "role_literal_hint": [
+          130
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/WorkloadAnalysis.jsx",
+      "sha256": "6d453b503639ce9820bf1b887b0be4fc3aa5b11c499eafd17e4e93ccd45fb820",
+      "signals": {
+        "role_tokens": [
+          204,
+          214
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/custody/CustodyApprovals.jsx",
+      "sha256": "b5f70b6013af52d945a8f1e0e8804af17b717feea5e50c8dc499a3f958894803",
+      "signals": {
+        "role_tokens": [
+          81,
+          82,
+          138
+        ],
+        "role_literal_hint": [
+          82
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/custody/CustodyIssueForm.jsx",
+      "sha256": "63dc03ad7017b6eb9b004852d4b710dc1dda660cd91906aba2dd9ee2f2341764",
+      "signals": {
+        "role_tokens": [
+          437
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/fixed-assets/Operations.jsx",
+      "sha256": "7d0945184633b723daf4d6a3f5c86b647f4c415dcb3d7e5159c93f69b740a2f6",
+      "signals": {
+        "role_tokens": [
+          108,
+          251,
+          360,
+          416,
+          585
+        ],
+        "role_literal_hint": [
+          775
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/fixed-assets/PhysicalInventory.jsx",
+      "sha256": "2e70797ecc1e233a755b00208bc1d7ac96c01cc29d8f2acfcd0617112479e335",
+      "signals": {
+        "role_tokens": [
+          12,
+          14
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/fixed-assets/RfidJobQueue.jsx",
+      "sha256": "7717f5c62fd06ed52ac5fdca927407c6c70867f0038a1e92d6ff4b89413ff2aa",
+      "signals": {
+        "role_tokens": [
+          85
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/fixed-assets/RfidOperations.jsx",
+      "sha256": "48f325b7d46ce7177e7aacad656ad45d1e7ba346db403630a9850aa3f7bb3a40",
+      "signals": {
+        "role_tokens": [
+          57,
+          65
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/requests/GuidedRequestPage.jsx",
+      "sha256": "ad0c684475594330d8d593b79f993cd96e4d0ae021d88558058ff820b5693e12",
+      "signals": {
+        "role_tokens": [
+          244,
+          574,
+          616,
+          666,
+          689
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/requests/ITRequestForm.jsx",
+      "sha256": "6cc28c1129792922a17d88d42f0584159e2455607bea5904a8c942141aeb1062",
+      "signals": {
+        "role_tokens": [
+          297
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/requests/MaintenanceRequestForm.jsx",
+      "sha256": "9b4b57d0126ede50d515848b49b440c5a488071e92330e0e2f7d3eb8f1554e6f",
+      "signals": {
+        "role_tokens": [
+          234
+        ],
+        "role_literal_hint": [
+          164,
+          312,
+          313,
+          314
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/requests/MedicalDeviceRequestForm.jsx",
+      "sha256": "eadeb81877f44166cad8208e1cfe95069b521155ac10bdec511723ca8b365cea",
+      "signals": {
+        "role_tokens": [
+          352,
+          464,
+          484,
+          504,
+          585
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/requests/MedicationRequestForm.jsx",
+      "sha256": "8b9d19c7c8b054e25fff475693ff64c4d563f2b4140b46474e8d428c49dbeacd",
+      "signals": {
+        "role_tokens": [
+          29,
+          293
+        ],
+        "medication_flag": [
+          274
+        ],
+        "role_literal_hint": [
+          29
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/requests/RequestSubmittedPage.jsx",
+      "sha256": "157e1f9153c434fed9a97d5019df49108ad8aa2b229bf6d5eed211cc87ee7a3d",
+      "signals": {
+        "role_tokens": [
+          186,
+          224
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/requests/RequestTypeSelector.jsx",
+      "sha256": "d2e8b465a3e1437973f2b645bcbf42b47c1239303e9b9c80c7d3c9c9e6e74927",
+      "signals": {
+        "role_tokens": [
+          58,
+          68,
+          77,
+          95,
+          113,
+          171,
+          172,
+          205,
+          215,
+          225,
+          250,
+          281,
+          306,
+          343,
+          374,
+          414,
+          658,
+          664,
+          731,
+          741
+        ],
+        "medication_flag": [
+          171,
+          172,
+          348,
+          379,
+          689
+        ],
+        "role_literal_hint": [
+          58,
+          68,
+          78,
+          80,
+          82,
+          83,
+          96,
+          98,
+          100,
+          101,
+          113,
+          172,
+          205,
+          215,
+          226,
+          227,
+          229,
+          232,
+          251,
+          255,
+          257,
+          282,
+          286,
+          288,
+          289,
+          306
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/requests/StockRequestForm.jsx",
+      "sha256": "3e9af622491a84f08b68cef3e27098e6cbfe6d05759495a07db9ef6c2a9a142c",
+      "signals": {
+        "role_tokens": [
+          752,
+          865,
+          870,
+          971
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/pages/requests/SupplyItemsPage.jsx",
+      "sha256": "9d8cd0f3fc2cde19dfc3b83f58b2edfac057024be93c8ad65625b1253b6f3b94",
+      "signals": {
+        "role_tokens": [
+          186,
+          196
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/utils/approvalBottlenecks.js",
+      "sha256": "3607bce32c684cfc4ff239ccfc76917fa632462ee6f176d31f4b05db948f6097",
+      "signals": {
+        "role_tokens": [
+          18
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/utils/maintenanceApprovalStatus.js",
+      "sha256": "6d84a0e09c649321c186cbdce14b2b18dd30ff5a409693949179a7faabad966e",
+      "signals": {
+        "role_tokens": [
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/utils/pendingApprovalSteps.js",
+      "sha256": "d2f9b258b144d586448c33a8ca413f1652b68d9e3f90d092c23151ab40c55a08",
+      "signals": {
+        "role_tokens": [
+          2,
+          27,
+          30,
+          52
+        ]
+      }
+    },
+    {
+      "path": "purchase-frontend/src/utils/requestSubmission.js",
+      "sha256": "49403b59e59e1f0257829468b844646d2fd3de66088614c6c6221da511cbcb70",
+      "signals": {
+        "role_tokens": [
+          181
+        ]
+      }
+    }
+  ]
+}
