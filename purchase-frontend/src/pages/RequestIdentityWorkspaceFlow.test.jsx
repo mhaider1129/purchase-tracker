@@ -98,3 +98,21 @@ test('Arabic workspace translates procurement controls without changing original
  await waitFor(()=>expect(api.post).toHaveBeenCalledWith('/requests/90/items/12/procurement-events',expect.objectContaining({procurement_quantity:2,procurement_unit_of_measure:'Piece',units_per_package:1})));
  await act(async()=>{await i18n.changeLanguage('en');});
 });
+
+test.each([
+ [false, true, 0, false, /Fully purchasing the items does not complete delivery/],
+ [false, true, 1, false, /pending technical inspection/],
+ [false, false, 0, false, /Required approvals/],
+ [false, true, 0, true, /evidence is inconsistent/],
+ [true, true, 0, false, null],
+])('completion button follows verified readiness, not fully purchased quantities (%s,%s,%s,%s)',async(canComplete,approved,pendingInspection,evidenceGap,reason)=>{
+ await i18n.changeLanguage('en');
+ const workspace={request:{request_id:1463,request_status:'Fully Procured',procurement_status:'Fully Procured',approval_status:'Approved'},items:[{item_id:12,item_name:'Blanket',requested_quantity:30,purchased_quantity:30,remaining_quantity:0,procurement_status:'purchased'}],completion:{can_complete:canComplete,approved_demand:approved,legacy_inspection_pending_count:pendingInspection,evidence_gap:evidenceGap,items:[]},available_actions:['mark_request_completed']};
+ api.get.mockImplementation(async url=>({data:url.includes('full-details')?workspace:[]}));
+ render(<MemoryRouter initialEntries={['/requests/1463']}><Routes><Route path="/requests/:id" element={<RequestDetailWorkspace/>}/></Routes></MemoryRouter>);
+ const button=await screen.findByRole('button',{name:'Mark Completed'});
+ expect(button.disabled).toBe(!canComplete);
+ expect(button.getAttribute('aria-describedby')).toBe(canComplete ? null : 'request-completion-blocker');
+ expect(screen.queryByText(reason || /Fully purchasing the items does not complete delivery/) === null).toBe(canComplete);
+ expect(screen.queryByText('Partially Procured')).not.toBeInTheDocument();
+});

@@ -987,5 +987,14 @@
   "Priority Management took too long to respond. Try again.": "استغرقت إدارة الأولويات وقتاً طويلاً للاستجابة. حاول مرة أخرى.",
   "Unit cost (required)": "تكلفة الوحدة (مطلوبة)",
   "Enter unit cost": "أدخل تكلفة الوحدة",
-  "Item history, attachments and manual closure": "سجل الأصناف والمرفقات والإغلاق اليدوي"
+  "Item history, attachments and manual closure": "سجل الأصناف والمرفقات والإغلاق اليدوي",
+  "Fully Procured": "مشتراة بالكامل",
+  "Receiving and fulfillment": "الاستلام وتلبية الطلب",
+  "Record accepted receipt or verified warehouse issue before completing the request": "سجل الاستلام المقبول أو الصرف المخزني الموثق قبل إكمال الطلب",
+  "Verified completion information is unavailable. Refresh the workspace.": "معلومات الإكمال الموثقة غير متاحة. حدّث مساحة العمل.",
+  "This request is cancelled, rejected or closed. Completion is unavailable.": "هذا الطلب ملغى أو مرفوض أو مغلق. الإكمال غير متاح.",
+  "Required approvals must be completed before request completion.": "يجب استكمال الموافقات المطلوبة قبل إكمال الطلب.",
+  "A pending technical inspection must be resolved before request completion.": "يجب حسم الفحص الفني المعلّق قبل إكمال الطلب.",
+  "Completion evidence is inconsistent or incomplete and requires review.": "أدلة الإكمال غير متسقة أو ناقصة وتحتاج إلى مراجعة.",
+  "Fully purchasing the items does not complete delivery. Record accepted receipt or verified warehouse issue before completing this request.": "شراء جميع المواد لا يعني اكتمال التسليم. سجل الاستلام المقبول أو الصرف المخزني الموثق قبل إكمال هذا الطلب."
 }

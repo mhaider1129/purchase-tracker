@@ -987,5 +987,14 @@
   "Priority Management took too long to respond. Try again.": "Priority Management took too long to respond. Try again.",
   "Unit cost (required)": "Unit cost (required)",
   "Enter unit cost": "Enter unit cost",
-  "Item history, attachments and manual closure": "Item history, attachments and manual closure"
+  "Item history, attachments and manual closure": "Item history, attachments and manual closure",
+  "Fully Procured": "Fully Procured",
+  "Receiving and fulfillment": "Receiving and fulfillment",
+  "Record accepted receipt or verified warehouse issue before completing the request": "Record accepted receipt or verified warehouse issue before completing the request",
+  "Verified completion information is unavailable. Refresh the workspace.": "Verified completion information is unavailable. Refresh the workspace.",
+  "This request is cancelled, rejected or closed. Completion is unavailable.": "This request is cancelled, rejected or closed. Completion is unavailable.",
+  "Required approvals must be completed before request completion.": "Required approvals must be completed before request completion.",
+  "A pending technical inspection must be resolved before request completion.": "A pending technical inspection must be resolved before request completion.",
+  "Completion evidence is inconsistent or incomplete and requires review.": "Completion evidence is inconsistent or incomplete and requires review.",
+  "Fully purchasing the items does not complete delivery. Record accepted receipt or verified warehouse issue before completing this request.": "Fully purchasing the items does not complete delivery. Record accepted receipt or verified warehouse issue before completing this request."
 }
