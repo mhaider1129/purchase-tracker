@@ -1,5 +1,5 @@
 {
-  "status": "PROPOSAL_ONLY_NOT_APPLIED",
+  "status": "AUTHORIZED_REFRESH_APPLIED",
   "releaseRef": "wici-final-dispositions-2026-11-29-r1",
   "oldApplicationDigest": "c8d024e43b65dded8bf95165417f672f2b1ebc008f84df730662e06bcb2f734f",
   "proposedApplicationDigest": "4b5ed6c3f20c2d4e912a7c5e8bd95fca4eea9eb16b56e06928915e8fcd870c2d",
@@ -97,6 +97,13 @@
   "permittedBundleDifferences": "Only aggregate source digest and new release reference; exact SQL-body comparison required",
   "historicalMigrationChanges": false,
   "hostedSQLAuthorized": false,
-  "approvalStatus": "SEPARATE_EXACT_SCOPE_APPROVAL_REQUIRED",
-  "approvalBlockReason": "Automatic approval review rejected protected-artifact updates for this fourteen-source scope; no protected file was changed."
+  "approvalStatus": "AUTHORIZED_BY_OWNER_AFTER_EXACT_SCOPE_REQUEST",
+  "approvalBlockReason": "Prior rejection was resolved by the owner request to fix PR120 following the explicit fourteen-source approval question.",
+  "bundleVerification": {
+    "oldSha256": "0511865c2a5f161ae0d2b8c1011f684c5c3bb3a3aee6a1ab4101f957c0056145",
+    "newSha256": "bd9faf414e0db80e1eacb3f684cbc1e90d77f6d0248e3548335a80df6127000f",
+    "onlySourceDigestAndReleaseReference": true,
+    "otherLockedArtifactsUnchanged": 104,
+    "remainingInventoryFindings": 0
+  }
 }
