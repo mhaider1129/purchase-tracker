@@ -996,5 +996,20 @@
   "Required approvals must be completed before request completion.": "يجب استكمال الموافقات المطلوبة قبل إكمال الطلب.",
   "A pending technical inspection must be resolved before request completion.": "يجب حسم الفحص الفني المعلّق قبل إكمال الطلب.",
   "Completion evidence is inconsistent or incomplete and requires review.": "أدلة الإكمال غير متسقة أو ناقصة وتحتاج إلى مراجعة.",
-  "Fully purchasing the items does not complete delivery. Record accepted receipt or verified warehouse issue before completing this request.": "شراء جميع المواد لا يعني اكتمال التسليم. سجل الاستلام المقبول أو الصرف المخزني الموثق قبل إكمال هذا الطلب."
+  "Fully purchasing the items does not complete delivery. Record accepted receipt or verified warehouse issue before completing this request.": "شراء جميع المواد لا يعني اكتمال التسليم. سجل الاستلام المقبول أو الصرف المخزني الموثق قبل إكمال هذا الطلب.",
+  "Close with exceptions": "إغلاق مع استثناءات",
+  "Close this request with exceptions? This does not confirm delivery or settle financial obligations. Review the final decisions and enter a reason (10 to 2000 characters).": "هل تريد إغلاق هذا الطلب مع استثناءات؟ لا يؤكد ذلك التسليم ولا يسوي الالتزامات المالية. راجع القرارات النهائية وأدخل السبب (من 10 إلى 2000 حرف).",
+  "A closure reason of 10 to 2000 characters is required.": "يلزم إدخال سبب الإغلاق من 10 إلى 2000 حرف.",
+  "Closure failed. Refresh and review the current item decisions.": "تعذر الإغلاق. حدّث الصفحة وراجع قرارات المواد الحالية.",
+  "Final item decisions are recorded. You may close this legacy request with exceptions; outstanding or unverified fulfillment will be preserved.": "تم تسجيل القرارات النهائية للمواد. يمكنك إغلاق هذا الطلب السابق مع استثناءات؛ وستبقى التلبية غير المكتملة أو غير الموثقة محفوظة.",
+  "Request closed": "الطلب مغلق",
+  "Review recorded closure exceptions and fulfillment evidence": "راجع استثناءات الإغلاق المسجلة وأدلة تلبية الطلب",
+  "Final item decisions recorded": "تم تسجيل القرارات النهائية للمواد",
+  "Close with exceptions after reviewing the final item decisions": "أغلق مع استثناءات بعد مراجعة القرارات النهائية للمواد",
+  "Procurement closed": "أُغلق إجراء الشراء",
+  "Final decisions recorded": "تم تسجيل القرارات النهائية",
+  "This request is closed. Outstanding or unverified fulfillment remains recorded; closure does not confirm delivery.": "هذا الطلب مغلق. تبقى التلبية غير المكتملة أو غير الموثقة مسجلة؛ ولا يؤكد الإغلاق التسليم.",
+  "Closed with outstanding or unverified fulfillment": "مغلق مع تلبية غير مكتملة أو غير موثقة",
+  "This request has governed sourcing or fulfillment records. Use its existing receipt, issue and completion workflow.": "هذا الطلب مرتبط بسجلات توريد أو تلبية محكومة. استخدم مسار الاستلام والصرف والإكمال الحالي.",
+  "One or more item decisions are not final. Review pending and partial items before closing procurement.": "قرار مادة أو أكثر غير نهائي. راجع المواد المعلقة والجزئية قبل إغلاق الشراء."
 }

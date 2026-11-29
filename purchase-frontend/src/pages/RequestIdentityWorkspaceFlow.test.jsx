@@ -4,7 +4,7 @@ import {MemoryRouter,Route,Routes} from 'react-router-dom';
 import RequestDetailWorkspace from './RequestDetailWorkspace';
 import api from '../api/axios';
 import {getItemMasterReferences,searchGenericItems} from '../api/itemMaster';
-jest.mock('../api/axios',()=>({get:jest.fn(),post:jest.fn()}));
+jest.mock('../api/axios',()=>({get:jest.fn(),post:jest.fn(),patch:jest.fn()}));
 jest.mock('../api/itemMaster',()=>({getItemMasterReferences:jest.fn(),searchGenericItems:jest.fn()}));
 jest.mock('../components/ai/AiAssistantDrawer',()=>()=>null);
 jest.mock('../components/ai/RequestAiButton',()=>()=>null);
@@ -109,10 +109,42 @@ test.each([
  await i18n.changeLanguage('en');
  const workspace={request:{request_id:1463,request_status:'Fully Procured',procurement_status:'Fully Procured',approval_status:'Approved'},items:[{item_id:12,item_name:'Blanket',requested_quantity:30,purchased_quantity:30,remaining_quantity:0,procurement_status:'purchased'}],completion:{can_complete:canComplete,approved_demand:approved,legacy_inspection_pending_count:pendingInspection,evidence_gap:evidenceGap,items:[]},available_actions:['mark_request_completed']};
  api.get.mockImplementation(async url=>({data:url.includes('full-details')?workspace:[]}));
- render(<MemoryRouter initialEntries={['/requests/1463']}><Routes><Route path="/requests/:id" element={<RequestDetailWorkspace/>}/></Routes></MemoryRouter>);
+ render(<MemoryRouter initialEntries={['/requests/1463']}><Routes><Route path="/requests/:requestId" element={<RequestDetailWorkspace/>}/></Routes></MemoryRouter>);
  const button=await screen.findByRole('button',{name:'Mark Completed'});
  expect(button.disabled).toBe(!canComplete);
  expect(button.getAttribute('aria-describedby')).toBe(canComplete ? null : 'request-completion-blocker');
  expect(screen.queryByText(reason || /Fully purchasing the items does not complete delivery/) === null).toBe(canComplete);
  expect(screen.queryByText('Partially Procured')).not.toBeInTheDocument();
+});
+
+
+test('final legacy decisions expose reviewed closure without claiming delivery',async()=>{
+ await i18n.changeLanguage('en');
+ const closure={can_close:true,snapshot:'a'.repeat(64),items:[{id:1,item_name:'Biopsy tray',quantity:'5',purchased_quantity:'1',procurement_status:'completed',unit_of_measure:'Piece'},{id:2,item_name:'Declined ampoule',quantity:'50',purchased_quantity:'0',procurement_status:'not_procured',unit_of_measure:'Piece'}]};
+ const workspace={request:{request_id:800,request_status:'Partially Procured',approval_status:'Approved'},items:[],completion:{can_complete:false,approved_demand:true,final_disposition_closure:closure,items:[]},available_actions:['mark_request_completed']};
+ let closed=false;
+ api.get.mockImplementation(async url=>({data:url.includes('full-details')?(closed?{...workspace,request:{...workspace.request,request_status:'Closed'},available_actions:[],completion:{...workspace.completion,final_disposition_closure:{can_close:false},stored_status:'Closed',legacy_completion_without_fulfillment:true}}:workspace):[]}));
+ api.patch.mockImplementation(async()=>{closed=true;return {data:{status:'Closed'}};});
+ const prompt=jest.spyOn(window,'prompt').mockReturnValue('Final decisions reviewed; outstanding quantities are not supplied.');
+ render(<MemoryRouter initialEntries={['/requests/800']}><Routes><Route path="/requests/:requestId" element={<RequestDetailWorkspace/>}/></Routes></MemoryRouter>);
+ const buttons=await screen.findAllByRole('button',{name:'Close with exceptions'});
+ expect(buttons[0]).toBeEnabled();
+ fireEvent.click(buttons[0]);
+ await waitFor(()=>expect(api.patch).toHaveBeenCalledWith('/requests/800/mark-completed',{resolution:'final_dispositions',reason:'Final decisions reviewed; outstanding quantities are not supplied.',snapshot:'a'.repeat(64)}));
+ expect(prompt.mock.calls[0][0]).toContain('1/5 Piece');
+ await screen.findByText('Closed');
+ expect(screen.queryByRole('button',{name:'Close with exceptions'})).not.toBeInTheDocument();
+ expect(screen.getByText(/Outstanding or unverified fulfillment remains recorded/)).toBeInTheDocument();
+ prompt.mockRestore();
+});
+
+test.each([null,'short'])('cancelled or insufficient closure reason does not submit (%s)',async reason=>{
+ jest.clearAllMocks();await i18n.changeLanguage('en');
+ const workspace={request:{request_id:800},items:[],completion:{can_complete:false,items:[],final_disposition_closure:{can_close:true,snapshot:'b'.repeat(64),items:[]}},available_actions:['mark_request_completed']};
+ api.get.mockImplementation(async url=>({data:url.includes('full-details')?workspace:[]}));
+ const prompt=jest.spyOn(window,'prompt').mockReturnValue(reason),alert=jest.spyOn(window,'alert').mockImplementation(()=>{});
+ render(<MemoryRouter initialEntries={['/requests/800']}><Routes><Route path="/requests/:requestId" element={<RequestDetailWorkspace/>}/></Routes></MemoryRouter>);
+ fireEvent.click((await screen.findAllByRole('button',{name:'Close with exceptions'}))[0]);
+ expect(api.patch).not.toHaveBeenCalled();
+ prompt.mockRestore();alert.mockRestore();
 });

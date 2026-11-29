@@ -180,12 +180,14 @@ const CURRENT_STEP_FILTER_OPTIONS = [
   { value: "Received", label: "Received" },
   { value: "Partially Procured", label: "Partially Procured" },
   { value: "Fully Procured", label: "Fully Procured" },
+  { value: "Closed", label: "Closed" },
   { value: "Approved", label: "Approved" },
   ...Object.entries(STEP_LABELS).map(([value, label]) => ({ value, label })),
 ];
 
 export const getCurrentStep = (req) => {
   const status = normalizeStatus(req.status);
+  if (status === "closed") return "Closed";
   if (status === "rejected") return "Rejected";
   if (["cancelled", "canceled"].includes(status)) return "Cancelled";
   if (["on hold", "on_hold"].includes(status)) return "On Hold";

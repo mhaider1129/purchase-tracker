@@ -128,3 +128,11 @@ test('historically fully purchased request displays full purchasing progress rat
  expect(within(guidance).queryByText('Partially Procured')).not.toBeInTheDocument();
  expect(within(guidance).queryByText('Completed')).not.toBeInTheDocument();
 });
+
+test('closed exception requests show history guidance and ignore stale procurement instructions',async()=>{
+ api.get.mockImplementation(async url=>({data:url==='/requests'?{data:[{id:800,status:'Closed',request_type:'Non-Stock',assigned_to:7,next_required_action:'Register procurement progress',current_approver_role:'SCM'}],total:1}:[]}));
+ mount();const guidance=await screen.findByRole('region',{name:'Request progress and next action'});
+ expect(within(guidance).getByText('Closed')).toBeInTheDocument();
+ expect(within(guidance).getByText(/Request closed. Open the workspace/)).toBeInTheDocument();
+ expect(within(guidance).queryByText('Register procurement progress')).not.toBeInTheDocument();
+});

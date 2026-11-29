@@ -1,0 +1,109 @@
+{
+  "status": "AUTHORIZED_REFRESH_APPLIED",
+  "releaseRef": "wici-final-dispositions-2026-11-29-r1",
+  "oldApplicationDigest": "c8d024e43b65dded8bf95165417f672f2b1ebc008f84df730662e06bcb2f734f",
+  "proposedApplicationDigest": "4b5ed6c3f20c2d4e912a7c5e8bd95fca4eea9eb16b56e06928915e8fcd870c2d",
+  "changedSources": [
+    {
+      "path": "controllers/dashboardController.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "d1520aa6c6ac2ec44e477ce848642f4ec296ac133e7faa81972be85ef47dcfe8",
+      "newSha256": "5b13b50eb707c65be510a2c61f683149aed7ae6d1a00d6b7ef82a547368a5d3b"
+    },
+    {
+      "path": "controllers/requestedItemsController.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "7dd419367340c78378d59a4f65ac6f1b895bd8dcec1d11ea7ab2c30dfdb07643",
+      "newSha256": "6b777be7b621de6655fe3f53ebffe3aa9c981a25637b3c82868906a95d48b492"
+    },
+    {
+      "path": "controllers/requests/fetchRequestsController.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "1d337eecd24305528f104e248dd7046f4695388f4db5065b8c3cef85925c57d1",
+      "newSha256": "a25b9542c90bcd603153d360261ecb19570589380dfcf7bdf3dc4cdbb207c7b2"
+    },
+    {
+      "path": "controllers/requests/procurementHistoryController.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "9e13c67c163da0be358b27f48585735f1dbf6733e4b29b92d3a76f3bcfd41ac7",
+      "newSha256": "2d5290fa0e9bfc98097ed144bd1a75b5912fdc129c40702f94d0720a93a73945"
+    },
+    {
+      "path": "controllers/requests/procurementItemEventsController.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "f2cf53031e87f50930f146f3e7c7abcfc3d81af194899a20774082ca17c52b71",
+      "newSha256": "8461f60f9d79af8bbc031ed6e6b59f8a1d7dfee47b6cd52a6496555e1548dddd"
+    },
+    {
+      "path": "controllers/requests/requestWorkspaceController.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "a166959349a96ab0373361f7ad752f5e8bd98baa184cf12852a46135ab94e607",
+      "newSha256": "e16136d703e78768f032ee7dc94e41fd26ab89f54d059bf474cf48b46f8d28a9"
+    },
+    {
+      "path": "controllers/requests/updateRequestsController.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "7afd610370b189d72aeb6a2113959129a31a9de99bce9f76f35d4dba96fba72b",
+      "newSha256": "60df42833238167bf49598a775d17c5d2cebd0b0ddb32e9bafa34846699ee701"
+    },
+    {
+      "path": "controllers/rfxPortalController.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "14ce23c7cebcef23d6c324518310b1d48a69dc94d7dddd1538f8ef1bc5760c2e",
+      "newSha256": "8d18eb73c61ddcd37e0033a74cbd0c6f31559fe199c28f99b1288fa9b23cec83"
+    },
+    {
+      "path": "services/inventoryReservationService.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "f6c67b1e52b7a4562ca7eabf9d4e6bc7c7f2283385897c32b357cab7d2ce559b",
+      "newSha256": "6f89dc7c2dbc2f541e210e466e5e2f9d838e8bd2efc2e6ff45716fb0b109e2c9"
+    },
+    {
+      "path": "services/procurementCompletionService.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "479343e14c25f58ea906f8ea38795ddbeb71d443eb542becb9800b87dde811d2",
+      "newSha256": "61d2037b47f4713ecbb0a9c8e2c2aa509cf709dd2b34fba960492f4270a3cd91"
+    },
+    {
+      "path": "services/procurementReportingService.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "1c140caaf1b3a1d3ac512e6363166b931957697f6ef370d1f2dd118f9b7d02da",
+      "newSha256": "13b002577e55b3cd67d1ce71df2f8454d1b660dcad29cc4fa71efd56a6c7c066"
+    },
+    {
+      "path": "services/purchaseOrderService.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "402a1ea7cb0b8d85cc85b5aa4f5ac867e49624400dd1db99eb3fc44fc94eed4e",
+      "newSha256": "4fd8cc652c836d9df66c926543d9c218780dce7912d5430a0ca255aae96295a3"
+    },
+    {
+      "path": "services/requestFulfillmentSql.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "9157ee1ab4c18167731b26014223d28a874c118292640fc43fba130e26b9752f",
+      "newSha256": "425fd00ff31cd39a263d7f584dbd352b273885f2444f69598e22209bb1a06f41"
+    },
+    {
+      "path": "services/rfxAuthorization.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "4aa4e4b9a679b8d744a9fdddb2d3b67f9a5d66b3d3f10a0df21da915414508f6",
+      "newSha256": "b9e4b54f48435dabe11a23aafe20e1498274ac45441378ffb9f630cf25c2dabc"
+    }
+  ],
+  "requestedFiles": [
+    "purchase-backend/database/releases/migration-inventory.json",
+    "purchase-backend/sql/operator-recovery/wici-production-recovery.sql",
+    "purchase-backend/tests/wiciRecoveryProfiles.test.js"
+  ],
+  "permittedBundleDifferences": "Only aggregate source digest and new release reference; exact SQL-body comparison required",
+  "historicalMigrationChanges": false,
+  "hostedSQLAuthorized": false,
+  "approvalStatus": "AUTHORIZED_BY_OWNER_AFTER_EXACT_SCOPE_REQUEST",
+  "approvalBlockReason": "Prior rejection was resolved by the owner request to fix PR120 following the explicit fourteen-source approval question.",
+  "bundleVerification": {
+    "oldSha256": "0511865c2a5f161ae0d2b8c1011f684c5c3bb3a3aee6a1ab4101f957c0056145",
+    "newSha256": "bd9faf414e0db80e1eacb3f684cbc1e90d77f6d0248e3548335a80df6127000f",
+    "onlySourceDigestAndReleaseReference": true,
+    "otherLockedArtifactsUnchanged": 104,
+    "remainingInventoryFindings": 0
+  }
+}

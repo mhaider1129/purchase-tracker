@@ -2,7 +2,7 @@
 // must never be translated or sent back to APIs as translated values.
 const labels = [
   'Unknown', 'Submitted', 'Pending', 'Approved', 'Rejected', 'Completed',
-  'Canceled', 'Cancelled', 'On Hold', 'Partially Procured', 'Fully Procured', 'Received',
+  'Closed', 'Canceled', 'Cancelled', 'On Hold', 'Partially Procured', 'Fully Procured', 'Received',
   'Available in Stock', 'Purchased', 'Assigned', 'Not Procured', 'Urgent',
   'Routine', 'Emergency', 'Normal', 'High', 'Low', 'Piece', 'Box', 'Pack', 'Pair', 'Set',
   'Internal note', 'Department follow up', 'Supplier follow up', 'Clarification',
@@ -25,6 +25,8 @@ const actions = new Set([
   'Assign request to procurement', 'Procurement execution',
   'Register procurement progress', 'Completion',
   'Mark request completed/received if required', 'Completed',
+  'Request closed', 'Review recorded closure exceptions and fulfillment evidence',
+  'Final item decisions recorded', 'Close with exceptions after reviewing the final item decisions',
   'Receiving and fulfillment',
   'Record accepted receipt or verified warehouse issue before completing the request',
 ]);

@@ -12,7 +12,7 @@ export function getRequestGuidanceKey(request) {
     .trim()
     .toLowerCase();
   if (isCompletedRequestStatus(status)) return "completed";
-  if (["cancelled", "canceled", "rejected"].includes(status)) return "closed";
+  if (["closed", "cancelled", "canceled", "rejected"].includes(status)) return "closed";
   if (["on hold", "on_hold"].includes(status)) return "held";
   if (request.current_approver_role) return "approval";
   if (
@@ -20,6 +20,7 @@ export function getRequestGuidanceKey(request) {
       "approved",
       "assigned",
       "partially procured",
+      "fully procured",
       "technical_inspection_pending",
     ].includes(status)
   ) {
