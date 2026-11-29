@@ -119,3 +119,12 @@ test('Arabic filters preserve canonical request-type values sent to the API', as
   fireEvent.click(screen.getByRole('button', { name: 'تطبيق عوامل التصفية' }));
   await waitFor(() => expect(api.get.mock.calls.some(([url, options]) => url === '/requests' && options.params.request_type === 'Medical Device')).toBe(true));
 });
+
+test('historically fully purchased request displays full purchasing progress rather than fulfillment completion',async()=>{
+ api.get.mockImplementation(async url=>({data:url==='/requests'?{data:[{id:1463,status:'Fully Procured',request_type:'Non-Stock',assigned_to:7,assigned_user_name:'Buyer'}],total:1}:[]}));
+ mount();
+ const guidance=await screen.findByRole('region',{name:'Request progress and next action'});
+ expect(within(guidance).getByText('Fully Procured')).toBeInTheDocument();
+ expect(within(guidance).queryByText('Partially Procured')).not.toBeInTheDocument();
+ expect(within(guidance).queryByText('Completed')).not.toBeInTheDocument();
+});

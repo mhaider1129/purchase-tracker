@@ -179,6 +179,7 @@ const CURRENT_STEP_FILTER_OPTIONS = [
   },
   { value: "Received", label: "Received" },
   { value: "Partially Procured", label: "Partially Procured" },
+  { value: "Fully Procured", label: "Fully Procured" },
   { value: "Approved", label: "Approved" },
   ...Object.entries(STEP_LABELS).map(([value, label]) => ({ value, label })),
 ];
@@ -194,6 +195,7 @@ export const getCurrentStep = (req) => {
   if (status === "technical_inspection_pending")
     return "Technical Inspection Pending";
   if (status === "received") return "Received";
+  if (status === "fully procured") return "Fully Procured";
   if (status === "partially procured")
     return "Partially Procured";
   if (status === "approved" && !req.current_approver_role)
@@ -221,6 +223,7 @@ export const getStepColor = (step) => {
     case "Received":
     case "Available in Stock":
       return "bg-green-100 text-green-800";
+    case "Fully Procured":
     case "Partially Procured":
       return "bg-amber-100 text-amber-800";
     case "Submitted":
@@ -273,6 +276,7 @@ const isPostApprovalStatus = (status) => {
     "approved",
     "assigned",
     "partially procured",
+    "fully procured",
     "technical_inspection_pending",
     "completed",
     "received",
@@ -1503,6 +1507,7 @@ const AllRequestsPage = () => {
                   <option value="Pending">{uiText("Pending")}</option>
                   <option value="Approved">{uiText("Approved")}</option>
                   <option value="Partially Procured">{uiText("Partially Procured")}</option>
+                  <option value="Fully Procured">{uiText("Fully Procured")}</option>
                   <option value="Received">{uiText("Received")}</option>
                   <option value="Rejected">{uiText("Rejected")}</option>
                   <option value="Completed">{uiText("Completed")}</option>

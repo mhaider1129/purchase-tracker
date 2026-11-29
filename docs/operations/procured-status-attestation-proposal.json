@@ -1,0 +1,34 @@
+{
+  "status": "PROPOSAL_ONLY_APPROVAL_REQUIRED",
+  "changedSources": [
+    {
+      "path": "controllers/requests/procurementItemEventsController.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "d4f22a79a07755633224528eeef3163a6a5dadd1c47a4489a873518f3f6f3dde",
+      "newSha256": "f2cf53031e87f50930f146f3e7c7abcfc3d81af194899a20774082ca17c52b71"
+    },
+    {
+      "path": "controllers/requests/requestWorkspaceController.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "b90554c65d2c233acf17a472886dd5e5ca08a09b4187ca2fab1cb60805080c23",
+      "newSha256": "a166959349a96ab0373361f7ad752f5e8bd98baa184cf12852a46135ab94e607"
+    },
+    {
+      "path": "services/requestFulfillmentSql.js",
+      "reason": "CHECKSUM_MISMATCH",
+      "oldSha256": "972b3a8ec11b89ee873fa359e3d99d2bed9d12a71bd6882cf17c6381166bd8ff",
+      "newSha256": "9157ee1ab4c18167731b26014223d28a874c118292640fc43fba130e26b9752f"
+    }
+  ],
+  "oldApplicationDigest": "5e5e8b8b357b2f7f16f0d3431f50c8d1beba602c315cc70388801df00b372e62",
+  "proposedApplicationDigest": "c8d024e43b65dded8bf95165417f672f2b1ebc008f84df730662e06bcb2f734f",
+  "proposedReleaseRef": "wici-procured-status-2026-11-29-r1",
+  "requestedFiles": [
+    "purchase-backend/database/releases/migration-inventory.json",
+    "purchase-backend/sql/operator-recovery/wici-production-recovery.sql",
+    "purchase-backend/tests/wiciRecoveryProfiles.test.js"
+  ],
+  "permittedBundleChanges": "Source aggregate digest and new release reference only; SQL body comparison must pass before applying",
+  "historicalSQLChanges": false,
+  "databaseExecutionAuthorized": false
+}
