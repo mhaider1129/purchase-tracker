@@ -37,7 +37,7 @@ The checked-in Phase1 policy file remains an unmodified fallback only when the o
 6. Deploy the matching reviewed frontend/backend after tests and release-source registration pass, using the existing owner-operated process. Then sign in/refresh and open **Governance → Management → Access administrators**. The page also displays your current user/institute IDs during setup; verify those against the intended project's metadata, not against a different project's login.
 7. Owners remain read-only in the page. Choose another existing permission manager in the same institute, select only needed codes from the owner's reviewed envelope and save with a reason. The owner can already administer ordinary direct grants within its bootstrapped envelope; it cannot use the editor to change its own business permissions or other protected administrator accounts. Further root owners or envelope expansion need a separately reviewed privileged SQL change and audit, not a self-service checkbox.
 
-If a transaction aborts, issue `ROLLBACK` in that SQL Editor session before retrying the corrected script. Nothing should be replayed from migrations069–073. These operator configuration patches are separately classified `manual_configuration_migration`, cannot enter default or explicitly requested automatic release plans, and create no release-ledger receipts or attestations. SQL073 stays manual recovery only. The historical highest numbered migration remains73.
+If a transaction aborts, issue `ROLLBACK` in that SQL Editor session before retrying the corrected script. Nothing should be replayed from migrations069–073. These operator configuration patches are separately classified `manual_configuration_migration`, cannot enter default or explicitly requested automatic release plans, and create no release-ledger receipts or attestations. SQL073 stays manual recovery only. The historical highest numbered migration remains 73.
 
 ## Postflight evidence
 
@@ -82,17 +82,21 @@ A failed schema/bootstrap transaction rolls back atomically. If code must roll b
 
 Evidence is recorded in the PR with exact source hashes/CI links. Disposable PostgreSQL16 tests exercise the full existing integration profile and the new schema/bootstrap/configuration paths, positive and negative authority, audit rollback, concurrent stale reviews and preservation of business grants/public catalog. A separate pinned PostgreSQL17 feature smoke tests the actual private schema, bootstrap, delegation, direct-grant/revoke integration, browser denial and backend owner read-only ACLs against synthetic minimal canonical metadata. That smoke is not full-application or live Supabase certification. Real project identity, backups, owner IDs, permission envelopes, actual runtime-role access and browser UAT remain operator prerequisites. No hosted database was accessed or changed.
 
-## Release registration pending separate owner approval
+## Approved release registration
 
-This draft must not be merged or deployed while source-integrity checks are blocked. The existing locked inventory, generated operator recovery bundle and reproducibility reference are intentionally unchanged. Automatic approval review rejected extending the earlier PR122 authorization to this new feature's protected artifacts; that earlier approval covered a different exact source set.
+On 2026-11-30 the owner explicitly authorized the exact PR123 registration proposal after the earlier automatic approval rejection. The proposal JSON is retained as the immutable before-update review record; its `REVIEWABLE_NOT_APPLIED` status and eight findings describe that earlier snapshot, not the current inventory.
 
-The reviewable proposal is `docs/operations/permission-configuration-attestation-proposal.json`. It identifies exactly three changed source checksums, three new application sources, and two new manual configuration SQL artifacts. The eight current verification findings are expected and remain enforced. Registering these patches would not execute them or claim historical execution.
+The applied scope is exactly three changed source checksums, three new application sources, two new manual-only SQL registrations, aggregate recomputation, generated-bundle/checksum/reproducibility bindings and the necessary 107-artifact regression assertion. This authorization includes no hosted SQL execution, database access, deployment, merge or blanket inventory regeneration.
 
-The proposed aggregate source digest is `98bcea7e49ee00fdd0cd041eadbb8af55a3231de565444e06b1237921934d094`, replacing `23c51ac70586f35436641152fddfe5f51692c03978012d13ab5bd8d1525da256`. The proposed new generated reference is `wici-permission-configuration-2026-11-30-r1`. An offline byte comparison proved that the prospective generated bundle differs only by exact aggregate-digest and release-reference substitution; SQL bodies, permissions, prerequisites, schema contracts and historical execution statements are unchanged. The original 105 locked artifacts are currently byte-identical to the base. If approved, 104 would remain byte-identical and the single generated bundle would receive only those bindings; no historical numbered migration changes.
+Application digest: `23c51ac70586f35436641152fddfe5f51692c03978012d13ab5bd8d1525da256` → `98bcea7e49ee00fdd0cd041eadbb8af55a3231de565444e06b1237921934d094`.
 
-Separate authorization must name the six source entries and two new manual SQL registrations in the proposal, aggregate recomputation, generated-bundle/checksum/reproducibility bindings, and the necessary regression update to assert the original 105 artifacts plus the two new manual-only artifacts (107 total). Approval must not imply SQL execution, hosted database access, deploying, merging, or blanket inventory regeneration. After an authorized refresh, repeat full governance/startup/integrity checks and exact-head CI before merge.
+Generated release reference: `wici-permission-administration-2026-11-30-r1` → `wici-permission-configuration-2026-11-30-r1`.
 
-## Local validation of this draft
+Generated bundle SHA256: `b1c8e8836d3f38a46f9a542e51b2d69d2a33ad5ce1724980c211ec3c44c823e9` → `59f6e3702cf553a7cf620263ec86acd330f4038419a4969fe6736fb5e28452a9`.
+
+An independent byte comparison confirms the generated SQL differs only by exact digest/reference substitutions. SQL bodies, permissions, prerequisites, schema contracts and historical execution statements are unchanged. All other 104 original locked artifact entries and bytes remain unchanged. The two additions are `manual_configuration_migration` with UNVERIFIED execution evidence and null numbered IDs. No runtime-source evidence was rewritten, highest numbered migration remains 73, and SQL073 stays manual recovery only. `verifyFiles` and the source-integrity CLI now return zero findings. The two SQL patches are not added to the recovery bundle or any automatic migration plan.
+
+## Local validation before authorized registration
 
 - Complete backend Jest: **2,058 passed / 10 failed**, 243 suites. All failures are in the four source-integrity/governance/startup/reproducibility suites (`runtimeDeploymentCompatibility`, `databaseReleasePaths`, `databaseReleaseGovernance`, `wiciRecoveryProfiles`) because the exact eight registrations above remain unapproved. No checksum gate is skipped or waived.
 - Focused permission service/API tests: **31 passed**, four suites.
@@ -103,4 +107,15 @@ Separate authorization must name the six source entries and two new manual SQL r
 - Credential scans: **source PASSED** (1,652 files), **frontend build PASSED**, no findings.
 - All **105 existing locked artifact byte hashes match** the base, canonical contracts untouched, highest manual number73, SQL073 still `manual_recovery_migration`. Source integrity deliberately remains BLOCKED on exactly three changed source checksums and five unregistered artifacts. No hosted SQL, production access, migration receipt/attestation insertion, standalone push or deployment occurred.
 
-GitHub exact-head CI results and the immutable commit are recorded in the draft PR, separately from these local results. Do not infer merge/deployment readiness from functional tests while release registration is pending.
+GitHub exact-head CI results and the immutable commit are recorded in the draft PR, separately from these local results. The failures in this section are historical before-registration evidence; see the current validation results below.
+
+## Validation after authorized registration
+
+- Full backend: **2,068 passed**, 243 suites; all ten previously failing governance/startup/path/reproducibility tests pass.
+- Full frontend: **589 passed**, 127 suites.
+- Infrastructure/security/release regressions: **577 passed**, zero failures and zero skips. Includes the readiness-auditor correction for exactly105original+2approvedmanual-only artifacts; negative cases reject unreviewed additions, altered classification/evidence/IDs and any changed SQL073 hash/manual-only state.
+- Source integrity and `verifyFiles`: **PASSED, zero findings**,107registered artifacts, highest numbered migration73. Exact approved six source identities and aggregate match the proposal.
+- Generated bundle: only the approved source-digest and release-reference substitutions;104other original entries/bytes unchanged. No historical migration SQL, runtime evidence, schema contracts or deployment hard stops changed.
+- The unchanged feature's prior119disposable PostgreSQL16 scenarios and PostgreSQL17 feature smoke remain separate evidence; no database/SQL test was newly executed for this metadata-only update, and no hosted database was accessed.
+
+Exact new-head GitHub CI results are recorded separately in PR123. The PR remains draft for review; database installation/bootstrap and any deployment remain manual, separately reviewed operations.
