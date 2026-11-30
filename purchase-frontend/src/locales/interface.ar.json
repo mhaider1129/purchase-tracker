@@ -1057,5 +1057,20 @@
   "Manual SQL operator": "مشغل SQL اليدوي",
   "Review delegation": "مراجعة التفويض",
   "Existing permissions outside your envelope": "صلاحيات حالية خارج نطاقك",
-  "Replace with the selected permissions within my envelope": "استبدالها بالصلاحيات المحددة ضمن نطاقي"
+  "Replace with the selected permissions within my envelope": "استبدالها بالصلاحيات المحددة ضمن نطاقي",
+  "Permission to update item status is no longer available.": "لم تعد صلاحية تحديث حالة الصنف متاحة.",
+  "Update could not be confirmed.": "تعذر تأكيد التحديث.",
+  "Change selected item status": "تغيير حالة الأصناف المحددة",
+  "Completed closes the remaining procurement quantity. It does not record a purchase, receipt, delivery or request completion.": "تغلق حالة مكتمل الكمية المتبقية من التوريد، ولا تسجل عملية شراء أو استلام أو تسليم أو إكمال الطلب.",
+  "Items are saved individually. The batch stops at the first error; earlier updates remain saved. No automatic retry is performed.": "تُحفظ الأصناف بشكل منفرد. تتوقف الدفعة عند أول خطأ وتبقى التحديثات السابقة محفوظة. لا تُجرى إعادة محاولة تلقائية.",
+  "Updated {{updated}} of {{total}} selected items.": "تم تحديث {{updated}} من أصل {{total}} من الأصناف المحددة.",
+  "Not attempted": "لم تتم المحاولة",
+  "Update not confirmed": "التحديث غير مؤكد",
+  "Review the refreshed item statuses before selecting items again. An unconfirmed update may have reached the server.": "راجع حالات الأصناف بعد التحديث قبل تحديدها مجدداً. ربما وصل التحديث غير المؤكد إلى الخادم.",
+  "Apply to selected items": "تطبيق على الأصناف المحددة",
+  "{{count}} items selected": "تم تحديد {{count}} من الأصناف",
+  "Clear selection": "إلغاء التحديد",
+  "Selection applies to visible eligible items and clears when filters change.": "ينطبق التحديد على الأصناف الظاهرة المؤهلة ويُلغى عند تغيير عوامل التصفية.",
+  "Select all visible eligible items": "تحديد جميع الأصناف الظاهرة المؤهلة",
+  "Select {{item}} (#{{id}})": "تحديد {{item}} (#{{id}})"
 }

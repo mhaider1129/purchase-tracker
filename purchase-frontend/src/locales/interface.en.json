@@ -1057,5 +1057,20 @@
   "Manual SQL operator": "Manual SQL operator",
   "Review delegation": "Review delegation",
   "Existing permissions outside your envelope": "Existing permissions outside your envelope",
-  "Replace with the selected permissions within my envelope": "Replace with the selected permissions within my envelope"
+  "Replace with the selected permissions within my envelope": "Replace with the selected permissions within my envelope",
+  "Permission to update item status is no longer available.": "Permission to update item status is no longer available.",
+  "Update could not be confirmed.": "Update could not be confirmed.",
+  "Change selected item status": "Change selected item status",
+  "Completed closes the remaining procurement quantity. It does not record a purchase, receipt, delivery or request completion.": "Completed closes the remaining procurement quantity. It does not record a purchase, receipt, delivery or request completion.",
+  "Items are saved individually. The batch stops at the first error; earlier updates remain saved. No automatic retry is performed.": "Items are saved individually. The batch stops at the first error; earlier updates remain saved. No automatic retry is performed.",
+  "Updated {{updated}} of {{total}} selected items.": "Updated {{updated}} of {{total}} selected items.",
+  "Not attempted": "Not attempted",
+  "Update not confirmed": "Update not confirmed",
+  "Review the refreshed item statuses before selecting items again. An unconfirmed update may have reached the server.": "Review the refreshed item statuses before selecting items again. An unconfirmed update may have reached the server.",
+  "Apply to selected items": "Apply to selected items",
+  "{{count}} items selected": "{{count}} items selected",
+  "Clear selection": "Clear selection",
+  "Selection applies to visible eligible items and clears when filters change.": "Selection applies to visible eligible items and clears when filters change.",
+  "Select all visible eligible items": "Select all visible eligible items",
+  "Select {{item}} (#{{id}})": "Select {{item}} (#{{id}})"
 }
