@@ -93,19 +93,19 @@ Before live multi-role use: implement a contextual shadow resolver; compare acti
 
 Exact local tests, source-registration proposal and GitHub CI outcomes are recorded in the PR. Source checksum findings must not be suppressed. Initial module tests are synthetic evidence only, not a compatibility certificate for Development or Production.
 
-## Exact protected-registration proposal (not applied)
+## Original protected-registration proposal (before authorization)
 
-The protected files remain unchanged. Automatic approval review rejected the new inventory/recovery/reference/count refresh because this feature authorization did not explicitly cover that exact protected scope. Earlier PR123 approvals covered a different source set and are not reused.
+At the original proposal head, the protected files remained unchanged. Automatic approval review rejected the new inventory/recovery/reference/count refresh because this feature authorization did not explicitly cover that exact protected scope. Earlier PR123 approvals covered a different source set and are not reused.
 
-Review `docs/operations/access-model-attestation-proposal.json`: exactly two changed sources (`controllers/usersController.js`, `routes/permissions.js`), three new application sources (optional contract, repository, service) and two new manual SQL files. Seven real inventory findings remain enforced. All107existing locked artifact byte hashes still match the base. No existing SQL, canonical public contract, runtime evidence or deployment guard changed.
+Review `docs/operations/access-model-attestation-proposal.json`: exactly two changed sources (`controllers/usersController.js`, `routes/permissions.js`), three new application sources (optional contract, repository, service) and two new manual SQL files. At that head, seven real inventory findings remained enforced and all107existing locked artifact byte hashes matched the base. No existing SQL, canonical public contract, runtime evidence or deployment guard changed.
 
 Proposed aggregate source digest: `98bcea7e49ee00fdd0cd041eadbb8af55a3231de565444e06b1237921934d094` → `13d10179b57ab54a3970ce370407dd9e741e5b9f5927724182c1bff5c56f6dd5`.
 
 Proposed generated reference: `wici-access-model-foundation-2026-11-30-r1`; prospective bundle hash: `997a9ad657a5289db37fcec5d5fdb37b1d2620398b1459a61fbbb27453705992`. The existing offline generator ran in memory; exact comparison proves only aggregate-digest/new-reference substitutions. SQL bodies, grants, prerequisites and schema checks are byte-identical. Generating a proposal executes no SQL.
 
-Separate authorization must cover those five source bindings, two manual-only registrations, aggregate digest, generated recovery checksum/reference/reproducibility bindings and corresponding109-artifact count/discovery tests (105original+4explicitmanual configuration files).106other original artifacts would remain byte-identical. This does not authorize database execution, fabricated receipts, automatic migration planning, checksum bypass, merge or deployment.
+The requested separate authorization covered those five source bindings, two manual-only registrations, aggregate digest, generated recovery checksum/reference/reproducibility bindings and corresponding109-artifact count/discovery tests (105original+4explicitmanual configuration files).106other original artifacts were required to remain byte-identical. This does not authorize database execution, fabricated receipts, automatic migration planning, checksum bypass, merge or deployment.
 
-## Validation evidence and limits
+## Pre-authorization validation evidence and limits
 
 - Full frontend:609passed,130suites; lint, English/Arabic parity/source audits and optimized build passed. New component and actual Management-tab tests cover profile-only writes, scoped proposals, no activation, withdrawal and stale reviews.
 - Focused backend/body/API/legacy-grant tests passed. The new SQL files are separately classified manual configuration and rejected by automatic planning; SQL073 stays manual-only and highest numbered migration73.
@@ -117,3 +117,17 @@ Separate authorization must cover those five source bindings, two manual-only re
 Actual project identity, backups/recovery access, real role IDs/case collisions/orphans, finite grantability envelopes, runtime DB-role privileges, live decision parity and browser/UAT acceptance remain operator evidence requirements. These synthetic checks certify no live multi-role or production readiness.
 
 Final native backend rerun after the discovery-test correction:2071passed/10failed,246suites. All remaining failures are the four source-governance/startup/reproducibility suites on the exact seven unapproved registrations. There are no other failing backend suites. The focused corrected manual-configuration/body/API/direct-grant set passed18tests. Source scanning of all staged candidate files passed1669files with zero findings. No test was skipped or gate waived.
+
+
+## Authorized registration refresh — 1 December 2026
+
+The owner explicitly authorized the exact protected scope above. The proposal JSON remains an immutable pre-authorization record; its `REVIEWABLE_NOT_APPLIED` status describes that earlier snapshot. The authorized refresh now registers the five application-source bindings and two manual configuration files, with no changes to feature behavior or live authorization.
+
+The application manifest digest is `13d10179b57ab54a3970ce370407dd9e741e5b9f5927724182c1bff5c56f6dd5`. The approved offline bundle reference is `wici-access-model-foundation-2026-11-30-r1` and its SHA-256 is `997a9ad657a5289db37fcec5d5fdb37b1d2620398b1459a61fbbb27453705992`. Comparison against the prior bundle permits only the exact aggregate-digest and release-reference substitutions; SQL bodies, security checks and prerequisites remain identical.
+
+The inventory contains109artifacts:105original and4explicit manual configuration files.106prior artifacts retain identical bytes and manifest metadata; only the generated operator bundle changes its bindings. Runtime-source metadata, migration history and execution evidence remain unchanged. SQL073 remains manual-only. Discovery/count regressions recognize exactly the four configuration paths, require null migration IDs and UNVERIFIED execution, and reject substituted paths, automatic classifications or fabricated evidence for either new file.
+
+No SQL was executed, no database was contacted, and no migration receipt or attestation was created by this refresh. Proposals remain non-live. The manual installation and independent future live-access review requirements above still apply. Final post-refresh test and exact-commit CI results are recorded in the PR.
+
+
+Post-refresh local validation: backend2081/2081tests in246suites; frontend609/609tests in130suites; infrastructure/security/release577/577tests with zero skips. Integrity verifies109artifacts with zero findings and no database connection. Source scan1669files and optimized frontend build scan report zero findings. These reruns use the final registered source bytes. Earlier PostgreSQL16/17 results above remain prior synthetic evidence; no SQL was rerun for this metadata-only refresh. Historical migration SQL, canonical public contracts and all workflow/deployment switches have no diff against the feature base.
