@@ -1,3 +1,4 @@
+import BulkItemStatusDialog, { workspaceItemId } from '../components/requests/BulkItemStatusDialog';
 import ProcurementCompletionPanel from '../components/ProcurementCompletionPanel';
 import { workflowLabel } from '../utils/workflowTranslation';
 import useUiTranslation from "../utils/useUiTranslation";
@@ -146,6 +147,10 @@ const RequestDetailWorkspace = () => {
   const [itemQuery, setItemQuery] = useState('');
   const [itemStatusFilter, setItemStatusFilter] = useState('all');
   const [itemFocus, setItemFocus] = useState('all');
+  const [selectedItemIds, setSelectedItemIds] = useState([]);
+  const [bulkStatus, setBulkStatus] = useState(null);
+  useEffect(() => { setSelectedItemIds([]); }, [requestId, itemQuery, itemStatusFilter, itemFocus]);
+  useEffect(() => { setBulkStatus(null); }, [requestId]);
 
   const fetchWorkspace = useCallback(async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true); else setLoading(true);
@@ -154,6 +159,7 @@ const RequestDetailWorkspace = () => {
       const response = await api.get(`/requests/${requestId}/full-details`);
       setWorkspace(response.data);
     } catch (err) {
+      setBulkStatus(null);
       setError(err.response?.data?.error || err.response?.data?.message || uiText("Failed to load request workspace."));
     } finally {
       setLoading(false);
@@ -185,6 +191,14 @@ const RequestDetailWorkspace = () => {
     () => getDisplayItems(filterWorkspaceItems(items, itemQuery, itemStatusFilter, itemFocus), sortItemsAlphabetically),
     [items, itemQuery, itemStatusFilter, itemFocus, sortItemsAlphabetically],
   );
+
+  const canBulkUpdate = actions.has('mark_item_unable_to_procure');
+  const selectableItems = displayedItems.filter(item => !isRejectedItem(item) && workspaceItemId(item));
+  const selectedItems = selectableItems.filter(item => selectedItemIds.includes(workspaceItemId(item)));
+  const allVisibleSelected = selectableItems.length > 0 && selectedItems.length === selectableItems.length;
+  const toggleItemSelection = (item, checked) => setSelectedItemIds(previous => checked
+    ? [...new Set([...previous, workspaceItemId(item)])]
+    : previous.filter(id => id !== workspaceItemId(item)));
 
   const summary = useMemo(
     () => summarizeWorkspaceItems(items, approvals, attachments),
@@ -564,12 +578,18 @@ const RequestDetailWorkspace = () => {
               filtered={Boolean(itemQuery.trim()) || itemStatusFilter !== 'all' || itemFocus !== 'all'}
               onReset={() => { setItemQuery(''); setItemStatusFilter('all'); setItemFocus('all'); }}
             />
+            {canBulkUpdate ? <div className="mb-3 flex flex-wrap items-center gap-3 print:hidden">
+              <span role="status">{uiText("{{count}} items selected", { count: selectedItems.length })}</span>
+              <button type="button" disabled={!selectedItems.length || submitting || refreshing} onClick={() => setBulkStatus({ requestId, items: [...selectedItems] })} className="rounded-lg bg-rose-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">{uiText("Change selected item status")}</button>
+              <button type="button" disabled={!selectedItems.length || submitting} onClick={() => setSelectedItemIds([])} className="rounded-lg border px-3 py-2 text-sm">{uiText("Clear selection")}</button>
+              <span className="text-xs text-slate-500">{uiText("Selection applies to visible eligible items and clears when filters change.")}</span>
+            </div> : null}
             <WorkspaceTableScroll className="overflow-x-auto">
               <table className="min-w-full divide-y divide-slate-200 text-sm">
-                <thead className="bg-slate-100 text-left text-xs uppercase text-slate-500"><tr><th className="px-4 py-3">{uiText("Item")}</th><th className="px-4 py-3">{uiText("Specs")}</th><th className="px-4 py-3">{uiText("Intended use")}</th><th className="px-4 py-3">{uiText("Unit of measure")}</th><th className="px-4 py-3">{uiText("Requested")}</th><th className="px-4 py-3">{uiText("Purchased")}</th><th className="px-4 py-3">{uiText("Remaining")}</th><th className="px-4 py-3">{uiText("Status")}</th><th className="px-4 py-3">{uiText("Supplier")}</th><th className="px-4 py-3">{uiText("Latest unit cost")}</th><th className="px-4 py-3 print:hidden">{uiText("Actions")}</th></tr></thead>
+                <thead className="bg-slate-100 text-left text-xs uppercase text-slate-500"><tr>{canBulkUpdate ? <th className="px-4 py-3 print:hidden"><input type="checkbox" aria-label={uiText("Select all visible eligible items")} disabled={!selectableItems.length || submitting || refreshing} checked={allVisibleSelected} ref={node => { if (node) node.indeterminate = selectedItems.length > 0 && !allVisibleSelected; }} onChange={event => setSelectedItemIds(event.target.checked ? selectableItems.map(workspaceItemId) : [])} /></th> : null}<th className="px-4 py-3">{uiText("Item")}</th><th className="px-4 py-3">{uiText("Specs")}</th><th className="px-4 py-3">{uiText("Intended use")}</th><th className="px-4 py-3">{uiText("Unit of measure")}</th><th className="px-4 py-3">{uiText("Requested")}</th><th className="px-4 py-3">{uiText("Purchased")}</th><th className="px-4 py-3">{uiText("Remaining")}</th><th className="px-4 py-3">{uiText("Status")}</th><th className="px-4 py-3">{uiText("Supplier")}</th><th className="px-4 py-3">{uiText("Latest unit cost")}</th><th className="px-4 py-3 print:hidden">{uiText("Actions")}</th></tr></thead>
                 <tbody className="divide-y divide-slate-100">
-                  {displayedItems.map((item) => <tr key={item.item_id || item.id} className="align-top"><td className="px-4 py-3"><p className="font-semibold text-slate-900">{item.item_name}</p><p className="text-xs text-slate-500">{item.brand || item.category || ''}</p><p className="mt-1 text-xs text-amber-700">{(item.catalog_status && uiText(workflowLabel(item.catalog_status))) || (item.generic_item_id ? uiText("Catalog identity linked") : item.request_mode === 'service' ? uiText("Service item") : item.request_mode === 'approved_free_text_exception' ? uiText("Approved free-text exception") : uiText("Identity unresolved"))}{item.generic_item_id ? ` · Generic #${item.generic_item_id}` : ''}</p></td><td className="max-w-xs whitespace-pre-wrap px-4 py-3 text-slate-700">{item.specs || '—'}</td><td className="max-w-xs whitespace-pre-wrap px-4 py-3 text-slate-700">{item.intended_use || '—'}</td><td className="px-4 py-3">{uiText(workflowLabel(item.unit_of_measure || '—'))}</td><td className="px-4 py-3">{item.requested_quantity}</td><td className="px-4 py-3">{item.purchased_quantity}</td><td className="px-4 py-3">{item.remaining_quantity}</td><td className="px-4 py-3"><StatusBadge>{getWorkspaceItemStatus(item)}</StatusBadge></td><td className="px-4 py-3">{item.supplier_name || '—'}</td><td className="px-4 py-3">{formatMoney(item.unit_cost)}</td><td className="px-4 py-3 print:hidden"><div className="flex flex-wrap gap-2">{actions.has('register_procurement_entry') && !isRejectedItem(item) ? <button onClick={() => openProcurementModal(item)} className="rounded bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700">{uiText("Register")}</button> : null}{actions.has('resolve_item_identity') && !isRejectedItem(item) ? <button onClick={() => setResolutionItem(item)} className="rounded bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">{uiText("Resolve identity")}</button> : null}<button onClick={() => { setHistoryItem(item); setActiveTab('Procurement'); }} className="rounded bg-slate-100 px-3 py-1 text-xs font-semibold">{uiText("History")}</button>{actions.has('add_note') ? <button onClick={() => { setNoteTarget(item); setNoteModalOpen(true); }} className="rounded bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{uiText("Add Note")}</button> : null}{actions.has('mark_item_unable_to_procure') && !isRejectedItem(item) ? <><button onClick={() => openItemStatusModal(item, 'completed')} className="rounded bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">{uiText("Close as Completed")}</button><button onClick={() => openItemStatusModal(item, 'not_procured')} className="rounded bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">{uiText("Not Procured")}</button><button onClick={() => openItemStatusModal(item, 'canceled')} className="rounded bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">{uiText("Cancel Item")}</button></> : null}</div></td></tr>)}
-                  {displayedItems.length === 0 ? <tr><td colSpan="11" className="p-6"><EmptyState>{items.length === 0 ? uiText("No requested items found.") : uiText("No items match the current filters.")}</EmptyState></td></tr> : null}
+                  {displayedItems.map((item) => <tr key={item.item_id || item.id} className="align-top">{canBulkUpdate ? <td className="px-4 py-3 print:hidden"><input type="checkbox" aria-label={uiText("Select {{item}} (#{{id}})", { item: item.item_name, id: workspaceItemId(item) })} disabled={isRejectedItem(item) || !workspaceItemId(item) || submitting || refreshing} checked={selectedItems.some(selected => workspaceItemId(selected) === workspaceItemId(item))} onChange={event => toggleItemSelection(item, event.target.checked)} /></td> : null}<td className="px-4 py-3"><p className="font-semibold text-slate-900">{item.item_name}</p><p className="text-xs text-slate-500">{item.brand || item.category || ''}</p><p className="mt-1 text-xs text-amber-700">{(item.catalog_status && uiText(workflowLabel(item.catalog_status))) || (item.generic_item_id ? uiText("Catalog identity linked") : item.request_mode === 'service' ? uiText("Service item") : item.request_mode === 'approved_free_text_exception' ? uiText("Approved free-text exception") : uiText("Identity unresolved"))}{item.generic_item_id ? ` · Generic #${item.generic_item_id}` : ''}</p></td><td className="max-w-xs whitespace-pre-wrap px-4 py-3 text-slate-700">{item.specs || '—'}</td><td className="max-w-xs whitespace-pre-wrap px-4 py-3 text-slate-700">{item.intended_use || '—'}</td><td className="px-4 py-3">{uiText(workflowLabel(item.unit_of_measure || '—'))}</td><td className="px-4 py-3">{item.requested_quantity}</td><td className="px-4 py-3">{item.purchased_quantity}</td><td className="px-4 py-3">{item.remaining_quantity}</td><td className="px-4 py-3"><StatusBadge>{getWorkspaceItemStatus(item)}</StatusBadge></td><td className="px-4 py-3">{item.supplier_name || '—'}</td><td className="px-4 py-3">{formatMoney(item.unit_cost)}</td><td className="px-4 py-3 print:hidden"><div className="flex flex-wrap gap-2">{actions.has('register_procurement_entry') && !isRejectedItem(item) ? <button onClick={() => openProcurementModal(item)} className="rounded bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700">{uiText("Register")}</button> : null}{actions.has('resolve_item_identity') && !isRejectedItem(item) ? <button onClick={() => setResolutionItem(item)} className="rounded bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">{uiText("Resolve identity")}</button> : null}<button onClick={() => { setHistoryItem(item); setActiveTab('Procurement'); }} className="rounded bg-slate-100 px-3 py-1 text-xs font-semibold">{uiText("History")}</button>{actions.has('add_note') ? <button onClick={() => { setNoteTarget(item); setNoteModalOpen(true); }} className="rounded bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{uiText("Add Note")}</button> : null}{actions.has('mark_item_unable_to_procure') && !isRejectedItem(item) ? <><button onClick={() => openItemStatusModal(item, 'completed')} className="rounded bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">{uiText("Close as Completed")}</button><button onClick={() => openItemStatusModal(item, 'not_procured')} className="rounded bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">{uiText("Not Procured")}</button><button onClick={() => openItemStatusModal(item, 'canceled')} className="rounded bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">{uiText("Cancel Item")}</button></> : null}</div></td></tr>)}
+                  {displayedItems.length === 0 ? <tr><td colSpan={canBulkUpdate ? 12 : 11} className="p-6"><EmptyState>{items.length === 0 ? uiText("No requested items found.") : uiText("No items match the current filters.")}</EmptyState></td></tr> : null}
                 </tbody>
               </table>
             </WorkspaceTableScroll>
@@ -637,6 +657,13 @@ const RequestDetailWorkspace = () => {
       )}
 
       <AiAssistantDrawer open={aiDrawerOpen} onClose={() => setAiDrawerOpen(false)} requestId={requestId} />
+
+      {bulkStatus?.requestId === requestId && (
+        <BulkItemStatusDialog key={requestId} items={bulkStatus.items} canUpdate={canBulkUpdate}
+          onBusyChange={setSubmitting}
+          onClose={() => { setBulkStatus(null); setSelectedItemIds([]); }}
+          onFinished={async () => { setSelectedItemIds([]); await fetchWorkspace(true); }} />
+      )}
 
       {itemStatusModalOpen && (
         <ModalShell title={itemStatusTarget ? uiText("Finalize {{item}}", { item: itemStatusTarget.item_name }) : uiText("Finalize Item")} onClose={() => { setItemStatusModalOpen(false); setItemStatusTarget(null); }}>
