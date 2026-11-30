@@ -164,3 +164,36 @@ test("Management exposes the actual Access administrators configuration tab", as
   );
   expect(api.get).toHaveBeenCalledWith("/permissions/administration");
 });
+
+test("Management exposes the non-live personnel and proposed-role configuration tab", async () => {
+  const fallback = api.get.getMockImplementation();
+  api.get.mockImplementation((path, ...args) =>
+    path === "/permissions/access-model"
+      ? Promise.resolve({
+          data: {
+            installed: false,
+            can_edit: false,
+            user_id: 7,
+            institute_id: 10,
+            schema_patch:
+              "sql/operator-configuration/access-model-foundation.sql",
+            role_code_patch:
+              "sql/operator-configuration/access-model-role-codes.sql",
+          },
+        })
+      : fallback(path, ...args),
+  );
+  render(<Management />);
+  fireEvent.click(
+    await screen.findByRole("button", {
+      name: "Personnel and access roles",
+      exact: true,
+    }),
+  );
+  await screen.findByText(
+    "sql/operator-configuration/access-model-foundation.sql",
+  );
+  expect(
+    screen.getByText(/role proposals do not change login/),
+  ).toBeInTheDocument();
+});

@@ -1,3 +1,4 @@
+import AccessModelSettings from '../components/AccessModelSettings';
 import PermissionDelegationSettings from '../components/PermissionDelegationSettings';
 import DirectPermissionChoice from '../components/DirectPermissionChoice';
 import useUiTranslation from "../utils/useUiTranslation";
@@ -73,6 +74,7 @@ const managementTabs = {
   surgicalConsignment: ['Surgical consignments', 'Eligible departments and automatic clinical routing', ShieldCheck, 'Workflow'],
   approvalReporting: ['Approval reporting', 'Saved maintenance overdue target', ShieldCheck, 'Workflow'],
   accessAdministrators: ['Access administrators', 'Configure scoped permission administrators', ShieldCheck, 'Access control'],
+  personnelAccess: ['Personnel and access roles', 'Separate professional profile and proposed scoped roles', ShieldCheck, 'Access control'],
   permissions: ['Permissions', 'Fine-grained user capabilities', KeyRound, 'Access control'],
   interfaceAccess: ['Interface access', 'Map features to permissions', ShieldCheck, 'Access control'],
 };
@@ -299,6 +301,7 @@ const Management = () => {
       tabs.push('approvalReporting');
       tabs.push('permissions');
       tabs.push('accessAdministrators');
+      tabs.push('personnelAccess');
       tabs.push('interfaceAccess');
     }
     if (canManageContractApprovalRules) tabs.push('contractApprovalRules');
@@ -1529,6 +1532,7 @@ const Management = () => {
 
     return (
       <div className="overflow-x-auto">
+        <p className="mb-3 rounded bg-amber-50 p-3 text-sm text-amber-900">{uiText("Changing the legacy role preserves direct grants. Review direct permissions separately; proposed roles are not live access.")}</p>
         <div className="flex flex-col gap-3 mb-4">
         <div className="flex flex-col lg:flex-row lg:items-end gap-3">
           <div className="flex-1">
@@ -3569,6 +3573,7 @@ const Management = () => {
               {tab === 'surgicalConsignment' && <SurgicalConsignmentSettings />}
               {tab === 'permissions' && renderPermissions()}
               {tab === 'accessAdministrators' && <PermissionDelegationSettings />}
+              {tab === 'personnelAccess' && <AccessModelSettings />}
               {tab === 'interfaceAccess' && renderInterfaceAccess()}
               {tab === 'contractApprovalRules' && renderContractApprovalRules()}
             </div>

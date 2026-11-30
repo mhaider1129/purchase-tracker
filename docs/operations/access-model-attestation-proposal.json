@@ -1,0 +1,89 @@
+{
+  "status": "REVIEWABLE_NOT_APPLIED",
+  "findings": [
+    {
+      "file": "controllers/usersController.js",
+      "reason": "CHECKSUM_MISMATCH"
+    },
+    {
+      "file": "routes/permissions.js",
+      "reason": "CHECKSUM_MISMATCH"
+    },
+    {
+      "file": "sql/operator-configuration/access-model-foundation.sql",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT"
+    },
+    {
+      "file": "sql/operator-configuration/access-model-role-codes.sql",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT"
+    },
+    {
+      "file": "config/accessModelSchema.json",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT"
+    },
+    {
+      "file": "repositories/accessModelRepository.js",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT"
+    },
+    {
+      "file": "services/accessModelService.js",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT"
+    }
+  ],
+  "sources": [
+    {
+      "path": "config/accessModelSchema.json",
+      "sha256": "330a69a8af978e109e5542307b0564503ad188be45bcf84d8fdccf49397bb9cf",
+      "old_sha256": null
+    },
+    {
+      "path": "controllers/usersController.js",
+      "sha256": "244a77bcc019f995019b186f148385e38abf844682eb48584fd0f8e77483b8a2",
+      "old_sha256": "fc84a6cd1d249b34aec0d85e5ba6aafa16dfdb4e54537a1a5c771886b4a2f008"
+    },
+    {
+      "path": "repositories/accessModelRepository.js",
+      "sha256": "2aa01832766c7029368cf14e13190f8b5b5107c954a55c1c968624c746e29897",
+      "old_sha256": null
+    },
+    {
+      "path": "routes/permissions.js",
+      "sha256": "2bea046ed79fbef1f627134ad29770aae06b3f9a2ee1f4e0b51f8df0da1c9f19",
+      "old_sha256": "f352b7dfb7dd5be471ffd16e91b5b1c0fb616f8b56f8d03bcc45b8f08fc9fb35"
+    },
+    {
+      "path": "services/accessModelService.js",
+      "sha256": "aa24c6d95128dc79f7cb15173021e29cce84696800545ddb45804b435f5c17d6",
+      "old_sha256": null
+    }
+  ],
+  "newManualSql": [
+    {
+      "path": "sql/operator-configuration/access-model-foundation.sql",
+      "sha256": "59037b2a53ad5db08673c9ec4dc8758c8909ee25e421efb3f9ed1212e47c62db",
+      "classification": "manual_configuration_migration"
+    },
+    {
+      "path": "sql/operator-configuration/access-model-role-codes.sql",
+      "sha256": "2ce2646a89ec0b91812a3e40c1ef1f572fbbb57f4210ef14a46d11078a3d8952",
+      "classification": "manual_configuration_migration"
+    }
+  ],
+  "oldApplicationDigest": "98bcea7e49ee00fdd0cd041eadbb8af55a3231de565444e06b1237921934d094",
+  "newApplicationDigest": "13d10179b57ab54a3970ce370407dd9e741e5b9f5927724182c1bff5c56f6dd5",
+  "oldReleaseRef": "wici-permission-configuration-2026-11-30-r1",
+  "newReleaseRef": "wici-access-model-foundation-2026-11-30-r1",
+  "generatedBundle": {
+    "oldSha256": "59f6e3702cf553a7cf620263ec86acd330f4038419a4969fe6736fb5e28452a9",
+    "newSha256": "997a9ad657a5289db37fcec5d5fdb37b1d2620398b1459a61fbbb27453705992",
+    "differences": "Only exact aggregate source digest and new release reference; SQL bodies, permissions, prerequisites and contracts byte-identical"
+  },
+  "preservedOriginalArtifacts": 106,
+  "newArtifactCount": 109,
+  "highestManualNumber": 73,
+  "requiredTestUpdates": [
+    "tests/wiciRecoveryProfiles.test.js release reference",
+    "scripts/staging/staging.test.cjs recognize105original+4manual configuration artifacts",
+    "scripts/readiness/preflight.cjs and its tests recognize exactly the two new manual artifacts without enabling activation"
+  ]
+}
