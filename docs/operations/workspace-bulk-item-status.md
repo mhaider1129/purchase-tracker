@@ -16,7 +16,7 @@ Bulk controls use the same server-provided `mark_item_unable_to_procure` action 
 
 Updates are sequential, individual transactions, not an all-or-nothing batch. A common reason is stored through the existing endpoint for each item. A failure stops the queue: earlier successful updates remain saved, the failed update is conservatively shown as unconfirmed, and later items are shown as not attempted. There is no automatic retry, quantity synthesis or rollback claim. A lost response may follow a committed write; refresh and review before an explicit retry. Existing notifications may occur per successful item, as with individual edits.
 
-Duplicate submissions and closing the dialog are disabled while saving. Permission loss stops subsequent writes. Leaving the request/unmounting the dialog stops queued writes; an already sent request may still commit. The results never claim it was canceled or rolled back.
+Duplicate submissions and closing the dialog are disabled while saving. Permission loss stops subsequent writes. Leaving the request/unmounting the dialog stops queued writes; an already sent request may still commit. The results never claim it was canceled or rolled back. Reviewed batch state is discarded on changing requests or a failed reload, so returning cannot reopen a stale batch.
 
 ## Review and acceptance
 

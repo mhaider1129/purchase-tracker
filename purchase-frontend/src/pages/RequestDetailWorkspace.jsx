@@ -150,6 +150,7 @@ const RequestDetailWorkspace = () => {
   const [selectedItemIds, setSelectedItemIds] = useState([]);
   const [bulkStatus, setBulkStatus] = useState(null);
   useEffect(() => { setSelectedItemIds([]); }, [requestId, itemQuery, itemStatusFilter, itemFocus]);
+  useEffect(() => { setBulkStatus(null); }, [requestId]);
 
   const fetchWorkspace = useCallback(async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true); else setLoading(true);
@@ -158,6 +159,7 @@ const RequestDetailWorkspace = () => {
       const response = await api.get(`/requests/${requestId}/full-details`);
       setWorkspace(response.data);
     } catch (err) {
+      setBulkStatus(null);
       setError(err.response?.data?.error || err.response?.data?.message || uiText("Failed to load request workspace."));
     } finally {
       setLoading(false);

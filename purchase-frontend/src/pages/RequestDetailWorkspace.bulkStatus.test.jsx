@@ -6,7 +6,7 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { Link, MemoryRouter, Route, Routes } from "react-router-dom";
 import RequestDetailWorkspace from "./RequestDetailWorkspace";
 import api from "../api/axios";
 jest.mock("../api/axios", () => ({ get: jest.fn(), put: jest.fn() }));
@@ -40,10 +40,20 @@ function mount(allowed = true) {
     available_actions: allowed ? ["mark_item_unable_to_procure"] : [],
   };
   api.get.mockImplementation(async (url) => ({
-    data: url.includes("full-details") ? data : [],
+    data: url.includes("full-details")
+      ? {
+          ...data,
+          request: {
+            ...data.request,
+            request_id: Number(url.match(/requests\/(\d+)/)[1]),
+          },
+        }
+      : [],
   }));
   render(
     <MemoryRouter initialEntries={["/requests/800"]}>
+      <Link to="/requests/801">Open another request</Link>
+      <Link to="/requests/800">Return to original request</Link>
       <Routes>
         <Route
           path="/requests/:requestId"
@@ -136,4 +146,48 @@ test("view-only users do not receive bulk selection or status controls", async (
     screen.queryByRole("button", { name: "Change selected item status" }),
   ).not.toBeInTheDocument();
   expect(api.put).not.toHaveBeenCalled();
+});
+
+test("leaving and returning to a request cannot reopen a stale reviewed batch", async () => {
+  mount();
+  await openItems();
+  fireEvent.click(
+    screen.getByRole("checkbox", { name: "Select all visible eligible items" }),
+  );
+  fireEvent.click(
+    screen.getByRole("button", { name: "Change selected item status" }),
+  );
+  expect(screen.getByRole("dialog")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("link", { name: "Open another request" }));
+  await screen.findByText("Request #801");
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  fireEvent.click(
+    screen.getByRole("link", { name: "Return to original request" }),
+  );
+  await screen.findByText("Request #800");
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(screen.getByText("0 items selected")).toBeInTheDocument();
+  expect(api.put).not.toHaveBeenCalled();
+});
+test("recovering from a failed post-save refresh cannot offer the previous batch again", async () => {
+  mount();
+  await openItems();
+  fireEvent.click(screen.getByRole("checkbox", { name: "Select Pump (#31)" }));
+  fireEvent.click(
+    screen.getByRole("button", { name: "Change selected item status" }),
+  );
+  const dialog = screen.getByRole("dialog");
+  fireEvent.change(within(dialog).getByLabelText("Reason / note"), {
+    target: { value: "Reviewed final item decision" },
+  });
+  api.get.mockRejectedValueOnce(new Error("Refresh failed"));
+  fireEvent.click(
+    within(dialog).getByRole("button", { name: "Apply to selected items" }),
+  );
+  await screen.findByText("Unable to open request");
+  fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+  await screen.findByText("Request #800");
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(screen.getByText("0 items selected")).toBeInTheDocument();
+  expect(api.put).toHaveBeenCalledTimes(1);
 });
