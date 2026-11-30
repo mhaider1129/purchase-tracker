@@ -836,3 +836,46 @@ esac
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("DB-01 recognizes only the two approved manual configuration additions and never authorizes activation", () => {
+  const file = "purchase-backend/database/releases/migration-inventory.json";
+  assert.equal(control(audit(), "DB-01").result, "PASS");
+  for (const change of [
+    (v) =>
+      v.artifacts.push({
+        ...v.artifacts[0],
+        path: "sql/operator-configuration/unreviewed.sql",
+      }),
+    (v) => {
+      v.artifacts.find((r) =>
+        r.path.endsWith("permission-administration-schema.sql"),
+      ).path = "sql/operator-configuration/unreviewed.sql";
+    },
+    (v) => {
+      v.artifacts.find((r) =>
+        r.path.endsWith("permission-administration-bootstrap.sql"),
+      ).classification = "active_forward_migration";
+    },
+    (v) => {
+      v.artifacts.find((r) =>
+        r.path.endsWith("permission-administration-schema.sql"),
+      ).execution_evidence = "APPLIED";
+    },
+    (v) => {
+      v.artifacts.find((r) =>
+        r.path.endsWith("permission-administration-schema.sql"),
+      ).id = "074";
+    },
+    (v) => {
+      v.artifacts.find((r) => r.id === "073").classification =
+        "active_forward_migration";
+    },
+    (v) => {
+      v.artifacts.find((r) => r.id === "073").sha256 = "0".repeat(64);
+    },
+  ]) {
+    const report = audit(mutate(file, change));
+    assert.equal(control(report, "DB-01").result, "FAIL");
+    assert.equal(report.activation_allowed, false);
+  }
+});

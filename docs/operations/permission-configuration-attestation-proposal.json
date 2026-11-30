@@ -1,0 +1,92 @@
+{
+  "status": "REVIEWABLE_NOT_APPLIED",
+  "findings": [
+    {
+      "file": "routes/permissions.js",
+      "reason": "CHECKSUM_MISMATCH"
+    },
+    {
+      "file": "scripts/lib/databaseRelease/inventory.js",
+      "reason": "CHECKSUM_MISMATCH"
+    },
+    {
+      "file": "services/permissionAdministrationService.js",
+      "reason": "CHECKSUM_MISMATCH"
+    },
+    {
+      "file": "sql/operator-configuration/permission-administration-bootstrap.sql",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT"
+    },
+    {
+      "file": "sql/operator-configuration/permission-administration-schema.sql",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT"
+    },
+    {
+      "file": "config/permissionDelegationSchema.json",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT"
+    },
+    {
+      "file": "repositories/permissionDelegationRepository.js",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT"
+    },
+    {
+      "file": "services/permissionDelegationService.js",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT"
+    }
+  ],
+  "sources": [
+    {
+      "path": "config/permissionDelegationSchema.json",
+      "sha256": "3635e1db2e77233dc97ca6e37bbb4a4626e5ef68e73e119686b4fb08bd83a6fc",
+      "old_sha256": null
+    },
+    {
+      "path": "repositories/permissionDelegationRepository.js",
+      "sha256": "d252c1ceec8524ead0f74af0cedf7a19118e9b7b08317bbe861868cf71795b95",
+      "old_sha256": null
+    },
+    {
+      "path": "routes/permissions.js",
+      "sha256": "f352b7dfb7dd5be471ffd16e91b5b1c0fb616f8b56f8d03bcc45b8f08fc9fb35",
+      "old_sha256": "d3b8c4ec645ee3de1142a5f435785c76403bef3588ad29741b6dc28583f8751b"
+    },
+    {
+      "path": "scripts/lib/databaseRelease/inventory.js",
+      "sha256": "0231a6a84d7e6d5af5cd7258e729ec49911f41e84435a79d8ee8dd93334ca86b",
+      "old_sha256": "d9aeb65cd81f18edcc12aff99bad53011e035ced097922e8ca375b6c9ac4264a"
+    },
+    {
+      "path": "services/permissionAdministrationService.js",
+      "sha256": "9d6e23a03e0506f18a0e668ba588bcbfdd1fda6f8420a30267532d67145aa769",
+      "old_sha256": "fb6eb5b6d185dd22e8f64bf2b745562edb36203c00667cb7274fd75c207d0f52"
+    },
+    {
+      "path": "services/permissionDelegationService.js",
+      "sha256": "f1d2520b41d8d36d028e487cacadcb87668ef0b1bd1c8aa992174c7545c0692b",
+      "old_sha256": null
+    }
+  ],
+  "newManualSql": [
+    {
+      "path": "sql/operator-configuration/permission-administration-bootstrap.sql",
+      "sha256": "03f4a23dd886ed530fd1ecda63d75bc97500cd54d8feeceb304f8274d3f4e860",
+      "classification": "manual_configuration_migration"
+    },
+    {
+      "path": "sql/operator-configuration/permission-administration-schema.sql",
+      "sha256": "5cc3276a49fe93f59f1fcd01b07e3c9074b11b0c712e69ac1a967c3097c65d31",
+      "classification": "manual_configuration_migration"
+    }
+  ],
+  "oldApplicationDigest": "23c51ac70586f35436641152fddfe5f51692c03978012d13ab5bd8d1525da256",
+  "newApplicationDigest": "98bcea7e49ee00fdd0cd041eadbb8af55a3231de565444e06b1237921934d094",
+  "oldReleaseRef": "wici-permission-administration-2026-11-30-r1",
+  "newReleaseRef": "wici-permission-configuration-2026-11-30-r1",
+  "generatedBundle": {
+    "oldSha256": "b1c8e8836d3f38a46f9a542e51b2d69d2a33ad5ce1724980c211ec3c44c823e9",
+    "newSha256": "59f6e3702cf553a7cf620263ec86acd330f4038419a4969fe6736fb5e28452a9",
+    "differences": "ONLY exact aggregate application source digest and new release-reference substitutions; SQL bodies, contracts, permissions and prerequisites byte-identical"
+  },
+  "historicalArtifactsPreserved": 104,
+  "highestManualNumber": 73
+}

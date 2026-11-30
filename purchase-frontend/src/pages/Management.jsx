@@ -1,3 +1,4 @@
+import PermissionDelegationSettings from '../components/PermissionDelegationSettings';
 import DirectPermissionChoice from '../components/DirectPermissionChoice';
 import useUiTranslation from "../utils/useUiTranslation";
 import ProcurementIdentitySettings from '../components/itemMaster/ProcurementIdentitySettings';
@@ -71,6 +72,7 @@ const managementTabs = {
   technicalReview: ['Technical reviews', 'Technical responsibilities and receiving inspection requirements', ShieldCheck, 'Workflow'],
   surgicalConsignment: ['Surgical consignments', 'Eligible departments and automatic clinical routing', ShieldCheck, 'Workflow'],
   approvalReporting: ['Approval reporting', 'Saved maintenance overdue target', ShieldCheck, 'Workflow'],
+  accessAdministrators: ['Access administrators', 'Configure scoped permission administrators', ShieldCheck, 'Access control'],
   permissions: ['Permissions', 'Fine-grained user capabilities', KeyRound, 'Access control'],
   interfaceAccess: ['Interface access', 'Map features to permissions', ShieldCheck, 'Access control'],
 };
@@ -296,6 +298,7 @@ const Management = () => {
       tabs.push('itemIdentity');
       tabs.push('approvalReporting');
       tabs.push('permissions');
+      tabs.push('accessAdministrators');
       tabs.push('interfaceAccess');
     }
     if (canManageContractApprovalRules) tabs.push('contractApprovalRules');
@@ -888,7 +891,7 @@ const Management = () => {
     setPermissionsError('');
     setPermissionsSuccess('');
     try {
-      const result = await api.put(`/permissions/users/${selectedPermissionUserId}`, {
+      const result = await api.put(`/permissions/users/${selectedPermissionUserId}/direct-grants`, {
         contract_version: 2, direct_permissions: selectedUserPermissions, expected_version: permissionBreakdown.version, reason: permissionChangeReason.trim(),
       });
       if(saveSequence!==permissionLoadSequence.current)return;
@@ -3565,6 +3568,7 @@ const Management = () => {
               {tab === 'technicalReview' && <TechnicalReviewSettings />}
               {tab === 'surgicalConsignment' && <SurgicalConsignmentSettings />}
               {tab === 'permissions' && renderPermissions()}
+              {tab === 'accessAdministrators' && <PermissionDelegationSettings />}
               {tab === 'interfaceAccess' && renderInterfaceAccess()}
               {tab === 'contractApprovalRules' && renderContractApprovalRules()}
             </div>

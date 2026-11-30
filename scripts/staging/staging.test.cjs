@@ -208,10 +208,31 @@ test("payload tampering and extra credentials are rejected; paths stay POSIX", (
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
-test("all 105 locked artifacts, source hashes and manual-only migration controls remain intact", () => {
+test("105 existing and two manual configuration artifacts preserve integrity and manual-only controls", () => {
   const inv = require("../../purchase-backend/scripts/lib/databaseRelease/inventory");
   const locked = require("../../purchase-backend/database/releases/migration-inventory.json");
-  assert.equal(locked.artifacts.length, 105);
+  assert.equal(locked.artifacts.length, 107);
+  const configuration = locked.artifacts.filter((a) =>
+    a.path.startsWith("sql/operator-configuration/"),
+  );
+  assert.deepEqual(configuration.map((a) => a.path).sort(), [
+    "sql/operator-configuration/permission-administration-bootstrap.sql",
+    "sql/operator-configuration/permission-administration-schema.sql",
+  ]);
+  assert(
+    configuration.every(
+      (a) =>
+        a.classification === "manual_configuration_migration" &&
+        a.execution_evidence === "UNVERIFIED" &&
+        a.id === null,
+    ),
+  );
+  assert.equal(
+    locked.artifacts.filter(
+      (a) => !a.path.startsWith("sql/operator-configuration/"),
+    ).length,
+    105,
+  );
   assert.deepEqual(inv.verifyFiles(locked), []);
   const p = require("../../purchase-backend/scripts/lib/databaseRelease/planner");
   assert.equal(

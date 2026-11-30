@@ -786,7 +786,22 @@ function assess({ sources, config, composeEvidence = null, source = null }) {
     sql73?.classification === "manual_recovery_migration" &&
       sql73.sha256 ===
         "58122f8c2449dd50d37eaa229d9d622faf7be4e34d56848c999aec5a38285ca2" &&
-      inv.artifacts.length === 105,
+      inv.artifacts.length === 107 &&
+      inv.artifacts.filter(
+        (r) => !r.path.startsWith("sql/operator-configuration/"),
+      ).length === 105 &&
+      [
+        "permission-administration-bootstrap.sql",
+        "permission-administration-schema.sql",
+      ].every((name) =>
+        inv.artifacts.some(
+          (r) =>
+            r.path === "sql/operator-configuration/" + name &&
+            r.classification === "manual_configuration_migration" &&
+            r.execution_evidence === "UNVERIFIED" &&
+            r.id === null,
+        ),
+      ),
     "critical",
     ["purchase-backend/database/releases/migration-inventory.json"],
     "Manifest metadata only; the independent source-integrity CI check verifies all actual bytes. This auditor never executes SQL or connects to a database.",
