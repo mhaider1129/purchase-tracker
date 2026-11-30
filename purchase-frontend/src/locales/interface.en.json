@@ -1072,5 +1072,6 @@
   "Clear selection": "Clear selection",
   "Selection applies to visible eligible items and clears when filters change.": "Selection applies to visible eligible items and clears when filters change.",
   "Select all visible eligible items": "Select all visible eligible items",
-  "Select {{item}} (#{{id}})": "Select {{item}} (#{{id}})"
+  "Select {{item}} (#{{id}})": "Select {{item}} (#{{id}})",
+  "Close": "Close"
 }

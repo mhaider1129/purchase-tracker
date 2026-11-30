@@ -28,4 +28,4 @@ Duplicate submissions and closing the dialog are disabled while saving. Permissi
 - Simulate network uncertainty, permission loss, double submit and navigation while a write is pending.
 - Confirm existing single-item status, procurement registration, identity resolution and request completion flows remain available under their existing permissions.
 
-No database migration required. No Supabase connection, SQL execution, production deployment, standalone synchronization or infrastructure activation is part of this change.
+No database migration required. No Supabase access, manual SQL execution, production deployment, standalone synchronization or infrastructure activation is performed during implementation. Existing CI may use disposable synthetic database fixtures; user-driven status saves retain the existing backend transaction behavior.
