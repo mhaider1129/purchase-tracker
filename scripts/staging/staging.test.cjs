@@ -208,14 +208,16 @@ test("payload tampering and extra credentials are rejected; paths stay POSIX", (
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
-test("105 existing and two manual configuration artifacts preserve integrity and manual-only controls", () => {
+test("105 existing and four manual configuration artifacts preserve integrity and manual-only controls", () => {
   const inv = require("../../purchase-backend/scripts/lib/databaseRelease/inventory");
   const locked = require("../../purchase-backend/database/releases/migration-inventory.json");
-  assert.equal(locked.artifacts.length, 107);
+  assert.equal(locked.artifacts.length, 109);
   const configuration = locked.artifacts.filter((a) =>
     a.path.startsWith("sql/operator-configuration/"),
   );
   assert.deepEqual(configuration.map((a) => a.path).sort(), [
+    "sql/operator-configuration/access-model-foundation.sql",
+    "sql/operator-configuration/access-model-role-codes.sql",
     "sql/operator-configuration/permission-administration-bootstrap.sql",
     "sql/operator-configuration/permission-administration-schema.sql",
   ]);
