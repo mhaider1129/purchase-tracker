@@ -1,0 +1,16 @@
+# Personnel foundation — WP1.2A candidate
+Baseline: 649e40141560d2bd57cfd246452b804b7e65d46c.
+Approved architecture: independent personnel, multiple professions and positions, vacant positions, configurable eligibility and credentials, multi-institute affiliation, reviewed role provisioning, separate business authority, future HR integration.
+This candidate is not an installable release. It deliberately rolls back and is outside the release SQL inventory. No existing operational table or permission is changed.
+Dates use half-open intervals [valid_from, valid_until). Personnel numbers are numeric identity values displayed with PER- prefix. No runtime grants are introduced.
+## Remaining acceptance gates
+- Verify actual FK types and schema ownership on disposable PostgreSQL.
+- Add database-enforced primary affiliation overlap and institute employee-number rules.
+- Define account-to-affiliation consistency and historical link immutability, including account reassignment.
+- Add immutable personnel identity and revision enforcement.
+- Integrate transaction-bound existing audit service and scoped administrative operations.
+- Verify effective grants including inherited/default privileges; do not expose schema through browser API.
+- Add dedicated schema signature, release inventory registration and full regression tests before installation.
+- Reconcile legacy metadata without automatic professional verification or access changes.
+## Rehearsal acceptance
+Run candidate only against a disposable database with existing users and institutes. Confirm SQL succeeds and schema is absent after rollback. Test duplicate current account links, blank names, invalid date intervals, orphan references and duplicate external identifiers in an isolated test transaction before rollback. No tests have yet been executed.
