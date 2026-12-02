@@ -1,0 +1,84 @@
+{
+  "status": "SOURCE_REGISTRATION_APPLIED_NO_DATABASE_EXECUTION",
+  "findings": [
+    {
+      "file": "controllers/adminToolsController.js",
+      "reason": "CHECKSUM_MISMATCH"
+    },
+    {
+      "file": "controllers/usersController.js",
+      "reason": "CHECKSUM_MISMATCH"
+    },
+    {
+      "file": "routes/permissions.js",
+      "reason": "CHECKSUM_MISMATCH"
+    },
+    {
+      "file": "services/permissionAdministrationService.js",
+      "reason": "CHECKSUM_MISMATCH"
+    },
+    {
+      "file": "sql/operator-configuration/owner-access-administration.sql",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT"
+    },
+    {
+      "file": "services/ownerAdministrationService.js",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT"
+    },
+    {
+      "file": "utils/protectAccessOwner.js",
+      "reason": "UNREGISTERED_RELEASE_ARTIFACT"
+    }
+  ],
+  "sources": [
+    {
+      "path": "controllers/adminToolsController.js",
+      "sha256": "31425671cfd1b5b177ddbe5b7c35c25f06c61c5f21ba47dad7248753a67e00b9",
+      "old_sha256": "f277dc095df9927e2ded7b2f3cddf1507463bfbd3b72f17be7aff6a72152876c"
+    },
+    {
+      "path": "controllers/usersController.js",
+      "sha256": "4f01c55024f85afaffc1d27abf3e0f5396fc6cf4f33cf46a5b9d6036b70247c3",
+      "old_sha256": "244a77bcc019f995019b186f148385e38abf844682eb48584fd0f8e77483b8a2"
+    },
+    {
+      "path": "routes/permissions.js",
+      "sha256": "73fa8a087af44327af4d9c3ecaa69fb5fa48d217c47abe0d391ff87912a47edf",
+      "old_sha256": "2bea046ed79fbef1f627134ad29770aae06b3f9a2ee1f4e0b51f8df0da1c9f19"
+    },
+    {
+      "path": "services/ownerAdministrationService.js",
+      "sha256": "0ec3483b845a1562fef9f3f7ce8d5a18a34ecd64399ea00f78ef394d6005dd52",
+      "old_sha256": null
+    },
+    {
+      "path": "services/permissionAdministrationService.js",
+      "sha256": "9b88143164c780dde5c5676ef3d569d7505125a26ce1252ea987c4614d27f25e",
+      "old_sha256": "9d6e23a03e0506f18a0e668ba588bcbfdd1fda6f8420a30267532d67145aa769"
+    },
+    {
+      "path": "utils/protectAccessOwner.js",
+      "sha256": "2c49598225ae56ee8e5dfe5b066c12f1f04c0324aa37de3ad278b7cb2563292d",
+      "old_sha256": null
+    }
+  ],
+  "newManualSql": [
+    {
+      "path": "sql/operator-configuration/owner-access-administration.sql",
+      "sha256": "5a2075d3e466f7493a57c69557a773959088fd956b4ebb5dbaae9dc309065f9f",
+      "classification": "manual_configuration_migration"
+    }
+  ],
+  "oldApplicationDigest": "13d10179b57ab54a3970ce370407dd9e741e5b9f5927724182c1bff5c56f6dd5",
+  "newApplicationDigest": "0d5b95c025de3a5848e5e6f2d61a3e07501d7fd2bddb20ba12f7dbeb43a9d864",
+  "oldReleaseRef": "wici-access-model-foundation-2026-11-30-r1",
+  "newReleaseRef": "wici-owner-administration-2026-12-01-r1",
+  "generatedBundle": {
+    "oldSha256": "997a9ad657a5289db37fcec5d5fdb37b1d2620398b1459a61fbbb27453705992",
+    "newSha256": "59505a0e4ce6fc602263e7eedba0b2fc8fd54ee43470c240528ef23a6cdf9675",
+    "differences": "Only exact aggregate source digest and new release reference; SQL bodies, permissions, prerequisites and contracts byte-identical"
+  },
+  "preservedOriginalArtifacts": 108,
+  "newArtifactCount": 110,
+  "highestManualNumber": 73
+}

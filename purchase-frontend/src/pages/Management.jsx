@@ -1,3 +1,4 @@
+import OwnerAccessAdministration from '../components/OwnerAccessAdministration';
 import AccessModelSettings from '../components/AccessModelSettings';
 import PermissionDelegationSettings from '../components/PermissionDelegationSettings';
 import DirectPermissionChoice from '../components/DirectPermissionChoice';
@@ -73,6 +74,7 @@ const managementTabs = {
   technicalReview: ['Technical reviews', 'Technical responsibilities and receiving inspection requirements', ShieldCheck, 'Workflow'],
   surgicalConsignment: ['Surgical consignments', 'Eligible departments and automatic clinical routing', ShieldCheck, 'Workflow'],
   approvalReporting: ['Approval reporting', 'Saved maintenance overdue target', ShieldCheck, 'Workflow'],
+  ownerAccess: ['Owner access administration', 'Review and administer institute access as an explicit owner', ShieldCheck, 'Access control'],
   accessAdministrators: ['Access administrators', 'Configure scoped permission administrators', ShieldCheck, 'Access control'],
   personnelAccess: ['Personnel and access roles', 'Separate professional profile and proposed scoped roles', ShieldCheck, 'Access control'],
   permissions: ['Permissions', 'Fine-grained user capabilities', KeyRound, 'Access control'],
@@ -301,6 +303,7 @@ const Management = () => {
       tabs.push('approvalReporting');
       tabs.push('permissions');
       tabs.push('accessAdministrators');
+      tabs.push('ownerAccess');
       tabs.push('personnelAccess');
       tabs.push('interfaceAccess');
     }
@@ -1011,6 +1014,7 @@ const Management = () => {
 
         <p className="mt-3 text-sm">{uiText('Checkboxes edit direct grants only. Role-inherited access remains visible separately.')}</p>
         {!permissionBreakdown?.can_edit ? <p role="status" className="text-sm text-amber-800">{uiText('This permission editor is read only. A reviewed administrator delegation is required; self and administrator accounts are protected.')}</p> : null}
+        {!permissionBreakdown?.can_edit && permissionBreakdown?.read_only_reason ? <p className="text-sm text-amber-800"><code>{permissionBreakdown.read_only_reason}</code> · <button className="underline" onClick={() => setTab('ownerAccess')}>{uiText('Open owner access administration')}</button></p> : null}
         <label className="mt-3 block text-sm">{uiText('Reason for access change')}
           <textarea value={permissionChangeReason} onChange={e=>setPermissionChangeReason(e.target.value)} maxLength={2000} disabled={!permissionBreakdown?.can_edit || savingPermissions} className="block w-full rounded border p-2" />
         </label>
@@ -3572,6 +3576,7 @@ const Management = () => {
               {tab === 'technicalReview' && <TechnicalReviewSettings />}
               {tab === 'surgicalConsignment' && <SurgicalConsignmentSettings />}
               {tab === 'permissions' && renderPermissions()}
+              {tab === 'ownerAccess' && <OwnerAccessAdministration />}
               {tab === 'accessAdministrators' && <PermissionDelegationSettings />}
               {tab === 'personnelAccess' && <AccessModelSettings />}
               {tab === 'interfaceAccess' && renderInterfaceAccess()}
