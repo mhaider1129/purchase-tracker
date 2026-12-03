@@ -57,4 +57,40 @@ CREATE TABLE wici_personnel.personnel_external_identifiers (
 );
 REVOKE ALL ON ALL TABLES IN SCHEMA wici_personnel FROM PUBLIC;
 REVOKE ALL ON ALL SEQUENCES IN SCHEMA wici_personnel FROM PUBLIC;
+-- Require btree_gist in the disposable rehearsal database.
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+ALTER TABLE wici_personnel.personnel_affiliations
+ ADD CONSTRAINT primary_affiliation_period EXCLUDE USING gist
+ (personnel_id WITH =, daterange(valid_from,valid_until,'[)') WITH &&)
+ WHERE (is_primary);
+CREATE UNIQUE INDEX personnel_employee_number
+ ON wici_personnel.personnel_affiliations(institute_id,lower(btrim(employee_number)))
+ WHERE employee_number IS NOT NULL;
+ALTER TABLE wici_personnel.personnel_affiliations
+ ADD CHECK (employee_number IS NULL OR length(btrim(employee_number))>0);
+CREATE FUNCTION wici_personnel.guard_identity() RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN
+ IF NEW.id IS DISTINCT FROM OLD.id OR NEW.personnel_number IS DISTINCT FROM OLD.personnel_number
+ OR NEW.created_by IS DISTINCT FROM OLD.created_by OR NEW.created_at IS DISTINCT FROM OLD.created_at THEN
+  RAISE EXCEPTION 'Personnel identity is immutable' USING ERRCODE='23514';
+ END IF;
+ IF NEW.revision <> OLD.revision+1 THEN
+  RAISE EXCEPTION 'Revision must advance by one' USING ERRCODE='23514';
+ END IF;
+ RETURN NEW;
+END $;
+CREATE TRIGGER guard_identity BEFORE UPDATE ON wici_personnel.personnel
+ FOR EACH ROW EXECUTE FUNCTION wici_personnel.guard_identity();
+CREATE FUNCTION wici_personnel.guard_account_history() RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN
+ IF TG_OP='DELETE' THEN RAISE EXCEPTION 'Account history cannot be deleted' USING ERRCODE='23514'; END IF;
+ IF OLD.unlinked_at IS NOT NULL OR NEW.unlinked_at IS NULL OR
+ (to_jsonb(NEW)-ARRAY['unlinked_at','unlinked_by']) IS DISTINCT FROM
+ (to_jsonb(OLD)-ARRAY['unlinked_at','unlinked_by']) THEN
+ RAISE EXCEPTION 'Account history is immutable except for unlinking' USING ERRCODE='23514';
+ END IF;
+ RETURN NEW;
+END $;
+CREATE TRIGGER guard_account_history BEFORE UPDATE OR DELETE ON wici_personnel.personnel_account_links
+ FOR EACH ROW EXECUTE FUNCTION wici_personnel.guard_account_history();
 ROLLBACK;

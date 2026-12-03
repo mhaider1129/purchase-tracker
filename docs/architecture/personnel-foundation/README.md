@@ -14,3 +14,6 @@ Dates use half-open intervals [valid_from, valid_until). Personnel numbers are n
 - Reconcile legacy metadata without automatic professional verification or access changes.
 ## Rehearsal acceptance
 Run candidate only against a disposable database with existing users and institutes. Confirm SQL succeeds and schema is absent after rollback. Test duplicate current account links, blank names, invalid date intervals, orphan references and duplicate external identifiers in an isolated test transaction before rollback. No tests have yet been executed.
+
+## Second candidate revision
+Primary affiliation periods cannot overlap, including historical periods. Adjacent half-open periods are allowed. Employee numbers are case-insensitively reserved permanently per institute in this candidate; rehire/reuse policy needs review. Identity updates require revision increment; account history permits only one unlink transition. Fixture tests and a local disposable database runner are provided but not executed. Account-to-affiliation consistency, default/inherited privilege review, audit and release registration remain open. The btree_gist extension is a rehearsal prerequisite; production extension availability is unverified.

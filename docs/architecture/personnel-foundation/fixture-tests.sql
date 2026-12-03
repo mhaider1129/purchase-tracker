@@ -1,0 +1,42 @@
+-- psql only; run from this directory against a disposable PostgreSQL 17 database.
+\set ON_ERROR_STOP on
+-- Build fixtures and candidate in a single transaction using the runner.
+DO $$
+DECLARE p uuid; q uuid; a uuid; l uuid;
+BEGIN
+ INSERT INTO wici_personnel.personnel(display_name_en,created_by,updated_by) VALUES ('Fixture A',1,1) RETURNING id INTO p;
+ INSERT INTO wici_personnel.personnel(display_name_ar,created_by,updated_by) VALUES ('Fixture B',1,1) RETURNING id INTO q;
+ BEGIN
+ INSERT INTO wici_personnel.personnel(display_name_en,created_by,updated_by) VALUES (' ',1,1);
+ RAISE EXCEPTION 'blank name accepted';
+ EXCEPTION WHEN check_violation THEN NULL; END;
+ INSERT INTO wici_personnel.personnel_affiliations(personnel_id,institute_id,employee_number,engagement_type,is_primary,valid_from,valid_until,created_by)
+ VALUES(p,1,'E1','EMPLOYEE',true,'2026-01-01','2027-01-01',1) RETURNING id INTO a;
+ BEGIN
+ INSERT INTO wici_personnel.personnel_affiliations(personnel_id,institute_id,engagement_type,is_primary,valid_from,created_by)
+ VALUES(p,2,'EMPLOYEE',true,'2026-06-01',1);
+ RAISE EXCEPTION 'overlap accepted';
+ EXCEPTION WHEN exclusion_violation THEN NULL; END;
+ INSERT INTO wici_personnel.personnel_affiliations(personnel_id,institute_id,engagement_type,is_primary,valid_from,created_by)
+ VALUES(p,2,'EMPLOYEE',true,'2027-01-01',1);
+ BEGIN
+ INSERT INTO wici_personnel.personnel_affiliations(personnel_id,institute_id,employee_number,engagement_type,valid_from,created_by)
+ VALUES(q,1,' e1 ','EMPLOYEE','2026-01-01',1);
+ RAISE EXCEPTION 'duplicate employee number accepted';
+ EXCEPTION WHEN unique_violation THEN NULL; END;
+ INSERT INTO wici_personnel.personnel_account_links(personnel_id,user_id,linked_by,reason) VALUES(p,1,1,'fixture') RETURNING id INTO l;
+ BEGIN
+ INSERT INTO wici_personnel.personnel_account_links(personnel_id,user_id,linked_by,reason) VALUES(q,1,1,'fixture');
+ RAISE EXCEPTION 'duplicate account accepted';
+ EXCEPTION WHEN unique_violation THEN NULL; END;
+ BEGIN
+ UPDATE wici_personnel.personnel SET display_name_en='Changed' WHERE id=p;
+ RAISE EXCEPTION 'stale revision accepted';
+ EXCEPTION WHEN check_violation THEN NULL; END;
+ UPDATE wici_personnel.personnel SET display_name_en='Changed',revision=2 WHERE id=p;
+ UPDATE wici_personnel.personnel_account_links SET unlinked_at=now(),unlinked_by=1 WHERE id=l;
+ BEGIN
+ UPDATE wici_personnel.personnel_account_links SET reason='changed' WHERE id=l;
+ RAISE EXCEPTION 'historical change accepted';
+ EXCEPTION WHEN check_violation THEN NULL; END;
+END $$;
