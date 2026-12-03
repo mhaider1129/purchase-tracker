@@ -93,4 +93,34 @@ BEGIN
 END $;
 CREATE TRIGGER guard_account_history BEFORE UPDATE OR DELETE ON wici_personnel.personnel_account_links
  FOR EACH ROW EXECUTE FUNCTION wici_personnel.guard_account_history();
+-- Capture institute at linkage; later user transfers do not rewrite history.
+ALTER TABLE wici_personnel.personnel_account_links
+ ADD COLUMN institute_id integer NOT NULL REFERENCES public.institutes(id);
+CREATE FUNCTION wici_personnel.check_account_link() RETURNS trigger LANGUAGE plpgsql AS $link$
+DECLARE account_institute integer;
+BEGIN
+ SELECT institute_id INTO account_institute FROM public.users WHERE id=NEW.user_id FOR SHARE;
+ IF account_institute IS NULL OR account_institute IS DISTINCT FROM NEW.institute_id THEN
+  RAISE EXCEPTION 'Account institute mismatch' USING ERRCODE='23514';
+ END IF;
+ PERFORM 1 FROM wici_personnel.personnel WHERE id=NEW.personnel_id AND status='ACTIVE' FOR SHARE;
+ IF NOT FOUND THEN RAISE EXCEPTION 'Active personnel required' USING ERRCODE='23514'; END IF;
+ PERFORM 1 FROM wici_personnel.personnel_affiliations
+ WHERE personnel_id=NEW.personnel_id AND institute_id=NEW.institute_id
+ AND status='ACTIVE' AND daterange(valid_from,valid_until,'[)') @> CURRENT_DATE
+ FOR SHARE;
+ IF NOT FOUND THEN RAISE EXCEPTION 'Current active affiliation required' USING ERRCODE='23514'; END IF;
+ IF NEW.unlinked_at IS NOT NULL THEN RAISE EXCEPTION 'New links must be current' USING ERRCODE='23514'; END IF;
+ RETURN NEW;
+END $link$;
+CREATE TRIGGER check_account_link BEFORE INSERT ON wici_personnel.personnel_account_links
+ FOR EACH ROW EXECUTE FUNCTION wici_personnel.check_account_link();
+CREATE FUNCTION wici_personnel.prevent_delete() RETURNS trigger LANGUAGE plpgsql AS $guard$
+BEGIN
+ RAISE EXCEPTION 'Personnel records must be retained' USING ERRCODE='23514';
+END $guard$;
+CREATE TRIGGER retain_personnel BEFORE DELETE ON wici_personnel.personnel
+ FOR EACH ROW EXECUTE FUNCTION wici_personnel.prevent_delete();
+CREATE TRIGGER retain_affiliation BEFORE DELETE ON wici_personnel.personnel_affiliations
+ FOR EACH ROW EXECUTE FUNCTION wici_personnel.prevent_delete();
 ROLLBACK;

@@ -24,9 +24,16 @@ BEGIN
  VALUES(q,1,' e1 ','EMPLOYEE','2026-01-01',1);
  RAISE EXCEPTION 'duplicate employee number accepted';
  EXCEPTION WHEN unique_violation THEN NULL; END;
- INSERT INTO wici_personnel.personnel_account_links(personnel_id,user_id,linked_by,reason) VALUES(p,1,1,'fixture') RETURNING id INTO l;
+ UPDATE wici_personnel.personnel_affiliations SET status='ACTIVE' WHERE id=a;
+ INSERT INTO wici_personnel.personnel_affiliations(personnel_id,institute_id,engagement_type,status,valid_from,created_by)
+ VALUES(p,1,'EMPLOYEE','ACTIVE',CURRENT_DATE,1),(q,1,'EMPLOYEE','ACTIVE',CURRENT_DATE,1);
  BEGIN
- INSERT INTO wici_personnel.personnel_account_links(personnel_id,user_id,linked_by,reason) VALUES(q,1,1,'fixture');
+ INSERT INTO wici_personnel.personnel_account_links(personnel_id,user_id,institute_id,linked_by,reason) VALUES(p,1,2,1,'wrong institute');
+ RAISE EXCEPTION 'wrong institute accepted';
+ EXCEPTION WHEN check_violation THEN NULL; END;
+ INSERT INTO wici_personnel.personnel_account_links(personnel_id,user_id,institute_id,linked_by,reason) VALUES(p,1,1,1,'fixture') RETURNING id INTO l;
+ BEGIN
+ INSERT INTO wici_personnel.personnel_account_links(personnel_id,user_id,institute_id,linked_by,reason) VALUES(q,1,1,1,'fixture');
  RAISE EXCEPTION 'duplicate account accepted';
  EXCEPTION WHEN unique_violation THEN NULL; END;
  BEGIN
@@ -39,4 +46,8 @@ BEGIN
  UPDATE wici_personnel.personnel_account_links SET reason='changed' WHERE id=l;
  RAISE EXCEPTION 'historical change accepted';
  EXCEPTION WHEN check_violation THEN NULL; END;
-END $$;
+ BEGIN
+ DELETE FROM wici_personnel.personnel_affiliations WHERE id=a;
+ RAISE EXCEPTION 'affiliation deletion accepted';
+ EXCEPTION WHEN check_violation THEN NULL; END;
+END $;
