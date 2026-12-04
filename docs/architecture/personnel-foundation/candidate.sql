@@ -68,7 +68,7 @@ CREATE UNIQUE INDEX personnel_employee_number
  WHERE employee_number IS NOT NULL;
 ALTER TABLE wici_personnel.personnel_affiliations
  ADD CHECK (employee_number IS NULL OR length(btrim(employee_number))>0);
-CREATE FUNCTION wici_personnel.guard_identity() RETURNS trigger LANGUAGE plpgsql AS $
+CREATE FUNCTION wici_personnel.guard_identity() RETURNS trigger LANGUAGE plpgsql AS $body$
 BEGIN
  IF NEW.id IS DISTINCT FROM OLD.id OR NEW.personnel_number IS DISTINCT FROM OLD.personnel_number
  OR NEW.created_by IS DISTINCT FROM OLD.created_by OR NEW.created_at IS DISTINCT FROM OLD.created_at THEN
@@ -78,10 +78,10 @@ BEGIN
   RAISE EXCEPTION 'Revision must advance by one' USING ERRCODE='23514';
  END IF;
  RETURN NEW;
-END $;
+END $body$;
 CREATE TRIGGER guard_identity BEFORE UPDATE ON wici_personnel.personnel
  FOR EACH ROW EXECUTE FUNCTION wici_personnel.guard_identity();
-CREATE FUNCTION wici_personnel.guard_account_history() RETURNS trigger LANGUAGE plpgsql AS $
+CREATE FUNCTION wici_personnel.guard_account_history() RETURNS trigger LANGUAGE plpgsql AS $body$
 BEGIN
  IF TG_OP='DELETE' THEN RAISE EXCEPTION 'Account history cannot be deleted' USING ERRCODE='23514'; END IF;
  IF OLD.unlinked_at IS NOT NULL OR NEW.unlinked_at IS NULL OR
@@ -90,7 +90,7 @@ BEGIN
  RAISE EXCEPTION 'Account history is immutable except for unlinking' USING ERRCODE='23514';
  END IF;
  RETURN NEW;
-END $;
+END $body$;
 CREATE TRIGGER guard_account_history BEFORE UPDATE OR DELETE ON wici_personnel.personnel_account_links
  FOR EACH ROW EXECUTE FUNCTION wici_personnel.guard_account_history();
 -- Capture institute at linkage; later user transfers do not rewrite history.
@@ -123,4 +123,32 @@ CREATE TRIGGER retain_personnel BEFORE DELETE ON wici_personnel.personnel
  FOR EACH ROW EXECUTE FUNCTION wici_personnel.prevent_delete();
 CREATE TRIGGER retain_affiliation BEFORE DELETE ON wici_personnel.personnel_affiliations
  FOR EACH ROW EXECUTE FUNCTION wici_personnel.prevent_delete();
+ALTER TABLE wici_personnel.personnel_affiliations
+ ADD COLUMN updated_by integer REFERENCES public.users(id),
+ ADD COLUMN updated_at timestamptz NOT NULL DEFAULT now();
+CREATE FUNCTION wici_personnel.guard_affiliation() RETURNS trigger LANGUAGE plpgsql AS $aff$
+BEGIN
+ IF (NEW.id,NEW.personnel_id,NEW.institute_id,NEW.created_by,NEW.created_at)
+ IS DISTINCT FROM (OLD.id,OLD.personnel_id,OLD.institute_id,OLD.created_by,OLD.created_at)
+ OR OLD.status='ENDED' OR NEW.revision<>OLD.revision+1 OR NEW.updated_by IS NULL THEN
+ RAISE EXCEPTION 'Invalid affiliation revision' USING ERRCODE='23514';
+ END IF;
+ NEW.updated_at=clock_timestamp();
+ RETURN NEW;
+END $aff$;
+CREATE TRIGGER guard_affiliation BEFORE UPDATE ON wici_personnel.personnel_affiliations
+ FOR EACH ROW EXECUTE FUNCTION wici_personnel.guard_affiliation();
+CREATE VIEW wici_personnel.account_reconciliation AS
+ SELECT l.id AS link_id,l.personnel_id,l.user_id,l.institute_id,
+ CASE WHEN u.institute_id IS DISTINCT FROM l.institute_id THEN 'INSTITUTE_CHANGED'
+ WHEN p.status<>'ACTIVE' THEN 'PERSONNEL_INACTIVE'
+ WHEN NOT EXISTS (SELECT 1 FROM wici_personnel.personnel_affiliations a
+ WHERE a.personnel_id=l.personnel_id AND a.institute_id=l.institute_id
+ AND a.status='ACTIVE' AND daterange(a.valid_from,a.valid_until,'[)') @> CURRENT_DATE)
+ THEN 'AFFILIATION_MISSING' ELSE 'CONSISTENT' END AS reconciliation_status
+ FROM wici_personnel.personnel_account_links l
+ JOIN public.users u ON u.id=l.user_id
+ JOIN wici_personnel.personnel p ON p.id=l.personnel_id
+ WHERE l.unlinked_at IS NULL;
+REVOKE ALL ON wici_personnel.account_reconciliation FROM PUBLIC;
 ROLLBACK;

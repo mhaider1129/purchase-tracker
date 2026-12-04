@@ -20,3 +20,6 @@ Primary affiliation periods cannot overlap, including historical periods. Adjace
 
 ## Third candidate revision
 Account linkage records the institute at creation and requires an active personnel record and current active affiliation in the account's institute. This is a point-in-time validation, not a continuous authorization rule. Later account transfers or affiliation expiry must be surfaced by reconciliation; they do not change legacy access. Personnel and affiliation deletion is rejected. Corrected malformed dollar quoting in the previous candidate. Tests remain unexecuted because PostgreSQL binaries are unavailable in the current execution environment. Remaining gates include actual schema compatibility, affiliation revision/history controls, reconciliation, effective privileges, audit and release registration.
+
+## Fourth revision
+Affiliation updates require a revision increment and actor, preserve identity and institute, and reject edits to ended records. A read-only reconciliation view flags changed institute, inactive personnel and missing current affiliation. It does not alter authorization. Named dollar delimiters replace malformed single-dollar delimiters. Tests cover stale affiliation revisions and account transfers. No tests executed; audit integration, effective privilege review and release registration remain pending.
