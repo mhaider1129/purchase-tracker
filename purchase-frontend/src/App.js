@@ -45,6 +45,7 @@ import OrganizationHierarchy from "./pages/OrganizationHierarchy";
 import ApprovalDelegationsPage from "./pages/ApprovalDelegationsPage";
 import ApprovalPoliciesPage from "./pages/ApprovalPoliciesPage";
 import Management from "./pages/Management";
+import PersonnelManagementPage from "./pages/PersonnelManagementPage";
 import ChangePassword from "./pages/ChangePassword";
 import IncompleteRequestsPage from "./pages/IncompleteRequestsPage";
 import IncompleteMedicalRequestsPage from "./pages/IncompleteMedicalRequestsPage";
@@ -685,6 +686,7 @@ const AppRoutes = () => (
     {/* ✅ Admin / SCM Routes */}
     <Route path="/admin/approval-delegations" element={<ProtectedRoute element={<ApprovalDelegationsPage />} requiredPermissions={["approval-delegation.view"]} />} />
     <Route path="/admin/organization" element={<ProtectedRoute element={<OrganizationHierarchy />} />} />
+    <Route path="/admin/personnel" element={<ProtectedRoute element={<PersonnelManagementPage />} requiredPermissions={["permissions.manage"]} />} />
     <Route
       path="/admin/approval-policies"
       element={

@@ -742,6 +742,7 @@ const Navbar = () => {
             "/management",
             "text-purple-600",
           ),
+          createItem(hasPermission(currentUser,"permissions.manage"),"Personnel Management","/admin/personnel","text-purple-600"),
         ].filter(Boolean),
       },
       {

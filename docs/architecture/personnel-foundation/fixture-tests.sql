@@ -2,7 +2,7 @@
 \set ON_ERROR_STOP on
 -- Build fixtures and candidate in a single transaction using the runner.
 DO $fixture$
-DECLARE p uuid; q uuid; a uuid; l uuid;
+DECLARE p uuid; q uuid; a uuid; l uuid; event_id uuid;
 BEGIN
  INSERT INTO wici_personnel.personnel(display_name_en,created_by,updated_by) VALUES ('Fixture A',1,1) RETURNING id INTO p;
  INSERT INTO wici_personnel.personnel(display_name_ar,created_by,updated_by) VALUES ('Fixture B',1,1) RETURNING id INTO q;
@@ -59,5 +59,15 @@ BEGIN
  BEGIN
  DELETE FROM wici_personnel.personnel_affiliations WHERE id=a;
  RAISE EXCEPTION 'affiliation deletion accepted';
+ EXCEPTION WHEN check_violation THEN NULL; END;
+ INSERT INTO wici_personnel.personnel_events(personnel_id,institute_id,actor_id,action,reason,after_data)
+ VALUES(p,1,1,'PERSONNEL_REGISTERED','Fixture registration','{}') RETURNING id INTO event_id;
+ BEGIN
+ UPDATE wici_personnel.personnel_events SET reason='Changed reason' WHERE id=event_id;
+ RAISE EXCEPTION 'audit update accepted';
+ EXCEPTION WHEN check_violation THEN NULL; END;
+ BEGIN
+ DELETE FROM wici_personnel.personnel_events WHERE id=event_id;
+ RAISE EXCEPTION 'audit deletion accepted';
  EXCEPTION WHEN check_violation THEN NULL; END;
 END $fixture$;
