@@ -151,4 +151,18 @@ CREATE VIEW wici_personnel.account_reconciliation AS
  JOIN wici_personnel.personnel p ON p.id=l.personnel_id
  WHERE l.unlinked_at IS NULL;
 REVOKE ALL ON wici_personnel.account_reconciliation FROM PUBLIC;
+CREATE TABLE wici_personnel.personnel_events (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ personnel_id uuid NOT NULL REFERENCES wici_personnel.personnel(id),
+ institute_id integer NOT NULL REFERENCES public.institutes(id),
+ actor_id integer NOT NULL REFERENCES public.users(id),
+ action text NOT NULL CHECK (length(btrim(action))>0),
+ reason text NOT NULL CHECK (length(btrim(reason)) BETWEEN 10 AND 500),
+ after_data jsonb NOT NULL,
+ occurred_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX personnel_events_history ON wici_personnel.personnel_events(personnel_id,occurred_at,id);
+CREATE TRIGGER retain_personnel_events BEFORE UPDATE OR DELETE ON wici_personnel.personnel_events
+ FOR EACH ROW EXECUTE FUNCTION wici_personnel.prevent_delete();
+REVOKE ALL ON wici_personnel.personnel_events FROM PUBLIC;
 ROLLBACK;

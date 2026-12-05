@@ -2,7 +2,7 @@
 // Inactive service candidate. No default authority or readiness bypass.
 const withTransaction = require("../utils/withTransaction");
 const requireAuditTransaction = require("../utils/requireAuditTransaction");
-const { writeAuditEvent } = require("./auditService");
+const { writePersonnelEvent } = require("./personnelAuditService");
 const fail = (statusCode,code,message) => Object.assign(new Error(message),{statusCode,code});
 function positiveId(value) {
   if (!Number.isInteger(value) || value<1 || value>2147483647)
@@ -32,7 +32,7 @@ function validate(body) {
     throw fail(400,"PERSONNEL_REASON_REQUIRED","Reason must contain 10–500 characters");
   return {...body,display_name_en:en,display_name_ar:ar,institute_id:positiveId(body.institute_id),reason:body.reason.trim()};
 }
-function createService({pool,authorize,assertReady,audit=writeAuditEvent}={}) {
+function createService({pool,authorize,assertReady,audit=writePersonnelEvent}={}) {
   if (!pool?.connect || typeof authorize!=="function" || typeof assertReady!=="function")
     throw new TypeError("Pool, server authorization and schema readiness are mandatory");
   async function register(actorId,body) {
@@ -50,7 +50,6 @@ function createService({pool,authorize,assertReady,audit=writeAuditEvent}={}) {
         "INSERT INTO wici_personnel.personnel_affiliations(personnel_id,institute_id,engagement_type,valid_from,is_primary,status,created_by) VALUES($1,$2,$3,$4,true,CASE WHEN $4::date>CURRENT_DATE THEN 'PLANNED' ELSE 'ACTIVE' END,$5) RETURNING id,status,revision::text",
         [person.id,b.institute_id,b.engagement_type,b.valid_from,actorId])).rows[0];
       await requireAuditTransaction(db);
-      // UUID target compatibility must be certified by assertReady before use.
       await audit({client:db,entityType:"personnel",entityId:person.id,action:"PERSONNEL_REGISTERED",
         actorUserId:actorId,instituteId:b.institute_id,reason:b.reason,
         afterData:{personnel_number:person.personnel_number,affiliation_id:affiliation.id,affiliation_status:affiliation.status}});
