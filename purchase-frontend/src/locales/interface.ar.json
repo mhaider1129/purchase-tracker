@@ -1,4 +1,7 @@
 {
+  "Filter": "تصفية",
+  "Exact value": "القيمة المطابقة",
+  "Filter by {{column}}": "التصفية حسب {{column}}",
   "+ Add Another Item": "+ إضافة صنف آخر",
   "+ Add Item": "+ إضافة عنصر",
   "-- Select Template --": "-- اختر قالباً --",

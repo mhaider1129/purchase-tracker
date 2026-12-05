@@ -1,4 +1,7 @@
 {
+  "Filter": "Filter",
+  "Exact value": "Exact value",
+  "Filter by {{column}}": "Filter by {{column}}",
   "+ Add Another Item": "+ Add Another Item",
   "+ Add Item": "+ Add Item",
   "-- Select Template --": "-- Select Template --",
