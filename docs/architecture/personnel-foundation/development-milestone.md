@@ -23,33 +23,42 @@ It uses a transaction and explicit PostgreSQL privilege checks. No installation 
 Preflight prerequisite: existing `public.users` and `public.institutes`, installed `btree_gist`
 and `pgcrypto`, and restricted `purchase_backend` role.
 
-## Local environment controls
-Keep production `.env` completely out of this worktree. In
-`purchase-backend/.env` (ignored file), set `DATABASE_URL` for the development
-Supabase project only, `JWT_SECRET` for isolated development,
-`PERSONNEL_GOVERNANCE_ENABLED=true`, and
-`PERSONNEL_DEV_PROJECT_REF=<20-character development Supabase project ref>`.
-The project ref is the ref in a direct `db.<ref>.supabase.co` host or in the
-session-pooler username `postgres.<ref>`. The server explicitly rejects the known
-production ref and rejects production `NODE_ENV`. Check SSL requirements:
-the existing backend defaults to SSL disabled outside `NODE_ENV=production`;
-do not set `NODE_ENV=production` to make this module work.
-Use a reviewed development-only TLS configuration if the Supabase connection needs it.
+## Local browser testing
 
-Start backend via `cd purchase-backend && npm run dev` and frontend via
-`cd purchase-frontend && npm start` only after confirming all environment values.
-Browser address: `http://localhost:3000/admin/personnel`.
-Log in with a development account that has the existing `permissions.manage` permission.
-Do not use production account credentials or production data.
+Use the development project `bcvfosxcyvarieiinovo` with the rehearsed personnel schema and grants already installed by the database owner. The backend also runs its normal application schema readiness checks before listening. Use the schema profile that matches the development database: the default is the canonical contract, and `DB_RELEASE_SCHEMA_PROFILE=wici-2026-11` selects the WICI observed profile only for a database prepared for that profile.
 
-## Verification before manual installation or browser test
-1. Run `npm test -- --runInBand personnelRoutes.test.js personnelRepository.test.js personnelService.test.js personnelAuditService.test.js`.
-2. Run repository database release inventory validation and frontend build.
-3. Run the installer against a disposable PostgreSQL rehearsal (not production), and
-   perform a real insert + audit + rollback test under the restricted runtime role.
-4. Confirm the development database schema signature and browser-role privilege denial.
-5. Verify unauthorized cross-institute requests return 403, and verify production feature disabled.
-6. Only then install on the isolated development Supabase project and evaluate through localhost.
+Set these values in the ignored `purchase-backend/.env`:
+
+```dotenv
+NODE_ENV=development
+HOST=127.0.0.1
+PORT=5000
+CORS_ALLOWED_ORIGINS=http://localhost:3000
+RUNTIME_BACKGROUND_WORKERS_ENABLED=false
+PERSONNEL_GOVERNANCE_ENABLED=true
+PERSONNEL_DEV_PROJECT_REF=bcvfosxcyvarieiinovo
+DB_RUNTIME_ROLE=purchase_backend
+JWT_SECRET=<development-only-secret>
+DATABASE_URL=postgresql://purchase_backend:<URL-encoded-development-password>@db.bcvfosxcyvarieiinovo.supabase.co:5432/postgres
+```
+
+For the Supabase **session pooler**, replace only `DATABASE_URL`:
+
+```dotenv
+DATABASE_URL=postgresql://purchase_backend.bcvfosxcyvarieiinovo:<URL-encoded-development-password>@<development-session-pooler-host>:5432/postgres
+```
+
+Copy the session pooler hostname from the development project's Connect panel. Both modes use the `purchase_backend` login and verify the server certificate and hostname. Supply the development role's password with reserved URL characters percent-encoded. Omit query parameters, including `sslmode`, and fragments. Leave `PGOPTIONS`, `PGREPLICATION`, and `NODE_TLS_REJECT_UNAUTHORIZED` unset. If a trusted CA is needed by your local Node installation, point `NODE_EXTRA_CA_CERTS` to a trusted PEM file **before launching Node**. If testing storage elsewhere in the development app, use `SUPABASE_URL=https://bcvfosxcyvarieiinovo.supabase.co` and development-only storage credentials on the backend.
+
+Set these values in the ignored `purchase-frontend/.env.local`:
+
+```dotenv
+HOST=localhost
+PORT=3000
+REACT_APP_API_BASE_URL=http://127.0.0.1:5000/api
+```
+
+Run `npm run dev` in `purchase-backend` and `npm start` in `purchase-frontend`. Sign in through [the local Personnel Management route](http://localhost:3000/admin/personnel) with an active development account with `permissions.manage` and an institute assignment. Context, listings, and registrations use the actor's institute. A POST for another institute returns `403 PERSONNEL_SCOPE_DENIED` before writing personnel, affiliation, or audit rows.
 
 ## Deferred
 Professional catalogs, multiple professions, qualifications/credential verification,

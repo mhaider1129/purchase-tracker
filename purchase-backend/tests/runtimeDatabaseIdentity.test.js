@@ -1,5 +1,5 @@
 const { clientClass } = require("../utils/runtimeDatabaseIdentity");
-function base({ fail = false } = {}) {
+function base({ fail = false, identity } = {}) {
   return class {
     constructor() {
       this.calls = [];
@@ -10,6 +10,7 @@ function base({ fail = false } = {}) {
     async query(sql) {
       this.calls.push(sql);
       if (fail) throw Error("role unavailable");
+      return { rows: identity ? [identity] : [] };
     }
     async end() {
       this.calls.push("end");
@@ -45,4 +46,28 @@ test("pool callback waits for role setup; failed setup closes the connection", a
       resolve();
     }),
   );
+});
+
+test("personnel verifies the restricted session and effective identities before handing out the connection", async () => {
+  const identity = { principal: "purchase_backend", role: "purchase_backend", administrative: false };
+  const Runtime = clientClass("purchase_backend", base({ identity }), { requireRestrictedLogin: true });
+  const client = new Runtime();
+  await client.connect();
+  expect(client.calls).toEqual([
+    "connect",
+    expect.stringContaining("session_user AS principal, current_user AS role"),
+    "SET search_path = public, extensions, pg_catalog",
+  ]);
+});
+
+test.each([
+  { principal: "postgres", role: "purchase_backend", administrative: false },
+  { principal: "purchase_backend", role: "postgres", administrative: true },
+  { principal: "purchase_backend", role: "purchase_backend", administrative: true },
+  undefined,
+])("disconnects when the personnel identity cannot be verified (%j)", async identity => {
+  const Runtime = clientClass("purchase_backend", base({ identity }), { requireRestrictedLogin: true });
+  const client = new Runtime();
+  await expect(client.connect()).rejects.toMatchObject({ code: "DATABASE_RUNTIME_IDENTITY_MISMATCH" });
+  expect(client.calls).toEqual(["connect", expect.stringContaining("session_user"), "end"]);
 });
