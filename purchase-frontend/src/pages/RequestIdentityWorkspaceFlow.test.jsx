@@ -63,7 +63,7 @@ test('item focus and clear filters work without enabling procurement mutations',
  fireEvent.click(screen.getByRole('button',{name:'Remaining quantity 1'}));
  expect(screen.getByText('Pump')).toBeInTheDocument();
  expect(screen.queryByText('Rejected stand')).not.toBeInTheDocument();
- fireEvent.change(screen.getByRole('searchbox'),{target:{value:'missing'}});
+ fireEvent.change(screen.getByRole('searchbox',{name:'Search items'}),{target:{value:'missing'}});
  expect(screen.getByText('No items match the current filters.')).toBeInTheDocument();
  fireEvent.click(screen.getByRole('button',{name:'Clear item filters'}));
  expect(screen.getByText('Rejected stand')).toBeInTheDocument();
