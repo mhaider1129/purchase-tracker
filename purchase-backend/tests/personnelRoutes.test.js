@@ -34,6 +34,14 @@ test("feature disabled fails closed",async()=>{
  await request(app).get("/api/personnel").set("x-test-actor","7").expect(503);
  expect(mock.connect).not.toHaveBeenCalled();
 });
+test("production deployment cannot enable personnel writes",async()=>{
+ const mode=process.env.NODE_ENV;
+ process.env.NODE_ENV="production";
+ try{
+  await request(app).post("/api/personnel").set("x-test-actor","7").send({}).expect(503);
+  expect(mock.connect).not.toHaveBeenCalled();
+ }finally{process.env.NODE_ENV=mode;}
+});
 test("unprivileged actor cannot enumerate personnel",async()=>{
  getPermissionsForUserId.mockResolvedValue({permissions:[]});
  await request(app).get("/api/personnel").set("x-test-actor","7").expect(403);

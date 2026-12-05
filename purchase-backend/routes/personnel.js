@@ -8,7 +8,19 @@ const { listPersonnel } = require("../repositories/personnelRepository");
 const { createService } = require("../services/personnelService");
 const router = express.Router();
 const fail = (statusCode, code, message) => Object.assign(new Error(message), {statusCode,code});
-const enabled = () => process.env.NODE_ENV !== "production" && process.env.PERSONNEL_GOVERNANCE_ENABLED === "true";
+const enabled = () => {
+  if (process.env.PERSONNEL_GOVERNANCE_ENABLED !== "true" || process.env.NODE_ENV === "production") return false;
+  // Test suites use an in-memory database fixture and never reach a real cluster.
+  if (process.env.NODE_ENV === "test") return true;
+  const ref=process.env.PERSONNEL_DEV_PROJECT_REF;
+  if (!/^[a-z0-9]{20}$/.test(ref||"") || ref==="ytzvnbwrgvkkixtgnjcg") return false;
+  try {
+    const url=new URL(process.env.DATABASE_URL);
+    const host=url.hostname.toLowerCase(),user=decodeURIComponent(url.username);
+    return host===`db.${ref}.supabase.co` ||
+      (host.endsWith(".pooler.supabase.com") && user===`postgres.${ref}`);
+  } catch (_) {return false;}
+};
 async function actorScope(db, actorId, instituteId) {
   const actor = (await db.query(
     "SELECT id,institute_id,is_active FROM public.users WHERE id=$1", [actorId]
