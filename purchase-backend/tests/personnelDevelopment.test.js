@@ -15,7 +15,7 @@ const ref = "bcvfosxcyvarieiinovo";
 const production = "ytzvnbwrgvkkixtgnjcg";
 const host = `db.${ref}.supabase.co`;
 const pooler = "aws-0-us-east-1.pooler.supabase.com";
-const direct = `postgresql://purchase_backend:test%23password@${host}:5432/postgres`;
+const direct = `postgresql://purchase_backend:CHANGE_ME@${host}:5432/postgres`;
 const env = {
   PERSONNEL_GOVERNANCE_ENABLED: "true",
   PERSONNEL_DEV_PROJECT_REF: ref,
@@ -25,7 +25,7 @@ const env = {
 
 test.each([
   [direct, host, "purchase_backend"],
-  [`postgresql://purchase_backend.${ref}:fixture@${pooler}:5432/postgres`, pooler, `purchase_backend.${ref}`],
+  [`postgresql://purchase_backend.${ref}:CHANGE_ME@${pooler}:5432/postgres`, pooler, `purchase_backend.${ref}`],
 ])("passes pinned, certificate-verified options to pg for %s", (DATABASE_URL, expectedHost, user) => {
   const options = personnelDevelopmentConnection({ ...env, DATABASE_URL });
   expect(options).toMatchObject({
@@ -47,10 +47,10 @@ test.each([
   { DATABASE_URL: direct.replace(ref, "abcdefghijklmnopqrst") },
   { DATABASE_URL: direct.replace("purchase_backend", "postgres") },
   { DATABASE_URL: direct.replace("purchase_backend", "supabase_admin") },
-  { DATABASE_URL: `postgresql://postgres.${ref}:fixture@${pooler}:5432/postgres` },
-  { DATABASE_URL: `postgresql://purchase_backend.${production}:fixture@${pooler}:5432/postgres` },
-  { DATABASE_URL: `postgresql://purchase_backend.${ref}:fixture@${pooler}:6543/postgres` },
-  { DATABASE_URL: `postgresql://purchase_backend.${ref}:fixture@${pooler}.example.org:5432/postgres` },
+  { DATABASE_URL: `postgresql://postgres.${ref}:CHANGE_ME@${pooler}:5432/postgres` },
+  { DATABASE_URL: `postgresql://purchase_backend.${production}:CHANGE_ME@${pooler}:5432/postgres` },
+  { DATABASE_URL: `postgresql://purchase_backend.${ref}:CHANGE_ME@${pooler}:6543/postgres` },
+  { DATABASE_URL: `postgresql://purchase_backend.${ref}:CHANGE_ME@${pooler}.example.org:5432/postgres` },
   { DATABASE_URL: direct + "?sslmode=disable" },
   { DATABASE_URL: direct + "?sslmode=no-verify" },
   { DATABASE_URL: direct + "?%73slmode=require" },
@@ -58,7 +58,7 @@ test.each([
   { DATABASE_URL: direct + "?sslrootcert=/tmp/untrusted.pem" },
   { DATABASE_URL: direct + "?options=-c%20role%3Dpostgres" },
   { DATABASE_URL: direct + "?" },
-  { DATABASE_URL: direct.replace("test%23password", "%ZZ") },
+  { DATABASE_URL: direct.replace("CHANGE_ME", "%ZZ") },
   { DB_RUNTIME_ROLE: "postgres" },
   { NODE_TLS_REJECT_UNAUTHORIZED: "0" },
   { PGOPTIONS: "-c role=postgres" },
