@@ -14,7 +14,7 @@
     },
     {
       "path": "config/db.js",
-      "sha256": "cb4b401f6eec6a48b9bdd849254dfb896354c1dfc39f68c8e2011e111a7f145b"
+      "sha256": "ba12ad76d5704ce03e12f54f93f63c0e325f197d181dcb3822d33999544acac3"
     },
     {
       "path": "config/environment.js",
@@ -27,6 +27,10 @@
     {
       "path": "config/permissionDelegationSchema.json",
       "sha256": "3635e1db2e77233dc97ca6e37bbb4a4626e5ef68e73e119686b4fb08bd83a6fc"
+    },
+    {
+      "path": "config/personnelDevelopment.js",
+      "sha256": "b93b8a2216c011f8f245b9f17e9e3325ee6e463cfaec52a0fa9b1a3085ee86ac"
     },
     {
       "path": "config/uploadLimits.js",
@@ -782,7 +786,7 @@
     },
     {
       "path": "routes/personnel.js",
-      "sha256": "2bf4a47486e2f0071b4329d25360a03b12ca73ea5e61cc7b7bec0b2a8395db3a"
+      "sha256": "bc71cc77b03c0c46fbcfed591f4759e3e7b15a4f23e343f51b4e8f6de4956bcd"
     },
     {
       "path": "routes/planning.js",
@@ -1806,7 +1810,7 @@
     },
     {
       "path": "utils/runtimeDatabaseIdentity.js",
-      "sha256": "97985213f68fc602088ca5a1289b4e427f74d1c2f49096f0f198d7f86d1c8d89"
+      "sha256": "b984950d213626b26aac9d10592c4c284a77d841e548778743710fa11181f664"
     },
     {
       "path": "utils/runtimeSchemaContract.js",
@@ -1865,7 +1869,7 @@
       "sha256": "8671e2d6e417f189858487def2880f0eb553909d8d253ea96a05da96ec53d9f2"
     }
   ],
-  "application_manifest_sha256": "b05402788e33da78b79d074a6e2cd4241b5d4b6ebe19579b9066b7452cb9e321",
+  "application_manifest_sha256": "5363f3793dedb0e98bf536b29f6c4941582357f40010e9de9c329f21233b20fb",
   "highest_manual_number": 73,
   "artifacts": [
     {
