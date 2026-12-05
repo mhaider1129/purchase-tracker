@@ -1,4 +1,10 @@
 {
+  "This permission covers Stock requests submitted by your account.": "This permission covers Stock requests submitted by your account.",
+  "This permission allows procurement updates on Stock requests.": "This permission allows procurement updates on Stock requests.",
+  "Ask your administrator to grant Update procurement on own stock requests.": "Ask your administrator to grant Update procurement on own stock requests.",
+  "Your account and this Stock request must belong to the same institute.": "Your account and this Stock request must belong to the same institute.",
+  "Procurement registration opens after all request approvals are complete.": "Procurement registration opens after all request approvals are complete.",
+  "Procurement registration is unavailable at the current request status.": "Procurement registration is unavailable at the current request status.",
   "Filter": "Filter",
   "Exact value": "Exact value",
   "Filter by {{column}}": "Filter by {{column}}",

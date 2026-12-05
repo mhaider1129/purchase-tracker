@@ -1,4 +1,10 @@
 {
+  "This permission covers Stock requests submitted by your account.": "تشمل هذه الصلاحية طلبات المخزون التي قدمتها من حسابك.",
+  "This permission allows procurement updates on Stock requests.": "تسمح هذه الصلاحية بتحديث المشتريات لطلبات المخزون.",
+  "Ask your administrator to grant Update procurement on own stock requests.": "اطلب من مسؤول النظام منحك صلاحية تحديث المشتريات لطلبات المخزون الخاصة بك.",
+  "Your account and this Stock request must belong to the same institute.": "يجب أن ينتمي حسابك وطلب المخزون هذا إلى المؤسسة نفسها.",
+  "Procurement registration opens after all request approvals are complete.": "يُتاح تسجيل المشتريات بعد اكتمال جميع موافقات الطلب.",
+  "Procurement registration is unavailable at the current request status.": "تسجيل المشتريات غير متاح في حالة الطلب الحالية.",
   "Filter": "تصفية",
   "Exact value": "القيمة المطابقة",
   "Filter by {{column}}": "التصفية حسب {{column}}",

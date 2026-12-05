@@ -35,11 +35,12 @@ const items = [
     remaining_quantity: 3,
   },
 ];
-function mount(allowed = true) {
+function mount(allowed = true, workspace = {}) {
   const data = {
     request: { request_id: 800, request_status: "Approved" },
     items,
     available_actions: allowed ? ["mark_item_unable_to_procure"] : [],
+    ...workspace,
   };
   api.get.mockImplementation(async (url) => ({
     data: url.includes("full-details")
@@ -223,4 +224,11 @@ test("recovering from a failed post-save refresh cannot offer the previous batch
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(screen.getByText("0 items selected")).toBeInTheDocument();
   expect(api.put).toHaveBeenCalledTimes(1);
+});
+
+test("shows the server's reason when stock procurement registration is unavailable", async () => {
+  mount(false, { own_stock_procurement_block: "approval_pending" });
+  await openItems();
+  expect(screen.getByText("Procurement registration opens after all request approvals are complete.")).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Register", exact: true })).not.toBeInTheDocument();
 });
