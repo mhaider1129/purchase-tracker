@@ -47,6 +47,15 @@ export const filterWorkspaceItems = (items, query = '', status = 'all', focus = 
   });
 };
 
+const stockProcurementMessages = {
+  requester_mismatch: 'This permission covers Stock requests submitted by your account.',
+  stock_only: 'This permission allows procurement updates on Stock requests.',
+  permission_required: 'Ask your administrator to grant Update procurement on own stock requests.',
+  institute_mismatch: 'Your account and this Stock request must belong to the same institute.',
+  approval_pending: 'Procurement registration opens after all request approvals are complete.',
+  status_ineligible: 'Procurement registration is unavailable at the current request status.',
+};
+
 const itemColumns = [
   { key: 'item_name', label: 'Item' },
   { key: 'specs', label: 'Specs' },
@@ -244,6 +253,7 @@ const RequestDetailWorkspace = () => {
   const statusOptions = useMemo(() => [...new Set(items.map(item => String(getWorkspaceItemStatus(item)).trim().toLowerCase()))].sort(), [items]);
 
   const canBulkUpdate = actions.has('mark_item_unable_to_procure');
+  const stockProcurementMessage = stockProcurementMessages[workspace?.own_stock_procurement_block];
   const selectableItems = displayedItems.filter(item => !isRejectedItem(item) && workspaceItemId(item));
   const selectedItems = selectableItems.filter(item => selectedItemIds.includes(workspaceItemId(item)));
   const allVisibleSelected = selectableItems.length > 0 && selectedItems.length === selectableItems.length;
@@ -610,6 +620,11 @@ const RequestDetailWorkspace = () => {
                 <label className="min-w-[15rem] text-xs font-semibold text-slate-600">{uiText("Search items")}<input type="search" value={itemQuery} onChange={(event) => setItemQuery(event.target.value)} placeholder={uiText("Name, specs, supplier, or ID")} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal" /></label>
               </div>
             </div>
+            {stockProcurementMessage && (
+              <p role="status" className="border-b border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                {uiText(stockProcurementMessage)}
+              </p>
+            )}
             <RequestItemsFocus
               items={items}
               counts={{ remaining: items.filter(hasRemainingItemQuantity).length, identity: items.filter(needsItemIdentity).length }}
