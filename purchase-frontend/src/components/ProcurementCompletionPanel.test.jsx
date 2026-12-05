@@ -120,3 +120,15 @@ test("quality acceptance of quarantined stock cannot offer requester acknowledgm
     screen.queryByRole("button", { name: "Confirm physical receipt" }),
   ).not.toBeInTheDocument();
 });
+
+test("the collapsible panel starts closed and toggles from its title", () => {
+  render(<Panel collapsible completion={{ items: [] }} />);
+  const panel = screen.getByRole("group", { name: "Verified completion dimensions" });
+  const title = within(panel).getByText("Verified completion dimensions");
+  expect(panel).not.toHaveAttribute("open");
+  fireEvent.click(title);
+  expect(panel).toHaveAttribute("open");
+  expect(within(panel).getByRole("table")).toBeInTheDocument();
+  fireEvent.click(title);
+  expect(panel).not.toHaveAttribute("open");
+});

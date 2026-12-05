@@ -21,6 +21,7 @@ export default function ProcurementCompletionPanel({
   completion,
   onAcknowledge,
   submitting = false,
+  collapsible = false,
 }) {
   const text = useUiTranslation();
   if (!completion)
@@ -35,14 +36,20 @@ export default function ProcurementCompletionPanel({
     ["fulfillment_complete", "Department fulfillment verified"],
     ["requester_acknowledgment_complete", "Requester acknowledgment"],
   ];
+  const Container = collapsible ? "details" : "section";
+  const title = text("Verified completion dimensions");
   return (
-    <section
+    <Container
       className="my-4 space-y-3 rounded-xl border bg-white p-4 dark:bg-slate-900"
-      aria-label={text("Verified completion dimensions")}
+      aria-label={title}
     >
-      <h2 className="font-semibold">
-        {text("Verified completion dimensions")}
-      </h2>
+      {collapsible ? (
+        <summary className="cursor-pointer rounded font-semibold focus-visible:outline focus-visible:outline-2">
+          {title}
+        </summary>
+      ) : (
+        <h2 className="font-semibold">{title}</h2>
+      )}
       <p className="text-sm">
         {text(
           "Ordering, receiving, department fulfillment and payment are separate stages. A status label or invoice does not prove fulfillment.",
@@ -180,6 +187,6 @@ export default function ProcurementCompletionPanel({
           </tbody>
         </table>
       </div>
-    </section>
+    </Container>
   );
 }

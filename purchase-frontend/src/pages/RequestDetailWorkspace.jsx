@@ -546,7 +546,7 @@ const RequestDetailWorkspace = () => {
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <RequestActionContext request={request} />
         {dispositionClosure?.can_close && !completionReadiness.canComplete ? <p role="status" className="my-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{uiText('Final item decisions are recorded. You may close this legacy request with exceptions; outstanding or unverified fulfillment will be preserved.')}</p> : actions.has('mark_request_completed') && !completionReadiness.canComplete ? <p id="request-completion-blocker" role="status" className="my-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{uiText(completionBlockedReason)}</p> : null}
-        <ProcurementCompletionPanel completion={workspace?.completion} onAcknowledge={actions.has('acknowledge_verified_receipt') ? acknowledgeReceipt : undefined} submitting={submitting} />
+        <ProcurementCompletionPanel key={requestId} collapsible completion={workspace?.completion} onAcknowledge={actions.has('acknowledge_verified_receipt') ? acknowledgeReceipt : undefined} submitting={submitting} />
         {activeTab === 'Overview' && (
           <div className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
