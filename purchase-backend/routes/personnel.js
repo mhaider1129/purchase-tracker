@@ -11,7 +11,7 @@ const fail = (statusCode, code, message) => Object.assign(new Error(message), {s
 const enabled = () => {
   if (process.env.PERSONNEL_GOVERNANCE_ENABLED !== "true" || process.env.NODE_ENV === "production") return false;
   // Test suites use an in-memory database fixture and never reach a real cluster.
-  if (process.env.NODE_ENV === "test") return true;
+  if (process.env.NODE_ENV === "test" && process.env.JEST_WORKER_ID) return true;
   const ref=process.env.PERSONNEL_DEV_PROJECT_REF;
   if (!/^[a-z0-9]{20}$/.test(ref||"") || ref==="ytzvnbwrgvkkixtgnjcg") return false;
   try {
