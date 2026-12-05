@@ -2,25 +2,13 @@
 // Development-only personnel module. Never changes legacy role or request authority.
 const express = require("express");
 const pool = require("../config/db");
+const { isPersonnelDevelopmentEnabled } = require("../config/personnelDevelopment");
 const withTransaction = require("../utils/withTransaction");
 const { getPermissionsForUserId } = require("../utils/permissionService");
 const { listPersonnel } = require("../repositories/personnelRepository");
 const { createService } = require("../services/personnelService");
 const router = express.Router();
 const fail = (statusCode, code, message) => Object.assign(new Error(message), {statusCode,code});
-const enabled = () => {
-  if (process.env.PERSONNEL_GOVERNANCE_ENABLED !== "true" || process.env.NODE_ENV === "production") return false;
-  // Test suites use an in-memory database fixture and never reach a real cluster.
-  if (process.env.NODE_ENV === "test" && process.env.JEST_WORKER_ID) return true;
-  const ref=process.env.PERSONNEL_DEV_PROJECT_REF;
-  if (!/^[a-z0-9]{20}$/.test(ref||"") || ref==="ytzvnbwrgvkkixtgnjcg") return false;
-  try {
-    const url=new URL(process.env.DATABASE_URL);
-    const host=url.hostname.toLowerCase(),user=decodeURIComponent(url.username);
-    return host===`db.${ref}.supabase.co` ||
-      (host.endsWith(".pooler.supabase.com") && user===`postgres.${ref}`);
-  } catch (_) {return false;}
-};
 async function actorScope(db, actorId, instituteId) {
   const actor = (await db.query(
     "SELECT id,institute_id,is_active FROM public.users WHERE id=$1", [actorId]
@@ -62,7 +50,7 @@ const service = () => createService({
   },
   assertReady
 });
-router.use((req,res,next) => enabled() ? next() :
+router.use((req,res,next) => isPersonnelDevelopmentEnabled() ? next() :
   res.status(503).json({code:"PERSONNEL_MODULE_DISABLED",message:"Personnel development feature is disabled"}));
 const send=(work)=>async(req,res,next)=>{try{res.json(await work(req));}catch(e){next(e);}};
 router.get("/context",send(req=>withTransaction(async db=>{

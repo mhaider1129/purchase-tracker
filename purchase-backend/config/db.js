@@ -2,6 +2,9 @@
 const { Pool } = require('pg');
 require('dotenv').config();
 
+const { personnelDevelopmentConnection } = require("./personnelDevelopment");
+const { clientClass } = require("../utils/runtimeDatabaseIdentity");
+const personnelConnection = personnelDevelopmentConnection();
 const isProduction = process.env.NODE_ENV === 'production';
 const dbUrl = process.env.DATABASE_URL;
 
@@ -11,9 +14,14 @@ if (!dbUrl) {
 }
 
 const pool = new Pool({
-  Client: require("../utils/runtimeDatabaseIdentity").clientClass(),
-  connectionString: dbUrl,
-  ssl: isProduction ? { rejectUnauthorized: false } : false, // Disable SSL locally
+  ...(personnelConnection ? {
+    ...personnelConnection,
+    Client: clientClass("purchase_backend", undefined, { requireRestrictedLogin: true }),
+  } : {
+    Client: clientClass(),
+    connectionString: dbUrl,
+    ssl: isProduction ? { rejectUnauthorized: false } : false,
+  }),
   keepAlive: true,
   idleTimeoutMillis: 30_000,
   connectionTimeoutMillis: 10_000,
