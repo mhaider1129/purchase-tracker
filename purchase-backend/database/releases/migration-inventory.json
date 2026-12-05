@@ -1850,7 +1850,7 @@
     }
   ],
   "application_manifest_sha256": "3e1a0ed475286e11720c5866f1fc729dd08737f331bad8e7aa31294aa7c6a0af",
-  "highest_manual_number": 74,
+  "highest_manual_number": 73,
   "artifacts": [
     {
       "path": "sql/20260313_procure_to_pay_document_flow.sql",
@@ -2690,16 +2690,6 @@
       "note": "Records a new observed-controls baseline now; never claims historical executions occurred."
     },
     {
-      "path": "sql/manual/074_own_stock_procurement_permission.sql",
-      "id": "074",
-      "classification": "active_forward_migration",
-      "sha256": "3f5a1468760dbf00e44f18f7f99d241076dd8dac69e4ff603985684d3a3567fd",
-      "bytes": 1518,
-      "execution_evidence": "UNVERIFIED",
-      "ddl_statements": 0,
-      "header": "-- MANUAL DATABASE MIGRATION REQUIRED. Add catalog metadata only; no grants.\nBEGIN;\nSET LOCAL lock_timeout='3s';\nLOCK TABLE public.permissions IN SHARE ROW EXCLUSIVE MODE;\nDO $sequence$ DECLARE sequence_name text; last_used bigint; maximum_id bigint; BEGIN\n  sequence_name := pg_get_serial_sequence('public.permissions','id');"
-    },
-    {
       "path": "sql/migrations/20260312_procure_to_pay.sql",
       "id": null,
       "classification": "frozen_historical_migration",
@@ -2998,6 +2988,17 @@
       "execution_evidence": "UNVERIFIED",
       "ddl_statements": 0,
       "header": "-- MANUAL STABLE ROLE IDENTITY REGISTRATION. No permission or role assignment.\n-- Review actual role ID/name and duplicate-name diagnostics first. Never infer IDs.\nBEGIN;\nSET LOCAL search_path=pg_catalog,public;\nSET LOCAL lock_timeout='3s';\nSET LOCAL statement_timeout='30s';",
+      "note": "Optional access configuration only; never enter an automatic release plan or claim historical execution."
+    },
+    {
+      "path": "sql/operator-configuration/own-stock-procurement-permission.sql",
+      "id": null,
+      "classification": "manual_configuration_migration",
+      "sha256": "3f5a1468760dbf00e44f18f7f99d241076dd8dac69e4ff603985684d3a3567fd",
+      "bytes": 1518,
+      "execution_evidence": "UNVERIFIED",
+      "ddl_statements": 0,
+      "header": "-- MANUAL DATABASE MIGRATION REQUIRED. Add catalog metadata only; no grants.\nBEGIN;\nSET LOCAL lock_timeout='3s';\nLOCK TABLE public.permissions IN SHARE ROW EXCLUSIVE MODE;\nDO $sequence$ DECLARE sequence_name text; last_used bigint; maximum_id bigint; BEGIN\n  sequence_name := pg_get_serial_sequence('public.permissions','id');",
       "note": "Optional access configuration only; never enter an automatic release plan or claim historical execution."
     },
     {
