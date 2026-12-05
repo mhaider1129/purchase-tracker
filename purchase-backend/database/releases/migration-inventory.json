@@ -782,7 +782,7 @@
     },
     {
       "path": "routes/personnel.js",
-      "sha256": "6e163be5bd2f65b96517179eda7a3946571dd4fd57f3206e42706b801a2f829c"
+      "sha256": "2bf4a47486e2f0071b4329d25360a03b12ca73ea5e61cc7b7bec0b2a8395db3a"
     },
     {
       "path": "routes/planning.js",
@@ -1865,7 +1865,7 @@
       "sha256": "8671e2d6e417f189858487def2880f0eb553909d8d253ea96a05da96ec53d9f2"
     }
   ],
-  "application_manifest_sha256": "c17c5b5d5d8d44e67ded60d40007f855644aefd1b57053227f7b51ec94d7361f",
+  "application_manifest_sha256": "b05402788e33da78b79d074a6e2cd4241b5d4b6ebe19579b9066b7452cb9e321",
   "highest_manual_number": 73,
   "artifacts": [
     {

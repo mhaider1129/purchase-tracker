@@ -54,7 +54,7 @@ async function assertReady(db) {
     throw fail(503,"PERSONNEL_PRIVILEGES_REQUIRED","Required least-privilege database grants are absent");
   return true;
 }
-const service = createService({
+const service = () => createService({
   pool,
   authorize: async (db,{actorId,instituteId}) => {
     await actorScope(db,actorId,instituteId);
@@ -82,7 +82,7 @@ router.get("/",send(req=>withTransaction(async db=>{
   return listPersonnel(db,{instituteIds:[instituteId],limit,after});
 },{pool})));
 router.post("/",send(async req=>{
-  const result=await service.register(req.user.id,req.body);
+  const result=await service().register(req.user.id,req.body);
   return {success:true,...result};
 }));
 module.exports=router;

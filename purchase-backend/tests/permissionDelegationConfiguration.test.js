@@ -41,6 +41,7 @@ test("new operator SQL is separate from frozen history and never an automatic mi
     "sql/operator-configuration/owner-access-administration.sql",
     "sql/operator-configuration/permission-administration-bootstrap.sql",
     "sql/operator-configuration/permission-administration-schema.sql",
+    "sql/operator-configuration/personnel-development-foundation.sql",
   ]);
   expect(
     patches.every((p) => p.classification === "manual_configuration_migration"),
