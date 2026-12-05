@@ -15,7 +15,6 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import api from '../api/axios';
 import ItemIdentityResolutionDialog from '../components/requests/ItemIdentityResolutionDialog';
-import { getDisplayItems } from '../utils/itemUtils';
 import AiAssistantDrawer from '../components/ai/AiAssistantDrawer';
 import RequestAiButton from '../components/ai/RequestAiButton';
 
@@ -45,6 +44,42 @@ export const filterWorkspaceItems = (items, query = '', status = 'all', focus = 
     ]);
     const matchesFocus = focus === 'remaining' ? hasRemainingItemQuantity(item) : focus === 'identity' ? needsItemIdentity(item) : true;
     return matchesStatus && matchesQuery && matchesFocus;
+  });
+};
+
+const itemColumns = [
+  { key: 'item_name', label: 'Item' },
+  { key: 'specs', label: 'Specs' },
+  { key: 'intended_use', label: 'Intended use' },
+  { key: 'unit_of_measure', label: 'Unit of measure' },
+  { key: 'requested_quantity', label: 'Requested', numeric: true },
+  { key: 'purchased_quantity', label: 'Purchased', numeric: true },
+  { key: 'remaining_quantity', label: 'Remaining', numeric: true },
+  { key: 'status', label: 'Status', value: getWorkspaceItemStatus },
+  { key: 'supplier_name', label: 'Supplier' },
+  { key: 'unit_cost', label: 'Latest unit cost', numeric: true },
+];
+
+const readColumn = (item, column) => column.value ? column.value(item) : item[column.key];
+const numericValue = value => String(value ?? '').trim() && Number.isFinite(Number(value)) ? Number(value) : null;
+
+const sortItemRows = (rows, sort, uiText) => {
+  if (!sort) return rows;
+  const column = itemColumns.find(({ key }) => key === sort.key);
+  const valueForSort = item => {
+    const value = readColumn(item, column);
+    if (column.numeric) return numericValue(value);
+    if (!String(value ?? '').trim()) return null;
+    return ['status', 'unit_of_measure'].includes(column.key)
+      ? uiText(workflowLabel(value))
+      : String(value);
+  };
+  return [...rows].sort((first, second) => {
+    const left = valueForSort(first);
+    const right = valueForSort(second);
+    if (left === null || right === null) return Number(left === null) - Number(right === null);
+    const comparison = column.numeric ? left - right : left.localeCompare(right, undefined, { sensitivity: 'base', numeric: true });
+    return sort.direction === 'ascending' ? comparison : -comparison;
   });
 };
 
@@ -143,13 +178,14 @@ const RequestDetailWorkspace = () => {
   const [itemStatusModalOpen, setItemStatusModalOpen] = useState(false);
   const [itemStatusTarget, setItemStatusTarget] = useState(null);
   const [itemStatusForm, setItemStatusForm] = useState({ procurement_status: 'not_procured', procurement_comment: '' });
-  const [sortItemsAlphabetically, setSortItemsAlphabetically] = useState(false);
+  const [itemSort, setItemSort] = useState(null);
+  const [columnFilters, setColumnFilters] = useState({});
   const [itemQuery, setItemQuery] = useState('');
   const [itemStatusFilter, setItemStatusFilter] = useState('all');
   const [itemFocus, setItemFocus] = useState('all');
   const [selectedItemIds, setSelectedItemIds] = useState([]);
   const [bulkStatus, setBulkStatus] = useState(null);
-  useEffect(() => { setSelectedItemIds([]); }, [requestId, itemQuery, itemStatusFilter, itemFocus]);
+  useEffect(() => { setSelectedItemIds([]); }, [requestId, itemQuery, itemStatusFilter, itemFocus, columnFilters]);
   useEffect(() => { setBulkStatus(null); }, [requestId]);
 
   const fetchWorkspace = useCallback(async (isRefresh = false) => {
@@ -187,10 +223,25 @@ const RequestDetailWorkspace = () => {
   const timeline = workspace?.timeline || EMPTY_ARRAY;
   const actions = new Set(workspace?.available_actions || EMPTY_ARRAY);
   const procurableItems = useMemo(() => items.filter((item) => !isRejectedItem(item)), [items]);
-  const displayedItems = useMemo(
-    () => getDisplayItems(filterWorkspaceItems(items, itemQuery, itemStatusFilter, itemFocus), sortItemsAlphabetically),
-    [items, itemQuery, itemStatusFilter, itemFocus, sortItemsAlphabetically],
-  );
+  const displayedItems = useMemo(() => {
+    const filtered = filterWorkspaceItems(items, itemQuery, itemStatusFilter, itemFocus).filter(item =>
+      itemColumns.every(column => {
+        const query = columnFilters[column.key]?.trim();
+        if (!query) return true;
+        const value = readColumn(item, column);
+        if (column.numeric) return numericValue(value) === Number(query);
+        if (column.key === 'unit_of_measure') return matchesSearchTokens(query, [value, uiText(workflowLabel(value))]);
+        return matchesSearchTokens(query, value);
+      })
+    );
+    return sortItemRows(filtered, itemSort, uiText);
+  }, [items, itemQuery, itemStatusFilter, itemFocus, columnFilters, itemSort, uiText]);
+
+  const changeSort = key => setItemSort(current => {
+    if (current?.key !== key) return { key, direction: 'ascending' };
+    return current.direction === 'ascending' ? { key, direction: 'descending' } : null;
+  });
+  const statusOptions = useMemo(() => [...new Set(items.map(item => String(getWorkspaceItemStatus(item)).trim().toLowerCase()))].sort(), [items]);
 
   const canBulkUpdate = actions.has('mark_item_unable_to_procure');
   const selectableItems = displayedItems.filter(item => !isRejectedItem(item) && workspaceItemId(item));
@@ -557,16 +608,6 @@ const RequestDetailWorkspace = () => {
               </div>
               <div className="flex flex-1 flex-wrap items-end justify-end gap-2">
                 <label className="min-w-[15rem] text-xs font-semibold text-slate-600">{uiText("Search items")}<input type="search" value={itemQuery} onChange={(event) => setItemQuery(event.target.value)} placeholder={uiText("Name, specs, supplier, or ID")} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal" /></label>
-                <label className="text-xs font-semibold text-slate-600">{uiText("Status")}<select value={itemStatusFilter} onChange={(event) => setItemStatusFilter(event.target.value)} className="mt-1 block rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal"><option value="all">{uiText("All statuses")}</option>{Array.from(new Set(items.map((item) => String(getWorkspaceItemStatus(item)).trim().toLowerCase()))).sort().map((status) => <option key={status} value={status}>{uiText(workflowLabel(status))}</option>)}</select></label>
-              {items.length > 1 ? (
-                <button
-                  type="button"
-                  onClick={() => setSortItemsAlphabetically((prev) => !prev)}
-                  className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-                >
-                  {sortItemsAlphabetically ? uiText("Original order") : uiText("Sort A-Z")}
-                </button>
-              ) : null}
               </div>
             </div>
             <RequestItemsFocus
@@ -575,8 +616,8 @@ const RequestDetailWorkspace = () => {
               value={itemFocus}
               onChange={setItemFocus}
               visibleCount={displayedItems.length}
-              filtered={Boolean(itemQuery.trim()) || itemStatusFilter !== 'all' || itemFocus !== 'all'}
-              onReset={() => { setItemQuery(''); setItemStatusFilter('all'); setItemFocus('all'); }}
+              filtered={Boolean(itemQuery.trim()) || itemStatusFilter !== 'all' || itemFocus !== 'all' || Object.values(columnFilters).some(value => value.trim())}
+              onReset={() => { setItemQuery(''); setItemStatusFilter('all'); setItemFocus('all'); setColumnFilters({}); }}
             />
             {canBulkUpdate ? <div className="mb-3 flex flex-wrap items-center gap-3 print:hidden">
               <span role="status">{uiText("{{count}} items selected", { count: selectedItems.length })}</span>
@@ -586,7 +627,50 @@ const RequestDetailWorkspace = () => {
             </div> : null}
             <WorkspaceTableScroll className="overflow-x-auto">
               <table className="min-w-full divide-y divide-slate-200 text-sm">
-                <thead className="bg-slate-100 text-left text-xs uppercase text-slate-500"><tr>{canBulkUpdate ? <th className="px-4 py-3 print:hidden"><input type="checkbox" aria-label={uiText("Select all visible eligible items")} disabled={!selectableItems.length || submitting || refreshing} checked={allVisibleSelected} ref={node => { if (node) node.indeterminate = selectedItems.length > 0 && !allVisibleSelected; }} onChange={event => setSelectedItemIds(event.target.checked ? selectableItems.map(workspaceItemId) : [])} /></th> : null}<th className="px-4 py-3">{uiText("Item")}</th><th className="px-4 py-3">{uiText("Specs")}</th><th className="px-4 py-3">{uiText("Intended use")}</th><th className="px-4 py-3">{uiText("Unit of measure")}</th><th className="px-4 py-3">{uiText("Requested")}</th><th className="px-4 py-3">{uiText("Purchased")}</th><th className="px-4 py-3">{uiText("Remaining")}</th><th className="px-4 py-3">{uiText("Status")}</th><th className="px-4 py-3">{uiText("Supplier")}</th><th className="px-4 py-3">{uiText("Latest unit cost")}</th><th className="px-4 py-3 print:hidden">{uiText("Actions")}</th></tr></thead>
+                <thead className="bg-slate-100 text-left text-xs text-slate-600">
+                  <tr>
+                    {canBulkUpdate ? <th className="px-4 py-3 print:hidden"><input type="checkbox" aria-label={uiText("Select all visible eligible items")} disabled={!selectableItems.length || submitting || refreshing} checked={allVisibleSelected} ref={node => { if (node) node.indeterminate = selectedItems.length > 0 && !allVisibleSelected; }} onChange={event => setSelectedItemIds(event.target.checked ? selectableItems.map(workspaceItemId) : [])} /></th> : null}
+                    {itemColumns.map(column => {
+                      const direction = itemSort?.key === column.key ? itemSort.direction : undefined;
+                      const label = uiText(column.label);
+                      return <th key={column.key} scope="col" aria-sort={direction} className="px-3 py-2">
+                        <button type="button" onClick={() => changeSort(column.key)} className="flex min-h-8 items-center gap-1 whitespace-nowrap text-start uppercase hover:text-slate-950 focus-visible:outline focus-visible:outline-2">
+                          {label}<span aria-hidden="true" className="print:hidden">{direction === 'ascending' ? '↑' : direction === 'descending' ? '↓' : '↕'}</span>
+                        </button>
+                      </th>;
+                    })}
+                    <th scope="col" className="px-4 py-3 uppercase print:hidden">{uiText("Actions")}</th>
+                  </tr>
+                  <tr className="bg-slate-50 print:hidden">
+                    {canBulkUpdate && <td />}
+                    {itemColumns.map(column => {
+                      const label = uiText('Filter by {{column}}', { column: uiText(column.label) });
+                      const inputClass = 'w-full min-w-[5rem] rounded border border-slate-300 bg-white px-2 py-1.5 text-xs';
+                      return <td key={column.key} className="px-3 pb-2">
+                        {column.key === 'status' ? (
+                          <select aria-label={label} value={itemStatusFilter} onChange={event => setItemStatusFilter(event.target.value)} className={inputClass}>
+                            <option value="all">{uiText('All statuses')}</option>
+                            {statusOptions.map(status => <option key={status} value={status}>{uiText(workflowLabel(status))}</option>)}
+                          </select>
+                        ) : (
+                          <input
+                            aria-label={label}
+                            type={column.numeric ? 'number' : 'search'}
+                            step={column.numeric ? 'any' : undefined}
+                            placeholder={uiText(column.numeric ? 'Exact value' : 'Filter')}
+                            value={columnFilters[column.key] || ''}
+                            onChange={event => {
+                              const value = event.target.value;
+                              setColumnFilters(previous => ({ ...previous, [column.key]: value }));
+                            }}
+                            className={inputClass}
+                          />
+                        )}
+                      </td>;
+                    })}
+                    <td />
+                  </tr>
+                </thead>
                 <tbody className="divide-y divide-slate-100">
                   {displayedItems.map((item) => <tr key={item.item_id || item.id} className="align-top">{canBulkUpdate ? <td className="px-4 py-3 print:hidden"><input type="checkbox" aria-label={uiText("Select {{item}} (#{{id}})", { item: item.item_name, id: workspaceItemId(item) })} disabled={isRejectedItem(item) || !workspaceItemId(item) || submitting || refreshing} checked={selectedItems.some(selected => workspaceItemId(selected) === workspaceItemId(item))} onChange={event => toggleItemSelection(item, event.target.checked)} /></td> : null}<td className="px-4 py-3"><p className="font-semibold text-slate-900">{item.item_name}</p><p className="text-xs text-slate-500">{item.brand || item.category || ''}</p><p className="mt-1 text-xs text-amber-700">{(item.catalog_status && uiText(workflowLabel(item.catalog_status))) || (item.generic_item_id ? uiText("Catalog identity linked") : item.request_mode === 'service' ? uiText("Service item") : item.request_mode === 'approved_free_text_exception' ? uiText("Approved free-text exception") : uiText("Identity unresolved"))}{item.generic_item_id ? ` · Generic #${item.generic_item_id}` : ''}</p></td><td className="max-w-xs whitespace-pre-wrap px-4 py-3 text-slate-700">{item.specs || '—'}</td><td className="max-w-xs whitespace-pre-wrap px-4 py-3 text-slate-700">{item.intended_use || '—'}</td><td className="px-4 py-3">{uiText(workflowLabel(item.unit_of_measure || '—'))}</td><td className="px-4 py-3">{item.requested_quantity}</td><td className="px-4 py-3">{item.purchased_quantity}</td><td className="px-4 py-3">{item.remaining_quantity}</td><td className="px-4 py-3"><StatusBadge>{getWorkspaceItemStatus(item)}</StatusBadge></td><td className="px-4 py-3">{item.supplier_name || '—'}</td><td className="px-4 py-3">{formatMoney(item.unit_cost)}</td><td className="px-4 py-3 print:hidden"><div className="flex flex-wrap gap-2">{actions.has('register_procurement_entry') && !isRejectedItem(item) ? <button onClick={() => openProcurementModal(item)} className="rounded bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700">{uiText("Register")}</button> : null}{actions.has('resolve_item_identity') && !isRejectedItem(item) ? <button onClick={() => setResolutionItem(item)} className="rounded bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">{uiText("Resolve identity")}</button> : null}<button onClick={() => { setHistoryItem(item); setActiveTab('Procurement'); }} className="rounded bg-slate-100 px-3 py-1 text-xs font-semibold">{uiText("History")}</button>{actions.has('add_note') ? <button onClick={() => { setNoteTarget(item); setNoteModalOpen(true); }} className="rounded bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{uiText("Add Note")}</button> : null}{actions.has('mark_item_unable_to_procure') && !isRejectedItem(item) ? <><button onClick={() => openItemStatusModal(item, 'completed')} className="rounded bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">{uiText("Close as Completed")}</button><button onClick={() => openItemStatusModal(item, 'not_procured')} className="rounded bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">{uiText("Not Procured")}</button><button onClick={() => openItemStatusModal(item, 'canceled')} className="rounded bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">{uiText("Cancel Item")}</button></> : null}</div></td></tr>)}
                   {displayedItems.length === 0 ? <tr><td colSpan={canBulkUpdate ? 12 : 11} className="p-6"><EmptyState>{items.length === 0 ? uiText("No requested items found.") : uiText("No items match the current filters.")}</EmptyState></td></tr> : null}

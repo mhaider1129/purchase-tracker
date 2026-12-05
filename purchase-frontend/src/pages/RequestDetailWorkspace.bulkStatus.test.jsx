@@ -16,7 +16,8 @@ const items = [
   {
     item_id: 31,
     item_name: "Pump",
-    requested_quantity: 5,
+    requested_quantity: 10,
+    supplier_name: "North Medical",
     purchased_quantity: 1,
     remaining_quantity: 4,
   },
@@ -24,6 +25,7 @@ const items = [
     id: 32,
     item_name: "Monitor",
     requested_quantity: 2,
+    supplier_name: "North Medical",
     remaining_quantity: 2,
   },
   {
@@ -83,7 +85,7 @@ test("selects only visible eligible lines, supports mixed selection, and clears 
   expect(all.indeterminate).toBe(true);
   fireEvent.click(all);
   expect(screen.getByText("2 items selected")).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "Sort A-Z" }));
+  fireEvent.click(screen.getByRole("button", { name: "Item", exact: true }));
   expect(
     screen.getByRole("checkbox", { name: "Select Pump (#31)" }),
   ).toBeChecked();
@@ -101,6 +103,37 @@ test("selects only visible eligible lines, supports mixed selection, and clears 
   expect(within(dialog).getByText(/Pump \(#31\)/)).toBeInTheDocument();
   expect(within(dialog).queryByText(/Monitor \(#32\)/)).not.toBeInTheDocument();
 });
+test("sorts quantities numerically and combines column filters with visible selection", async () => {
+  mount();
+  await openItems();
+  const requestedHeader = screen.getByRole("columnheader", { name: "Requested" });
+  const requested = within(requestedHeader).getByRole("button", { name: "Requested" });
+  const order = () => screen.getAllByRole("checkbox", { name: /^Select .*\(#/ }).map(input => input.getAttribute("aria-label"));
+
+  fireEvent.click(requested);
+  expect(requestedHeader).toHaveAttribute("aria-sort", "ascending");
+  expect(order()).toEqual(["Select Monitor (#32)", "Select Pump (#31)", "Select Rejected line (#33)"]);
+  fireEvent.click(requested);
+  expect(requestedHeader).toHaveAttribute("aria-sort", "descending");
+  expect(order()).toEqual(["Select Pump (#31)", "Select Monitor (#32)", "Select Rejected line (#33)"]);
+  fireEvent.click(requested);
+  expect(requestedHeader).not.toHaveAttribute("aria-sort");
+
+  const all = screen.getByRole("checkbox", { name: "Select all visible eligible items" });
+  fireEvent.click(all);
+  fireEvent.change(screen.getByRole("searchbox", { name: "Filter by Supplier" }), { target: { value: "north" } });
+  expect(order()).toEqual(["Select Pump (#31)", "Select Monitor (#32)"]);
+  expect(screen.getByText("0 items selected")).toBeInTheDocument();
+
+  fireEvent.change(screen.getByRole("spinbutton", { name: "Filter by Requested" }), { target: { value: "2" } });
+  expect(order()).toEqual(["Select Monitor (#32)"]);
+  fireEvent.click(all);
+  expect(screen.getByText("1 items selected")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Clear item filters" }));
+  expect(order()).toEqual(["Select Pump (#31)", "Select Monitor (#32)", "Select Rejected line (#33)"]);
+  expect(screen.getByText("0 items selected")).toBeInTheDocument();
+});
+
 test("submits exactly the selected IDs, refreshes once, clears selection and preserves single-item actions", async () => {
   mount();
   await openItems();
