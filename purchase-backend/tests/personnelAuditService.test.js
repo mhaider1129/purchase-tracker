@@ -1,4 +1,6 @@
 "use strict";
+// Exercise the real guard for these transaction tests.
+jest.unmock("../utils/requireAuditTransaction");
 const {writePersonnelEvent}=require("../services/personnelAuditService");
 test("writes UUID audit target using shared transaction",async()=>{
  const client={query:jest.fn().mockResolvedValueOnce({rows:[{transaction_id:"123"}]}).mockResolvedValueOnce({rows:[{id:"event"}]})};
