@@ -106,17 +106,18 @@ test("selects only visible eligible lines, supports mixed selection, and clears 
 test("sorts quantities numerically and combines column filters with visible selection", async () => {
   mount();
   await openItems();
-  const requested = screen.getByRole("button", { name: "Requested", exact: true });
+  const requestedHeader = screen.getByRole("columnheader", { name: "Requested" });
+  const requested = within(requestedHeader).getByRole("button", { name: "Requested" });
   const order = () => screen.getAllByRole("checkbox", { name: /^Select .*\(#/ }).map(input => input.getAttribute("aria-label"));
 
   fireEvent.click(requested);
-  expect(requested.closest("th")).toHaveAttribute("aria-sort", "ascending");
+  expect(requestedHeader).toHaveAttribute("aria-sort", "ascending");
   expect(order()).toEqual(["Select Monitor (#32)", "Select Pump (#31)", "Select Rejected line (#33)"]);
   fireEvent.click(requested);
-  expect(requested.closest("th")).toHaveAttribute("aria-sort", "descending");
+  expect(requestedHeader).toHaveAttribute("aria-sort", "descending");
   expect(order()).toEqual(["Select Pump (#31)", "Select Monitor (#32)", "Select Rejected line (#33)"]);
   fireEvent.click(requested);
-  expect(requested.closest("th")).not.toHaveAttribute("aria-sort");
+  expect(requestedHeader).not.toHaveAttribute("aria-sort");
 
   const all = screen.getByRole("checkbox", { name: "Select all visible eligible items" });
   fireEvent.click(all);
