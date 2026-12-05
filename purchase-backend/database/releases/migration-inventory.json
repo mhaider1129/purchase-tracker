@@ -621,6 +621,10 @@
       "sha256": "d252c1ceec8524ead0f74af0cedf7a19118e9b7b08317bbe861868cf71795b95"
     },
     {
+      "path": "repositories/personnelRepository.js",
+      "sha256": "bf02a78ec262acdb89fb56f2524967f80ba9e1272844a3dddf50c73853e95bf0"
+    },
+    {
       "path": "repositories/procurementPerformanceRepository.js",
       "sha256": "d49da66c8d18b1a780dd4e9061ffa6cfd5937fdff9223cd84d9f686de776acdb"
     },
@@ -1253,6 +1257,14 @@
       "sha256": "f1d2520b41d8d36d028e487cacadcb87668ef0b1bd1c8aa992174c7545c0692b"
     },
     {
+      "path": "services/personnelAuditService.js",
+      "sha256": "31ba3f3e3c162a4ee308d7ea8f6bf67d84cefa8bfd73576b7c4481e917f377bc"
+    },
+    {
+      "path": "services/personnelService.js",
+      "sha256": "552292ea827b17adfd658d593d5aa6c6feba7514d790140a2fa698c041480903"
+    },
+    {
       "path": "services/physicalInventoryService.js",
       "sha256": "316b8b3dbdb50ea5efa4363c3f7e10afee00b5d1cd03f5cebe22048b9f1af860"
     },
@@ -1849,7 +1861,7 @@
       "sha256": "8671e2d6e417f189858487def2880f0eb553909d8d253ea96a05da96ec53d9f2"
     }
   ],
-  "application_manifest_sha256": "3e1a0ed475286e11720c5866f1fc729dd08737f331bad8e7aa31294aa7c6a0af",
+  "application_manifest_sha256": "58803ffa1c164d51ce8945aee30375e2a19e070f0e802a50dd56a9094e37cdcd",
   "highest_manual_number": 73,
   "artifacts": [
     {
