@@ -192,6 +192,8 @@ GRANT USAGE ON SCHEMA wici_personnel TO purchase_backend;
 GRANT SELECT ON wici_personnel.personnel,wici_personnel.personnel_affiliations TO purchase_backend;
 GRANT INSERT ON wici_personnel.personnel,wici_personnel.personnel_affiliations,wici_personnel.personnel_events TO purchase_backend;
 GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA wici_personnel TO purchase_backend;
+-- INSERT ... RETURNING id requires column-level SELECT without granting event history reads.
+GRANT SELECT(id) ON wici_personnel.personnel_events TO purchase_backend;
 DO $acl_check$
 DECLARE browser text;
 BEGIN
@@ -211,9 +213,12 @@ BEGIN
  IF has_schema_privilege('purchase_backend','wici_personnel','CREATE')
  OR has_table_privilege('purchase_backend','wici_personnel.personnel','UPDATE,DELETE,TRUNCATE,TRIGGER')
  OR has_table_privilege('purchase_backend','wici_personnel.personnel_events','SELECT,UPDATE,DELETE,TRUNCATE,TRIGGER')
- OR NOT has_table_privilege('purchase_backend','wici_personnel.personnel','SELECT,INSERT')
- OR NOT has_table_privilege('purchase_backend','wici_personnel.personnel_affiliations','SELECT,INSERT')
- OR NOT has_table_privilege('purchase_backend','wici_personnel.personnel_events','INSERT') THEN
+ OR NOT has_table_privilege('purchase_backend','wici_personnel.personnel','SELECT')
+ OR NOT has_table_privilege('purchase_backend','wici_personnel.personnel','INSERT')
+ OR NOT has_table_privilege('purchase_backend','wici_personnel.personnel_affiliations','SELECT')
+ OR NOT has_table_privilege('purchase_backend','wici_personnel.personnel_affiliations','INSERT')
+ OR NOT has_table_privilege('purchase_backend','wici_personnel.personnel_events','INSERT')
+ OR NOT has_column_privilege('purchase_backend','wici_personnel.personnel_events','id','SELECT') THEN
    RAISE EXCEPTION 'PERSONNEL_RUNTIME_PRIVILEGE_MISMATCH';
  END IF;
 END $acl_check$;

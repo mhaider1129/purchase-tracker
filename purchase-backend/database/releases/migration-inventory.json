@@ -1,7 +1,8 @@
 {
   "application_sources": [
     {
-      "path": "app.js"
+      "path": "app.js",
+      "sha256": "f5361a19c3e02106f8a5933760f5c57629345ee58a728403ae1e569f055001b3"
     },
     {
       "path": "config/accessModelSchema.json",
@@ -781,7 +782,7 @@
     },
     {
       "path": "routes/personnel.js",
-      "sha256": "6931b7d93d755b8aa0f430bdc513a7795dbb4601ccb735b6dfcb496d89cea100"
+      "sha256": "d03f301561de490ab8afdd1444cc204b729a4ced6f2666a865d4062f5d77ed9e"
     },
     {
       "path": "routes/planning.js",
@@ -1864,7 +1865,7 @@
       "sha256": "8671e2d6e417f189858487def2880f0eb553909d8d253ea96a05da96ec53d9f2"
     }
   ],
-  "application_manifest_sha256": "46d367705462379bbbf82eb62cf2d89908682950e951f4c699a70bdba1205cd9",
+  "application_manifest_sha256": "67bfe99659c6f3eb0135aea3bb03c586345ce88e45e56eef9e2529e06cfa932f",
   "highest_manual_number": 73,
   "artifacts": [
     {
@@ -2941,8 +2942,8 @@
       "path": "sql/operator-configuration/personnel-development-foundation.sql",
       "id": null,
       "classification": "manual_configuration_migration",
-      "sha256": "f00acc26f596cdcf4e3b49e51bc951528bf3d65fbcc81931afa77aef9083cdd7",
-      "bytes": 12655,
+      "sha256": "948228c32673ac1a3e1162500b4d3036e41452d672fe9df60e7c60482d395553",
+      "bytes": 13086,
       "execution_evidence": "UNVERIFIED",
       "ddl_statements": 25,
       "header": "-- DEVELOPMENT PROJECT ONLY. Manual opt-in; not part of automated migration plans.\n-- Verify this is wici-procurement-dev; never execute against production.\n-- Review the project identity and backup before running.\nBEGIN;\nSET LOCAL lock_timeout='3s';\nSET LOCAL statement_timeout='60s';",

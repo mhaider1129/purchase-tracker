@@ -35,9 +35,9 @@ async function assertReady(db) {
   if (!s?.personnel || !s.affiliations || !s.events || !s.schema_allowed)
     throw fail(503,"PERSONNEL_SCHEMA_REQUIRED","Personnel development schema not installed or accessible");
   const p=await db.query(`SELECT
-    has_table_privilege(current_user,'wici_personnel.personnel','SELECT,INSERT') AS person,
-    has_table_privilege(current_user,'wici_personnel.personnel_affiliations','SELECT,INSERT') AS affiliation,
-    has_table_privilege(current_user,'wici_personnel.personnel_events','INSERT') AS audit`);
+    (has_table_privilege(current_user,'wici_personnel.personnel','SELECT') AND has_table_privilege(current_user,'wici_personnel.personnel','INSERT')) AS person,
+    (has_table_privilege(current_user,'wici_personnel.personnel_affiliations','SELECT') AND has_table_privilege(current_user,'wici_personnel.personnel_affiliations','INSERT')) AS affiliation,
+    (has_table_privilege(current_user,'wici_personnel.personnel_events','INSERT') AND has_column_privilege(current_user,'wici_personnel.personnel_events','id','SELECT')) AS audit`);
   if (!p.rows[0]?.person || !p.rows[0]?.affiliation || !p.rows[0]?.audit)
     throw fail(503,"PERSONNEL_PRIVILEGES_REQUIRED","Required least-privilege database grants are absent");
   return true;
