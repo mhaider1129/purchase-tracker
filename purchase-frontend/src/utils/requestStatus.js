@@ -6,6 +6,9 @@ const COMPLETED_REQUEST_STATUSES = new Set(['completed', 'received', 'available 
 export const isCompletedRequestStatus = (status) =>
   COMPLETED_REQUEST_STATUSES.has(normalizeRequestStatus(status));
 
+export const isFullyProcuredRequestStatus = (status) =>
+  normalizeRequestStatus(status).replace(/_/g, ' ') === 'fully procured';
+
 export const requestMatchesStatusFilter = (status, filter) => {
   const normalizedFilter = normalizeRequestStatus(filter);
 

@@ -97,3 +97,14 @@ test("does not report a known assignment ID as unassigned when its name is missi
   expect(screen.getByText("Assignee name unavailable")).toBeTruthy();
   expect(screen.queryByText("Not assigned")).toBeNull();
 });
+
+test("fully procured guidance directs users to receiving and fulfillment", () => {
+  render(
+    <AllRequestGuidance
+      request={{ status: "Fully Procured", next_required_action: "Record procurement" }}
+      step="Fully Procured"
+    />,
+  );
+  expect(screen.getByText(/Procurement is complete/)).toBeInTheDocument();
+  expect(screen.queryByText("Record procurement")).not.toBeInTheDocument();
+});

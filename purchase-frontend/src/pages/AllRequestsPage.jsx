@@ -1811,7 +1811,7 @@ const AllRequestsPage = () => {
 
               return (
                 <Card key={request.id} className={`request-list-card ${isSummaryRequestView ? "request-list-card--summary" : "request-list-card--detailed"} transition ${cardClasses}`}>
-                  <CompletionBadge completion={request.completion}/>
+                  <CompletionBadge completion={request.completion} requestStatus={request.status} />
                   <div className="request-card-layout">
                     <div
                       className={

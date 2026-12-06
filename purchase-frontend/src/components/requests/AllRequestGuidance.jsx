@@ -4,7 +4,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowRightCircle, UserRound } from "lucide-react";
 import RequestAgeBadge from "../workspaces/RequestAgeBadge";
-import { isCompletedRequestStatus } from "../../utils/requestStatus";
+import { isCompletedRequestStatus, isFullyProcuredRequestStatus } from "../../utils/requestStatus";
 import "./AllRequestGuidance.css";
 
 export function getRequestGuidanceKey(request) {
@@ -15,12 +15,12 @@ export function getRequestGuidanceKey(request) {
   if (["closed", "cancelled", "canceled", "rejected"].includes(status)) return "closed";
   if (["on hold", "on_hold"].includes(status)) return "held";
   if (request.current_approver_role) return "approval";
+  if (isFullyProcuredRequestStatus(status)) return "fullyProcured";
   if (
     [
       "approved",
       "assigned",
       "partially procured",
-      "fully procured",
       "technical_inspection_pending",
     ].includes(status)
   ) {
@@ -38,9 +38,9 @@ export default function AllRequestGuidance({ request, step, assignedDisplay }) {
   const uiText = useUiTranslation();
   const tr = (key) => t(`allRequestGuidance.${key}`);
   const guidance = getRequestGuidanceKey(request);
-  // Terminal requests must not display a stale action supplied by the server.
+  const showServerAction = !["closed", "completed", "fullyProcured"].includes(guidance);
   const nextAction =
-    !["closed", "completed"].includes(guidance) &&
+    showServerAction &&
     typeof request.next_required_action === "string" &&
     request.next_required_action.trim();
   return (
@@ -52,7 +52,7 @@ export default function AllRequestGuidance({ request, step, assignedDisplay }) {
           <strong>{step}</strong>
           {request.current_approver_role &&
             request.current_approval_level != null &&
-            !["closed", "completed"].includes(guidance) && (
+            showServerAction && (
               <span>
                 {tr("level")} {request.current_approval_level}
               </span>
