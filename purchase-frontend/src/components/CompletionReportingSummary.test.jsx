@@ -28,3 +28,18 @@ test('Arabic and English render every operational category using existing catalo
   cleanup();
  }
 });
+
+test('the request card shows completed procurement alongside verified downstream stages', async () => {
+  await show(<>
+    <CompletionBadge requestStatus="Fully Procured" completion={{ category: "awaiting_procurement" }} />
+    <CompletionBadge requestStatus="fully_procured" completion={{ category: "procurement_in_progress" }} />
+    <CompletionBadge requestStatus="Fully Procured" completion={{ category: "awaiting_delivery" }} />
+    <CompletionBadge requestStatus="Fully Procured" completion={{ category: "evidence_review" }} />
+    <CompletionBadge requestStatus="Partially Procured" completion={{ category: "awaiting_procurement" }} />
+  </>);
+  expect(screen.getAllByText("Fully Procured")).toHaveLength(2);
+  expect(screen.getByText("Awaiting delivery")).toBeInTheDocument();
+  expect(screen.getByText("Requires evidence review")).toBeInTheDocument();
+  expect(screen.getByText("Awaiting procurement")).toBeInTheDocument();
+  expect(screen.queryByText("Fully fulfilled")).not.toBeInTheDocument();
+});

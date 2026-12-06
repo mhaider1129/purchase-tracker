@@ -1,4 +1,5 @@
 import React from "react";
+import { isFullyProcuredRequestStatus } from "../utils/requestStatus";
 import useUiTranslation from "../utils/useUiTranslation";
 export const categoryLabels = {
   awaiting_approval: "Awaiting approval",
@@ -13,17 +14,20 @@ export const categoryLabels = {
   cancelled_rejected: "Cancelled or rejected",
   evidence_review: "Requires evidence review",
 };
-export function CompletionBadge({ completion }) {
+export function CompletionBadge({ completion, requestStatus }) {
   const text = useUiTranslation();
+  const category = completion?.category;
+  const fullyProcured = isFullyProcuredRequestStatus(requestStatus) &&
+    ["awaiting_procurement", "procurement_in_progress"].includes(category);
+  const label = fullyProcured
+    ? "Fully Procured"
+    : categoryLabels[category] || "Verified completion unavailable";
   return (
     <span
       className="inline-block rounded border border-blue-100 bg-blue-50 px-2 py-1 text-xs text-blue-900"
-      title={text("Current canonical completion")}
+      title={text(fullyProcured ? "Fully Procured" : "Current canonical completion")}
     >
-      {text(
-        categoryLabels[completion?.category] ||
-          "Verified completion unavailable",
-      )}
+      {text(label)}
     </span>
   );
 }
