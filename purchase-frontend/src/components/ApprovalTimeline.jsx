@@ -150,7 +150,10 @@ const ApprovalTimeline = ({
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold capitalize ring-1 ring-inset ${className}`}
                       >
                         <Icon className="h-3.5 w-3.5" />
-                        {approval.status || uiText("Pending")}
+                        {approval.status === "Superseded" ? uiText("Superseded") : approval.status || uiText("Pending")}
+                        {approval.is_superseded && approval.status !== "Superseded" && (
+                          <span>· {uiText("Previous route")}</span>
+                        )}
                       </span>
                     </td>
                     <td className="max-w-xs px-3 py-3 text-slate-600">

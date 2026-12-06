@@ -1,4 +1,7 @@
 {
+  "Unfinished steps on the old route will stop. Matching approved decisions will carry forward.": "ستتوقف الخطوات غير المكتملة في المسار السابق، وستُنقل قرارات الموافقة المطابقة إلى المسار الجديد.",
+  "Superseded": "تم استبدال الخطوة",
+  "Previous route": "مسار الموافقة السابق",
   "This permission covers Stock requests submitted by your account.": "تشمل هذه الصلاحية طلبات المخزون التي قدمتها من حسابك.",
   "This permission allows procurement updates on Stock requests.": "تسمح هذه الصلاحية بتحديث المشتريات لطلبات المخزون.",
   "Ask your administrator to grant Update procurement on own stock requests.": "اطلب من مسؤول النظام منحك صلاحية تحديث المشتريات لطلبات المخزون الخاصة بك.",

@@ -85,3 +85,19 @@ test("Arabic labels and true empty state", async () => {
   expect(screen.getByRole("region", { name: "موافقات الطلب" })).toBeTruthy();
   expect(screen.getByText("لا توجد خطوات موافقة مسجلة.")).toBeTruthy();
 });
+
+test("keeps prior-route decisions in history and excludes old steps from pending counts", () => {
+  expect(approvalMatchesView({ status: "Pending", is_superseded: true }, "pending")).toBe(false);
+  render(
+    <RequestApprovalsReview approvals={[
+      { approval_id: 1, approver_name: "Former reviewer", status: "Superseded", is_superseded: true },
+      { approval_id: 2, approver_name: "Prior decision", status: "Approved", is_superseded: true },
+      { approval_id: 3, approver_name: "Current reviewer", status: "Pending", is_active: true },
+    ]} />,
+  );
+  expect(screen.getByText("Superseded")).toBeInTheDocument();
+  expect(screen.getByText("Previous route")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Pending 1" }));
+  expect(screen.queryByText("Former reviewer")).not.toBeInTheDocument();
+  expect(screen.getByText("Current reviewer")).toBeInTheDocument();
+});

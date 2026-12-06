@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import useUiTranslation from "../../utils/useUiTranslation";
 import { matchesSearchTokens } from "../../utils/search";
 import "./RequestApprovalsReview.css";
 const statusOf = (entry) =>
@@ -8,14 +9,15 @@ const statusOf = (entry) =>
     .toLowerCase();
 export const approvalMatchesView = (entry, view) => {
   const status = statusOf(entry);
-  if (view === "pending") return status === "pending";
+  if (view === "pending") return !entry.is_superseded && status === "pending";
   if (view === "active")
-    return status === "pending" && entry.is_active === true;
+    return !entry.is_superseded && status === "pending" && entry.is_active === true;
   if (view === "decisions") return ["approved", "rejected"].includes(status);
   return true;
 };
 export default function RequestApprovalsReview({ approvals = [] }) {
   const { t } = useTranslation();
+  const uiText = useUiTranslation();
   const tr = (key, options) => t(`requestApprovalsReview.${key}`, options);
   const [view, setView] = useState("all");
   const [query, setQuery] = useState("");
@@ -115,8 +117,11 @@ export default function RequestApprovalsReview({ approvals = [] }) {
                   <span>
                     {["pending", "approved", "rejected"].includes(status)
                       ? tr(status)
-                      : entry.status || tr("unknown")}
+                      : status === "superseded" ? uiText("Superseded") : entry.status || tr("unknown")}
                   </span>
+                  {entry.is_superseded && status !== "superseded" && (
+                    <span>{uiText("Previous route")}</span>
+                  )}
                   {approvalMatchesView(entry, "active") && (
                     <strong>{tr("activeStep")}</strong>
                   )}
