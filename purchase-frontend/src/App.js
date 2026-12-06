@@ -93,6 +93,8 @@ import ProcureToPayGoodsReceiptsPage from "./pages/ProcureToPayGoodsReceiptsPage
 import ProcureToPayInvoicesPage from "./pages/ProcureToPayInvoicesPage";
 import ProcureToPayPurchaseOrdersPage from "./pages/ProcureToPayPurchaseOrdersPage";
 import ProcureToPayMatchingPage from "./pages/ProcureToPayMatchingPage";
+import HospitalPricingPage from "./pages/HospitalPricingPage";
+import { hospitalPricingPermissions } from "./utils/hospitalPricing";
 import ProcureToPayAccountsPayablePage from "./pages/ProcureToPayAccountsPayablePage";
 import ProcureToPayPaymentsPage from "./pages/ProcureToPayPaymentsPage";
 import ProcureToPayDocumentFlowPage from "./pages/ProcureToPayDocumentFlowPage";
@@ -194,6 +196,13 @@ const ProtectedRoute = ({
   }
 
   return element;
+};
+
+const HospitalPricingRoute = () => {
+  const { user } = useAuth();
+  return hasAnyPermission(user, hospitalPricingPermissions)
+    ? <HospitalPricingPage />
+    : <Navigate to="/" replace />;
 };
 
 const FallbackRedirect = () => {
@@ -452,6 +461,10 @@ const AppRoutes = () => (
           allowedRoles={["scm", "admin", "finance", "financeapprover", "procurementspecialist"]}
         />
       }
+    />
+    <Route
+      path="/procure-to-pay/hospital-pricing"
+      element={<ProtectedRoute element={<HospitalPricingRoute />} />}
     />
     <Route
       path="/procure-to-pay/accounts-payable"

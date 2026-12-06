@@ -21,6 +21,7 @@ import { useAuth } from "../hooks/useAuth";
 import { useAccessControl } from "../hooks/useAccessControl";
 import { useTheme } from "../theme/ThemeProvider";
 import { featureRegistry } from "../config/featureRegistry";
+import { hospitalPricingPermissions } from "../utils/hospitalPricing";
 import { hasPermission } from "../utils/permissions";
 
 const Navbar = () => {
@@ -472,6 +473,12 @@ const Navbar = () => {
             t("navbar.procureToPayMatching"),
             "/procure-to-pay/matching",
             "text-amber-700",
+          ),
+          createItem(
+            hospitalPricingPermissions.some(permission => hasPermission(currentUser, permission)),
+            uiText("Hospital pricing calculator"),
+            "/procure-to-pay/hospital-pricing",
+            "text-indigo-700",
           ),
           createItem(
             canAccessProcureToPayAP,
