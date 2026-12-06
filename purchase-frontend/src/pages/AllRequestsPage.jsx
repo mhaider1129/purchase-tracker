@@ -1300,7 +1300,7 @@ const AllRequestsPage = () => {
     if (nextType === request.request_type) return;
     const confirmed = window.confirm(
       `Change request ${request.id} from ${request.request_type} to ${nextType}? ` +
-        "Its existing approvals will be removed and the correct approval workflow will restart from the first step.",
+        uiText("Unfinished steps on the old route will stop. Matching approved decisions will carry forward."),
     );
     if (!confirmed) return;
 
