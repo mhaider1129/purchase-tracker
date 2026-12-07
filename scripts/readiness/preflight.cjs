@@ -786,13 +786,14 @@ function assess({ sources, config, composeEvidence = null, source = null }) {
     sql73?.classification === "manual_recovery_migration" &&
       sql73.sha256 ===
         "58122f8c2449dd50d37eaa229d9d622faf7be4e34d56848c999aec5a38285ca2" &&
-      inv.artifacts.length === 111 &&
+      inv.artifacts.length === 112 &&
       inv.artifacts.filter(
         (r) => !r.path.startsWith("sql/operator-configuration/"),
       ).length === 105 &&
       [
         "access-model-foundation.sql",
         "access-model-role-codes.sql",
+        "legacy-item-master-permission.sql",
         "own-stock-procurement-permission.sql",
         "owner-access-administration.sql",
         "permission-administration-bootstrap.sql",
