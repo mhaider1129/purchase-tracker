@@ -1518,7 +1518,7 @@
     },
     {
       "path": "services/stockRequestCatalogService.js",
-      "sha256": "9ceaaaab7bb5712e71e7622f954978e999c62ec7e7e9a5eca744acdd78e2f254"
+      "sha256": "43014d4fd93211af1bbae0bf7469626bd3f5299a9fccc4629da522b899c81359"
     },
     {
       "path": "services/supplierAuthorizationService.js",
@@ -1853,7 +1853,7 @@
       "sha256": "8671e2d6e417f189858487def2880f0eb553909d8d253ea96a05da96ec53d9f2"
     }
   ],
-  "application_manifest_sha256": "5a7b317834ba5dc92d6630c3fa4921b9d81ccb9c36d7f353195e9bf9051decb9",
+  "application_manifest_sha256": "8d1b4b4c1b086fd6f2c039740af308896bf1b76cc99968d01da703f69ad207fa",
   "highest_manual_number": 73,
   "artifacts": [
     {

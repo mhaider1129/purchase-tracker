@@ -44,13 +44,15 @@ export default function StockRequestCatalog() {
     setEditing({
       id: item.id,
       expected_version: item.version,
+      shared: item.institute_id === null,
       ...Object.fromEntries(fields.map(([key]) => [key, item[key] ?? ''])),
     });
   };
 
   const save = async event => {
     event.preventDefault();
-    const { id, ...payload } = editing;
+    const { id, shared, ...payload } = editing;
+    if (shared && !window.confirm(text('Save this change to the shared stock catalog? It will affect future Stock Requests across institutes.'))) return;
     setSaving(true);
     setError('');
     try {
@@ -125,7 +127,7 @@ export default function StockRequestCatalog() {
                   <td className="p-2">{item.can_edit
                     ? <button type="button" className="font-semibold text-blue-700 underline disabled:opacity-50"
                       disabled={Boolean(editing) || saving} onClick={() => startEdit(item)}>{text('Edit')}</button>
-                    : <span className="text-slate-500">{item.identity_source === 'normalized' ? text('Item Hierarchy') : '—'}</span>}</td>
+                    : <span className="text-slate-500">{item.identity_source === 'normalized' ? text('Item Hierarchy') : text('Catalog editing permission required')}</span>}</td>
                 </tr>
               ))}</tbody>
             </table>
