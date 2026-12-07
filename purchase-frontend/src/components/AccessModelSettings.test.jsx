@@ -240,3 +240,28 @@ test("stale errors remove editors until a fresh review", async () => {
   ).not.toBeInTheDocument();
   expect(api.put).toHaveBeenCalledTimes(1);
 });
+
+test("explains an empty reviewed role catalogue and provides the organization and policy routes", async () => {
+  api.get.mockImplementation(async url => ({
+    data: url === "/permissions/access-model" ? directory : {
+      ...base,
+      roles: [
+        { ...roles[0], blocked_reason: "STABLE_CODE_REQUIRED" },
+        roles[2],
+      ],
+    },
+  }));
+  render(<AccessModelSettings />);
+  await select();
+
+  const form = screen.getByRole("form", { name: "Propose access role" });
+  expect(within(form).getByLabelText("Access role")).toBeDisabled();
+  expect(within(form).getByRole("button", { name: "Save role proposal" })).toBeDisabled();
+  expect(within(form).getByRole("status")).toHaveTextContent("No roles are available");
+  fireEvent.click(within(form).getByText("Why some access roles are unavailable"));
+  expect(within(form).getByText(/Requester · Stable code missing/)).toBeInTheDocument();
+  expect(within(form).getByText(/Admin · Not available within reviewed authority/)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Open organization hierarchy" })).toHaveAttribute("href", "/admin/organization");
+  expect(screen.getByRole("link", { name: "Preview approval policies" })).toHaveAttribute("href", "/admin/approval-policies");
+  expect(api.post).not.toHaveBeenCalled();
+});

@@ -140,12 +140,18 @@ export default function AccessModelSettings() {
   const selectedRole = view?.roles.find(
     (r) => String(r.id) === proposal.role_id,
   );
+  const availableRoles = view?.roles.filter(role => !role.blocked_reason) || [];
+  const unavailableRoles = view?.roles.filter(role => role.blocked_reason) || [];
+  const canEditProposal = Boolean(view?.can_propose && availableRoles.length);
   const scopeOptions =
     proposal.scope_type === "department"
       ? directory?.departments
       : directory?.warehouses;
   const validReason = (reason) =>
     reason.trim().length >= 10 && reason.trim().length <= 2000;
+  const canSaveProposal = canEditProposal && selectedRole && !selectedRole.blocked_reason &&
+    proposal.scope_type && (proposal.scope_type === "institute" || proposal.scope_id) &&
+    proposal.valid_from && proposal.valid_until && validReason(proposal.reason);
   const label = "block text-sm font-semibold";
   const input = "mt-1 w-full rounded-lg border border-slate-300 p-2";
   return (
@@ -333,6 +339,10 @@ export default function AccessModelSettings() {
                 "Positions and acting delegations remain managed in Organization hierarchy; this page does not assign approval authority.",
               )}
             </p>
+            <div className="my-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <a href="/admin/organization" className="text-blue-700 underline">{uiText("Open organization hierarchy")}</a>
+              <a href="/admin/approval-policies" className="text-blue-700 underline">{uiText("Preview approval policies")}</a>
+            </div>
             {view.positions_available ? (
               <ul>
                 {view.positions.map((p) => (
@@ -353,15 +363,7 @@ export default function AccessModelSettings() {
             aria-label={uiText("Propose access role")}
             onSubmit={(e) => {
               e.preventDefault();
-              if (
-                !view.can_propose ||
-                !validReason(proposal.reason) ||
-                !proposal.role_id ||
-                !proposal.scope_type ||
-                !proposal.valid_from ||
-                !proposal.valid_until
-              )
-                return;
+              if (saving || !canSaveProposal) return;
               save("post", "proposals", {
                 role_id: Number(proposal.role_id),
                 scope:
@@ -386,26 +388,39 @@ export default function AccessModelSettings() {
                 )}
               </p>
             ) : null}
+            {view.can_propose && availableRoles.length === 0 && (
+              <p role="status" className="rounded bg-amber-50 p-3 text-sm text-amber-900">
+                {uiText("No roles are available for proposal under your reviewed authority. Use Organization hierarchy for job positions and Approval Policies to preview request routing.")}
+              </p>
+            )}
+            {unavailableRoles.length > 0 && (
+              <details className="text-sm">
+                <summary className="cursor-pointer font-medium">{uiText("Why some access roles are unavailable")}</summary>
+                <ul className="mt-2 list-inside list-disc">
+                  {unavailableRoles.map(role => (
+                    <li key={role.id}>
+                      {role.name} · {role.blocked_reason === "STABLE_CODE_REQUIRED"
+                        ? uiText("Stable code missing")
+                        : uiText("Not available within reviewed authority")}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
             <label className={label}>
               {uiText("Access role")}
               <select
                 className={input}
                 required
                 value={proposal.role_id}
-                disabled={saving || !view.can_propose}
+                disabled={saving || !canEditProposal}
                 onChange={(e) =>
                   setProposal({ ...proposal, role_id: e.target.value })
                 }
               >
                 <option value="">{uiText("Select a role")}</option>
-                {view.roles.map((r) => (
-                  <option key={r.id} value={r.id} disabled={!!r.blocked_reason}>
-                    {r.name} · {r.code || uiText("Stable code missing")}
-                    {r.blocked_reason
-                      ? " · " +
-                        uiText("Not available within reviewed authority")
-                      : ""}
-                  </option>
+                {availableRoles.map(role => (
+                  <option key={role.id} value={role.id}>{role.name} · {role.code}</option>
                 ))}
               </select>
             </label>
@@ -427,7 +442,7 @@ export default function AccessModelSettings() {
                 className={input}
                 required
                 value={proposal.scope_type}
-                disabled={saving || !view.can_propose}
+                disabled={saving || !canEditProposal}
                 onChange={(e) =>
                   setProposal({
                     ...proposal,
@@ -449,7 +464,7 @@ export default function AccessModelSettings() {
                   className={input}
                   required
                   value={proposal.scope_id}
-                  disabled={saving}
+                  disabled={saving || !canEditProposal}
                   onChange={(e) =>
                     setProposal({ ...proposal, scope_id: e.target.value })
                   }
@@ -470,7 +485,7 @@ export default function AccessModelSettings() {
                 type="datetime-local"
                 required
                 value={proposal.valid_from}
-                disabled={saving || !view.can_propose}
+                disabled={saving || !canEditProposal}
                 onChange={(e) =>
                   setProposal({ ...proposal, valid_from: e.target.value })
                 }
@@ -483,7 +498,7 @@ export default function AccessModelSettings() {
                 type="datetime-local"
                 required
                 value={proposal.valid_until}
-                disabled={saving || !view.can_propose}
+                disabled={saving || !canEditProposal}
                 onChange={(e) =>
                   setProposal({ ...proposal, valid_until: e.target.value })
                 }
@@ -502,7 +517,7 @@ export default function AccessModelSettings() {
                 minLength={10}
                 maxLength={2000}
                 value={proposal.reason}
-                disabled={saving || !view.can_propose}
+                disabled={saving || !canEditProposal}
                 onChange={(e) =>
                   setProposal({ ...proposal, reason: e.target.value })
                 }
@@ -510,9 +525,7 @@ export default function AccessModelSettings() {
             </label>
             <button
               className="rounded bg-purple-700 px-3 py-2 text-white disabled:opacity-50"
-              disabled={
-                saving || !view.can_propose || !validReason(proposal.reason)
-              }
+              disabled={saving || !canSaveProposal}
             >
               {uiText("Save role proposal")}
             </button>

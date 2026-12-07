@@ -1,4 +1,8 @@
 {
+  "Open organization hierarchy": "افتح الهيكل التنظيمي",
+  "Preview approval policies": "معاينة سياسات الموافقات",
+  "Why some access roles are unavailable": "سبب عدم توفر بعض أدوار الوصول",
+  "No roles are available for proposal under your reviewed authority. Use Organization hierarchy for job positions and Approval Policies to preview request routing.": "لا توجد أدوار متاحة للاقتراح ضمن صلاحياتك المراجعة. استخدم الهيكل التنظيمي لتحديد المناصب الوظيفية وسياسات الموافقات لمعاينة مسارات الطلبات.",
   "Enter landed cost to calculate a price.": "أدخل التكلفة الواصلة لحساب السعر.",
   "Enter a nonnegative landed cost with up to four decimal places.": "أدخل تكلفة واصلة غير سالبة بما لا يزيد على أربع منازل عشرية.",
   "Set positive exchange and rounding values and valid markup rates.": "أدخل قيمًا موجبة لسعر الصرف والتقريب ونسب إضافة صالحة.",
