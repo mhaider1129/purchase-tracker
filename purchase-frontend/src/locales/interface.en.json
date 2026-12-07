@@ -1,4 +1,6 @@
 {
+  "Catalog editing permission required": "Catalog editing permission required",
+  "Save this change to the shared stock catalog? It will affect future Stock Requests across institutes.": "Save this change to the shared stock catalog? It will affect future Stock Requests across institutes.",
   "Stock Request Catalog": "Stock Request Catalog",
   "These items appear on the Stock Request form. Use Item Hierarchy or Stock Mapping for governed identities and units of measure.": "These items appear on the Stock Request form. Use Item Hierarchy or Stock Mapping for governed identities and units of measure.",
   "Search stock items": "Search stock items",

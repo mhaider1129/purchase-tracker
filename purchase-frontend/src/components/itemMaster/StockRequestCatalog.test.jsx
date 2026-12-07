@@ -27,3 +27,26 @@ test('loads the stock request catalog on expansion and saves the selected record
   }));
   expect(await screen.findByText('Updated fixture')).toBeInTheDocument();
 });
+
+test('saves a shared stock item only after confirming the catalog-wide change', async () => {
+  listStockRequestCatalog.mockResolvedValue({
+    items: [{ id: 1, name: 'Shared item', institute_id: null, version: null, can_edit: true }],
+    has_more: false,
+  });
+  updateStockRequestCatalogEntry.mockClear();
+  const confirm = jest.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
+  try {
+    render(<StockRequestCatalog />);
+    fireEvent.click(screen.getByText('Stock Request Catalog'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
+    const save = screen.getByRole('button', { name: 'Save stock item' });
+    fireEvent.click(save);
+    expect(updateStockRequestCatalogEntry).not.toHaveBeenCalled();
+    fireEvent.click(save);
+    await waitFor(() => expect(updateStockRequestCatalogEntry).toHaveBeenCalledWith(1, expect.objectContaining({ expected_version: null })));
+    expect(await screen.findByText('Stock item saved.')).toBeInTheDocument();
+    expect(confirm).toHaveBeenCalledTimes(2);
+  } finally {
+    confirm.mockRestore();
+  }
+});
