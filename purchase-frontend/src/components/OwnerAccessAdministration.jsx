@@ -214,6 +214,11 @@ export default function OwnerAccessAdministration() {
                   "Inherited and implicit permissions remain effective when a direct grant is removed. No role access is silently copied into direct grants.",
                 )}
               </p>
+              {view.self_edit && view.can_edit && (
+                <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+                  {uiText("Your own direct grants can be changed within the available permissions. Review and confirm each change before saving.")}
+                </p>
+              )}
               <div className="grid gap-2 md:grid-cols-2">
                 {directory.permissions.map((p) => (
                   <div key={p.code}>
