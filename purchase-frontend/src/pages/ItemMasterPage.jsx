@@ -11,6 +11,7 @@ import {
   submitItemMaster,
   updateItemMaster,
 } from '../api/itemMaster';
+import StockRequestCatalog from '../components/itemMaster/StockRequestCatalog';
 import ItemHierarchyWorkspace from '../components/itemMaster/ItemHierarchyWorkspace';
 import { useAuth } from '../hooks/useAuth';
 import { hasPermission } from '../utils/permissions';
@@ -202,6 +203,7 @@ export default function ItemMasterPage() {
     <>
       <main className="max-w-7xl mx-auto px-4 py-6 space-y-4">
         <header className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="text-2xl font-bold text-slate-900">Item Master</h1><p className="mt-1 text-sm text-slate-600">Create governed identities here. Active Generic Items are searchable in requests; legacy records remain in the historical workspace below.</p></div>{hasPermission(user,'item-master.stock-map') && <a href="/item-master/stock-mappings" className="rounded-lg border bg-white px-4 py-2 text-sm font-semibold text-blue-700">Open Stock Mapping Workspace</a>}</header>
+        {hasPermission(user, 'item-master.view') && <StockRequestCatalog />}
         <ItemHierarchyWorkspace user={user} canMaintainReferences={hasPermission(user, 'item-master.references-maintain')} />
         {hasPermission(user, 'item-master.map') && <PendingItemWorkspace user={user} />}
         <details className="rounded-xl border bg-white p-4">

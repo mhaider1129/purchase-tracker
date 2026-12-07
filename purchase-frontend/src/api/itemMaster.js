@@ -135,3 +135,13 @@ export const getLegacyCoverage = async () => {
   const { data } = await api.get('/item-master/foundation/legacy/coverage');
   return data;
 };
+
+export const listStockRequestCatalog = async (params) => {
+  const { data } = await api.get('/item-master/stock-catalog', { params });
+  return data;
+};
+
+export const updateStockRequestCatalogEntry = async (id, payload) => {
+  const { data } = await api.put(`/item-master/stock-catalog/${id}`, payload);
+  return data;
+};
