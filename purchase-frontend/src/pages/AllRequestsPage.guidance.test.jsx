@@ -136,3 +136,22 @@ test('closed exception requests show history guidance and ignore stale procureme
  expect(within(guidance).getByText(/Request closed. Open the workspace/)).toBeInTheDocument();
  expect(within(guidance).queryByText('Register procurement progress')).not.toBeInTheDocument();
 });
+
+test("keeps fully procured urgent requests in normal order with completed requests", async () => {
+  const common = { request_type: "IT Item", status: "Approved" };
+  const requests = [
+    { ...common, id: 10 },
+    { ...common, id: 11, status: "Fully Procured", is_urgent: true },
+    { ...common, id: 12, status: "Completed", is_urgent: true },
+    { ...common, id: 13, status: "Partially Procured", is_urgent: true },
+  ];
+  api.get.mockImplementation(async url => ({
+    data: url === "/requests" ? { data: requests, total: requests.length } : [],
+  }));
+
+  mount();
+  await screen.findAllByRole("link", { name: "Open Workspace" });
+  expect(screen.getAllByRole("link", { name: "Open Workspace" }).map(link => link.getAttribute("href")))
+    .toEqual(["/requests/13", "/requests/10", "/requests/11", "/requests/12"]);
+  expect(screen.getAllByText("Urgent", { exact: true })).toHaveLength(1);
+});

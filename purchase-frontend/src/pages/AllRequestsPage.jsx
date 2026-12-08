@@ -28,7 +28,7 @@ import usePersistedRequestViewMode, {
 } from "../hooks/usePersistedRequestViewMode";
 import PaginationControls from "../components/ui/PaginationControls";
 import { formatOptionalItemText, getDisplayItems } from "../utils/itemUtils";
-import { isCompletedRequestStatus } from "../utils/requestStatus";
+import { isCompletedRequestStatus, isFullyProcuredRequestStatus } from "../utils/requestStatus";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -271,6 +271,14 @@ const normalizeStatus = (status) =>
   String(status || "")
     .trim()
     .toLowerCase();
+
+const isActiveUrgentRequest = request => {
+  const status = normalizeStatus(request?.status);
+  return Boolean(request?.is_urgent) &&
+    !isCompletedRequestStatus(status) &&
+    !isFullyProcuredRequestStatus(status) &&
+    !["rejected", "cancelled", "canceled", "closed"].includes(status);
+};
 
 const isPostApprovalStatus = (status) => {
   const normalized = normalizeStatus(status);
@@ -555,19 +563,11 @@ const AllRequestsPage = () => {
         const fetchedRequests = Array.isArray(res?.data?.data)
           ? [...res.data.data]
           : [];
-        const isCompletedOrRejected = (req) => {
-          const normalizedStatus = normalizeStatus(req?.status);
-          return (
-            isCompletedRequestStatus(normalizedStatus) ||
-            normalizedStatus === "rejected"
-          );
-        };
-
         const urgentPinnedRequests = [];
         const regularRequests = [];
 
         fetchedRequests.forEach((req) => {
-          if (req?.is_urgent && !isCompletedOrRejected(req)) {
+          if (isActiveUrgentRequest(req)) {
             urgentPinnedRequests.push(req);
           } else {
             regularRequests.push(req);
@@ -622,7 +622,7 @@ const AllRequestsPage = () => {
         const nextSummary = summaryRequests.reduce(
           (acc, req) => {
             const normalizedStatus = normalizeStatus(req?.status);
-            if (req?.is_urgent) acc.urgent += 1;
+            if (isActiveUrgentRequest(req)) acc.urgent += 1;
             if (normalizedStatus === "approved") acc.approved += 1;
             if (isCompletedRequestStatus(normalizedStatus)) acc.completed += 1;
             if (!finalizedStatuses.includes(normalizedStatus)) acc.pending += 1;
@@ -1762,7 +1762,7 @@ const AllRequestsPage = () => {
           <div className="space-y-4">
             {requests.map((request) => {
               const step = getCurrentStep(request);
-              const isUrgent = Boolean(request?.is_urgent);
+              const isUrgent = isActiveUrgentRequest(request);
               const cardClasses = isUrgent
                 ? "request-card--urgent"
                 : "";
@@ -1772,7 +1772,7 @@ const AllRequestsPage = () => {
               const isCommunicationExpanded =
                 expandedCommunicationId === request.id;
               const showDirectPurchaseSection =
-                canDocumentDirectPurchase && isUrgent;
+                canDocumentDirectPurchase && Boolean(request.is_urgent);
               const isDirectPurchaseExpanded =
                 expandedDirectCommId === request.id;
               const statusLabel = request.status || step;
@@ -2231,7 +2231,7 @@ const AllRequestsPage = () => {
                       <ApprovalTimeline
                         approvals={approvalsMap[request.id]}
                         isLoading={loadingApprovalsId === request.id}
-                        isUrgent={Boolean(request?.is_urgent)}
+                        isUrgent={isUrgent}
                       />
                     </div>
                   )}
