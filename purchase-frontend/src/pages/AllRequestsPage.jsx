@@ -31,7 +31,6 @@ import { formatOptionalItemText, getDisplayItems } from "../utils/itemUtils";
 import { isCompletedRequestStatus, isFullyProcuredRequestStatus } from "../utils/requestStatus";
 import {
   AlertTriangle,
-  CheckCircle2,
   ChevronDown,
   Download,
   Filter,
@@ -39,7 +38,6 @@ import {
   RefreshCw,
   Search,
   SlidersHorizontal,
-  Timer,
   X,
 } from "lucide-react";
 
@@ -334,12 +332,7 @@ const AllRequestsPage = () => {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalRequests, setTotalRequests] = useState(0);
-  const [summaryCounts, setSummaryCounts] = useState({
-    urgent: 0,
-    approved: 0,
-    pending: 0,
-    completed: 0,
-  });
+  const [statusSummary, setStatusSummary] = useState([]);
   const [loadingExport, setLoadingExport] = useState(false);
   const [remindingApproverIds, setRemindingApproverIds] = useState(
     () => new Set(),
@@ -441,39 +434,28 @@ const AllRequestsPage = () => {
   }, [department, departments]);
 
   const requestSummary = useMemo(() => {
-    return [
-      {
-        label: uiText("Total requests"),
-        value: totalRequests,
-        icon: ListChecks,
-        tone: "blue",
-      },
-      {
-        label: uiText("Urgent requests"),
-        value: summaryCounts.urgent,
-        icon: AlertTriangle,
-        tone: "red",
-      },
-      {
-        label: uiText("Approved"),
-        value: summaryCounts.approved,
-        icon: CheckCircle2,
-        tone: "emerald",
-      },
-      {
-        label: uiText("Pending"),
-        value: summaryCounts.pending,
-        icon: Timer,
-        tone: "amber",
-      },
-      {
-        label: uiText("Completed"),
-        value: summaryCounts.completed,
-        icon: CheckCircle2,
-        tone: "violet",
-      },
-    ];
-  }, [summaryCounts, totalRequests, uiText]);
+    const counts = new Map([
+      ["pending", 0],
+      ["approved", 0],
+      ["completed", 0],
+    ]);
+    let urgent = 0;
+    for (const row of statusSummary) {
+      let status = normalizeStatus(row.status).replaceAll("_", " ") || "unknown status";
+      if (isCompletedRequestStatus(status)) status = "completed";
+      if (status === "canceled") status = "cancelled";
+      counts.set(status, (counts.get(status) || 0) + row.count);
+      urgent += row.urgent;
+    }
+    return {
+      urgent,
+      statuses: [...counts].map(([status, value]) => ({
+        status,
+        label: status.replace(/\b\w/g, (letter) => letter.toUpperCase()),
+        value,
+      })),
+    };
+  }, [statusSummary]);
   const activeFilterCount = useMemo(
     () =>
       Object.entries(appliedFilters).filter(
@@ -555,6 +537,7 @@ const AllRequestsPage = () => {
             section_id: appliedFilters.section,
             assigned_to: appliedFilters.assignedUser,
             central_supply_status: appliedFilters.centralSupplyStatus,
+            include_status_summary: true,
             page: targetPage,
             limit,
           },
@@ -585,52 +568,7 @@ const AllRequestsPage = () => {
         setTotalRequests(total);
         setTotalPages(Math.ceil(total / limit));
 
-        const summaryRes = await axios.get("/requests", {
-          params: {
-            filter: appliedFilters.filter,
-            sort: appliedFilters.sort,
-            request_type: appliedFilters.requestType,
-            request_domain: appliedFilters.requestDomain,
-            search: appliedFilters.search,
-            request_id: appliedFilters.requestId.trim() || undefined,
-            maintenance_ref_number:
-              appliedFilters.maintenanceRefNumber.trim() || undefined,
-            current_step: appliedFilters.currentStep || undefined,
-            from_date: appliedFilters.fromDate,
-            to_date: appliedFilters.toDate,
-            status: appliedFilters.status,
-            department_id: appliedFilters.department,
-            section_id: appliedFilters.section,
-            assigned_to: appliedFilters.assignedUser,
-            central_supply_status: appliedFilters.centralSupplyStatus,
-            page: 1,
-            limit: Math.max(total, limit),
-          },
-        });
-
-        const summaryRequests = Array.isArray(summaryRes?.data?.data)
-          ? summaryRes.data.data
-          : [];
-        const finalizedStatuses = [
-          "approved",
-          "rejected",
-          "completed",
-          "received",
-          "available in stock",
-          "cancelled",
-        ];
-        const nextSummary = summaryRequests.reduce(
-          (acc, req) => {
-            const normalizedStatus = normalizeStatus(req?.status);
-            if (isActiveUrgentRequest(req)) acc.urgent += 1;
-            if (normalizedStatus === "approved") acc.approved += 1;
-            if (isCompletedRequestStatus(normalizedStatus)) acc.completed += 1;
-            if (!finalizedStatuses.includes(normalizedStatus)) acc.pending += 1;
-            return acc;
-          },
-          { urgent: 0, approved: 0, pending: 0, completed: 0 },
-        );
-        setSummaryCounts(nextSummary);
+        setStatusSummary(res.data?.status_summary ?? []);
       } catch (err) {
         console.error(err);
         alert("❌ Failed to fetch requests.");
@@ -1360,13 +1298,6 @@ const AllRequestsPage = () => {
     "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
   const filterLabelClass =
     "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500";
-  const summaryToneClasses = {
-    blue: "bg-blue-50 text-blue-700 ring-blue-100",
-    red: "bg-red-50 text-red-700 ring-red-100",
-    emerald: "bg-emerald-50 text-emerald-700 ring-emerald-100",
-    amber: "bg-amber-50 text-amber-700 ring-amber-100",
-    violet: "bg-violet-50 text-violet-700 ring-violet-100",
-  };
 
   return (
     <div className="min-h-screen bg-slate-50/70 px-4 py-6 sm:px-6 lg:px-8">
@@ -1400,32 +1331,36 @@ const AllRequestsPage = () => {
         </section>
 
         <section
-          className="workspace-kpi-grid mb-6 grid grid-cols-2 gap-3 lg:grid-cols-5"
+          className="mb-6"
           aria-label={uiText("Request overview")}
         >
-          {requestSummary.map((item) => {
-            const SummaryIcon = item.icon;
-            return (
-              <Card
-                key={uiText(item.label)}
-                className="group flex min-h-[112px] items-center justify-between overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    {uiText(item.label)}
-                  </p>
-                  <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
-                    {item.value.toLocaleString()}
-                  </p>
-                </div>
-                <span
-                  className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ring-1 ${summaryToneClasses[item.tone]}`}
-                >
-                  <SummaryIcon size={21} aria-hidden="true" />
-                </span>
+          <div className="mb-3 grid grid-cols-2 gap-3">
+            <Card>
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-600">
+                <ListChecks size={18} aria-hidden="true" />
+                {uiText("Total requests")}
+              </div>
+              <p className="mt-1 text-3xl font-bold text-slate-900">{totalRequests.toLocaleString()}</p>
+            </Card>
+            <Card>
+              <div className="flex items-center gap-2 text-sm font-semibold text-red-700">
+                <AlertTriangle size={18} aria-hidden="true" />
+                {uiText("Urgent requests")}
+              </div>
+              <p className="mt-1 text-3xl font-bold text-slate-900">{requestSummary.urgent.toLocaleString()}</p>
+              <p className="text-xs text-slate-500">{uiText("Included in the status counts below")}</p>
+            </Card>
+          </div>
+
+          <h2 className="mb-2 text-sm font-semibold text-slate-700">{uiText("Requests by status")}</h2>
+          <dl className="workspace-kpi-grid grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {requestSummary.statuses.map(({ status, label, value }) => (
+              <Card key={status}>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">{uiText(label)}</dt>
+                <dd className="mt-1 text-2xl font-bold text-slate-900">{value.toLocaleString()}</dd>
               </Card>
-            );
-          })}
+            ))}
+          </dl>
         </section>
 
         <WorkspaceSectionNav sections={[{ id: 'all-filters', label: 'filters' }, { id: 'all-results', label: 'requestResults' }]} />

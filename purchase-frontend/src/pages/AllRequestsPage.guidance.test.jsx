@@ -155,3 +155,39 @@ test("keeps fully procured urgent requests in normal order with completed reques
     .toEqual(["/requests/13", "/requests/10", "/requests/11", "/requests/12"]);
   expect(screen.getAllByText("Urgent", { exact: true })).toHaveLength(1);
 });
+
+test("accounts for every matching request using status totals across pages", async () => {
+  api.get.mockImplementation((url) => Promise.resolve({
+    data: url === "/requests" ? {
+      data: [],
+      total: 1450,
+      status_summary: [
+        { status: "approved", count: 264, urgent: 10 },
+        { status: "pending", count: 250, urgent: 4 },
+        { status: "completed", count: 800, urgent: 0 },
+        { status: "available_in_stock", count: 50, urgent: 0 },
+        { status: "rejected", count: 48, urgent: 0 },
+        { status: "canceled", count: 18, urgent: 0 },
+        { status: "closed", count: 15, urgent: 0 },
+        { status: "fully_procured", count: 4, urgent: 0 },
+        { status: null, count: 1, urgent: 0 },
+      ],
+    } : [],
+  }));
+  mount();
+  const overview = within(screen.getByRole("region", { name: "Request overview" }));
+  await overview.findByText("1,450");
+  expect(overview.getAllByRole("definition").reduce(
+    (total, cell) => total + Number(cell.textContent.replace(/,/g, "")), 0,
+  )).toBe(1450);
+  expect(overview.getAllByRole("term").map(term => term.textContent)).toEqual([
+    "Pending", "Approved", "Completed", "Rejected", "Cancelled", "Closed", "Fully Procured", "Unknown Status",
+  ]);
+  expect(overview.getAllByRole("definition").map(cell => cell.textContent)).toEqual([
+    "250", "264", "850", "48", "18", "15", "4", "1",
+  ]);
+  expect(overview.getByText("14")).toBeInTheDocument();
+  expect(api.get.mock.calls.filter(([url]) => url === "/requests")).toEqual([
+    ["/requests", { params: expect.objectContaining({ include_status_summary: true, limit: 10 }) }],
+  ]);
+});
