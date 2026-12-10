@@ -1,3 +1,4 @@
+import ContractWordDocuments from '../components/ContractWordDocuments';
 import useUiTranslation from "../utils/useUiTranslation";
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import saveAs from 'file-saver';
@@ -321,6 +322,7 @@ const ContractsPage = () => {
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
 
   const [formState, setFormState] = useState(initialFormState);
+  const [wordEdits, setWordEdits] = useState({});
   const [editingId, setEditingId] = useState(null);
   const [viewingContract, setViewingContract] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -750,6 +752,7 @@ const ContractsPage = () => {
 
   const resetForm = () => {
     setFormState(initialFormState);
+    setWordEdits({});
     setEditingId(null);
     setViewingContract(null);
     setFormError('');
@@ -758,6 +761,7 @@ const ContractsPage = () => {
   const cancelEditing = () => {
     setEditingId(null);
     setFormState(initialFormState);
+    setWordEdits({});
     setFormError('');
   };
 
@@ -765,6 +769,7 @@ const ContractsPage = () => {
     setViewingContract(contract);
     setEditingId(null);
     setFormState(initialFormState);
+    setWordEdits({});
   };
 
   useEffect(() => {
@@ -780,6 +785,7 @@ const ContractsPage = () => {
         const { data } = await api.get(`/contracts/${routeContractId}`);
         if (isMounted) {
           handleSelectContract(data);
+          if (location.state?.showWordDrafts) setDetailTab('word_drafts');
         }
       } catch (err) {
         console.error('Failed to load contract for editing', err);
@@ -797,7 +803,7 @@ const ContractsPage = () => {
     return () => {
       isMounted = false;
     };
-  }, [isEditPage, routeContractId]);
+  }, [isEditPage, routeContractId, location.state?.showWordDrafts]);
 
   const fetchContractPayments = useCallback(async (contractId) => {
     if (!contractId) {
@@ -1221,11 +1227,15 @@ const ContractsPage = () => {
         await api.patch(`/contracts/${editingId}`, payload);
         setSuccessMessage('Contract updated successfully.');
       } else {
+        if (!payload.is_historical_contract && ['purchasing', 'leasing'].includes(payload.contract_type)) {
+          payload.word_draft = { version: 1, type: payload.contract_type, edits: wordEdits[payload.contract_type] || {} };
+        }
         const { data: newContract } = await api.post('/contracts', payload);
         setSuccessMessage('Contract created successfully.');
-        handleSelectContract(newContract);
+        resetForm();
+        navigate(`/contracts/${newContract.id}/edit`, { state: { showWordDrafts: true } });
       }
-      resetForm();
+      if (editingId) resetForm();
       await fetchContracts();
       await refreshSuppliers();
     } catch (err) {
@@ -2040,6 +2050,7 @@ const ContractsPage = () => {
                       setViewingContract(null);
                       setEditingId(null);
                       setFormState(initialFormState);
+                      setWordEdits({});
                       navigate('/contracts/new');
                     }}
                     className="inline-flex items-center justify-center gap-2 rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
@@ -2697,12 +2708,15 @@ const ContractsPage = () => {
             {(editingId || viewingContract) && (
               <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-900">
                 <div className="mb-4 flex flex-wrap gap-2">
-                  {['documents', 'obligations', 'renewals', 'financials', 'items', 'approvals', 'consumption', 'risk', 'ai_summary'].map((tab) => (
+                  {['word_drafts', 'documents', 'obligations', 'renewals', 'financials', 'items', 'approvals', 'consumption', 'risk', 'ai_summary'].map((tab) => (
                     <button key={tab} type="button" onClick={() => setDetailTab(tab)} className={`rounded px-3 py-1 text-sm ${detailTab === tab ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'}`}>
-                      {tab === 'documents' ? uiText("Documents") : tab === 'obligations' ? 'Obligations' : tab === 'renewals' ? 'Renewals' : tab === 'financials' ? 'Financials' : tab === 'items' ? 'Items / Price Catalog' : tab === 'approvals' ? uiText("Approvals") : tab === 'consumption' ? 'Consumption' : tab === 'ai_summary' ? 'AI Summary' : 'Risk & Compliance'}
+                      {tab === 'word_drafts' ? 'Word drafts & SLA' : tab === 'documents' ? uiText("Documents") : tab === 'obligations' ? 'Obligations' : tab === 'renewals' ? 'Renewals' : tab === 'financials' ? 'Financials' : tab === 'items' ? 'Items / Price Catalog' : tab === 'approvals' ? uiText("Approvals") : tab === 'consumption' ? 'Consumption' : tab === 'ai_summary' ? 'AI Summary' : 'Risk & Compliance'}
                     </button>
                   ))}
                 </div>
+                {detailTab === 'word_drafts' && viewingContract && (
+                  <ContractWordDocuments key={viewingContract.id} contract={viewingContract} />
+                )}
                 {detailTab === 'documents' && <>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Required Documents Checklist</h3>
                 <div className="mt-4 space-y-4">
@@ -2886,6 +2900,14 @@ const ContractsPage = () => {
               </div>
               <ContractForm
                 formState={formState}
+                wordEdits={wordEdits[formState.contract_type] || {}}
+                onWordEdit={(index, value, original) => setWordEdits(previous => {
+                  const type = formState.contract_type;
+                  const edits = { ...previous[type] };
+                  if (value === original) delete edits[index];
+                  else edits[index] = value;
+                  return { ...previous, [type]: edits };
+                })}
                 handleInputChange={handleInputChange}
                 handleSubmit={handleSubmit}
                 saving={saving}

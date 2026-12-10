@@ -1,3 +1,4 @@
+import ContractWordEditor from './ContractWordEditor';
 import useUiTranslation from "../utils/useUiTranslation";
 import React from "react";
 import { Building2, Check, CircleDollarSign, FileText, Landmark, Users } from "lucide-react";
@@ -5,6 +6,8 @@ import AmountInput from "./ui/AmountInput";
 
 const ContractForm = ({
   formState,
+  wordEdits,
+  onWordEdit,
   handleInputChange,
   handleSubmit,
   saving,
@@ -319,6 +322,7 @@ const ContractForm = ({
           <select
             id="contract_type"
             name="contract_type"
+            disabled={Boolean(editingId)}
             value={formState.contract_type}
             onChange={handleInputChange}
             className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
@@ -328,6 +332,10 @@ const ContractForm = ({
             <option value="other">{uiText("Other")}</option>
           </select>
         </div>
+        {onWordEdit && !editingId && !formState.is_historical_contract &&
+          ['purchasing', 'leasing'].includes(formState.contract_type) && (
+            <ContractWordEditor type={formState.contract_type} edits={wordEdits} onChange={onWordEdit} disabled={saving} />
+          )}
         <div>
           <label
             className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-200"
