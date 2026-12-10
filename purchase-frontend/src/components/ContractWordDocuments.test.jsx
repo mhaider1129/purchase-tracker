@@ -14,7 +14,8 @@ jest.mock('./ContractWordEditor', () => props => (
 ));
 
 test('saves SLA edits on the selected contract and exports the saved Word draft', async () => {
-  api.get.mockResolvedValue({ data: [] });
+  const savedContract = { id: 52, reference_number: 'L-52', scope_summary: 'Saved scope' };
+  api.get.mockResolvedValueOnce({ data: [] }).mockResolvedValueOnce({ data: savedContract });
   api.post.mockResolvedValue({ data: { id: 701 } });
   render(<ContractWordDocuments contract={{ id: 52, contract_type: 'leasing', reference_number: 'L-52' }} />);
 
@@ -31,5 +32,15 @@ test('saves SLA edits on the selected contract and exports the saved Word draft'
   });
 
   fireEvent.click(screen.getByRole('button', { name: 'Download SLA for printing' }));
-  await waitFor(() => expect(downloadWordDraft).toHaveBeenCalledWith('sla', { 2: '24 ساعة' }, 'L-52'));
+  await waitFor(() => expect(downloadWordDraft).toHaveBeenCalledWith('sla', { 2: '24 ساعة' }, 'L-52', savedContract));
+});
+
+test('prints directly from the latest saved form without creating a Word draft', async () => {
+  const savedContract = { id: 24, contract_type: 'purchasing', title: 'Updated title', reference_number: 'P-24' };
+  api.get.mockResolvedValueOnce({ data: [] }).mockResolvedValueOnce({ data: savedContract });
+  render(<ContractWordDocuments contract={{ ...savedContract, title: 'Previously loaded title' }} />);
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Download contract for printing' }));
+
+  await waitFor(() => expect(downloadWordDraft).toHaveBeenCalledWith('purchasing', {}, 'P-24', savedContract));
 });

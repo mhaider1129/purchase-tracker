@@ -1,4 +1,3 @@
-import ContractWordEditor from './ContractWordEditor';
 import useUiTranslation from "../utils/useUiTranslation";
 import React from "react";
 import { Building2, Check, CircleDollarSign, FileText, Landmark, Users } from "lucide-react";
@@ -6,8 +5,6 @@ import AmountInput from "./ui/AmountInput";
 
 const ContractForm = ({
   formState,
-  wordEdits,
-  onWordEdit,
   handleInputChange,
   handleSubmit,
   saving,
@@ -332,10 +329,11 @@ const ContractForm = ({
             <option value="other">{uiText("Other")}</option>
           </select>
         </div>
-        {onWordEdit && !editingId && !formState.is_historical_contract &&
-          ['purchasing', 'leasing'].includes(formState.contract_type) && (
-            <ContractWordEditor type={formState.contract_type} edits={wordEdits} onChange={onWordEdit} disabled={saving} />
-          )}
+        {['purchasing', 'leasing'].includes(formState.contract_type) && (
+          <p className="text-sm text-slate-600 sm:col-span-2 dark:text-slate-300">
+            Saved contract details and terms populate the printable contract under Word drafts &amp; SLA.
+          </p>
+        )}
         <div>
           <label
             className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-200"

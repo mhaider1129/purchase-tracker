@@ -322,7 +322,6 @@ const ContractsPage = () => {
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
 
   const [formState, setFormState] = useState(initialFormState);
-  const [wordEdits, setWordEdits] = useState({});
   const [editingId, setEditingId] = useState(null);
   const [viewingContract, setViewingContract] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -752,7 +751,6 @@ const ContractsPage = () => {
 
   const resetForm = () => {
     setFormState(initialFormState);
-    setWordEdits({});
     setEditingId(null);
     setViewingContract(null);
     setFormError('');
@@ -761,7 +759,6 @@ const ContractsPage = () => {
   const cancelEditing = () => {
     setEditingId(null);
     setFormState(initialFormState);
-    setWordEdits({});
     setFormError('');
   };
 
@@ -769,7 +766,6 @@ const ContractsPage = () => {
     setViewingContract(contract);
     setEditingId(null);
     setFormState(initialFormState);
-    setWordEdits({});
   };
 
   useEffect(() => {
@@ -1227,9 +1223,6 @@ const ContractsPage = () => {
         await api.patch(`/contracts/${editingId}`, payload);
         setSuccessMessage('Contract updated successfully.');
       } else {
-        if (!payload.is_historical_contract && ['purchasing', 'leasing'].includes(payload.contract_type)) {
-          payload.word_draft = { version: 1, type: payload.contract_type, edits: wordEdits[payload.contract_type] || {} };
-        }
         const { data: newContract } = await api.post('/contracts', payload);
         setSuccessMessage('Contract created successfully.');
         resetForm();
@@ -2050,7 +2043,6 @@ const ContractsPage = () => {
                       setViewingContract(null);
                       setEditingId(null);
                       setFormState(initialFormState);
-                      setWordEdits({});
                       navigate('/contracts/new');
                     }}
                     className="inline-flex items-center justify-center gap-2 rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
@@ -2900,14 +2892,6 @@ const ContractsPage = () => {
               </div>
               <ContractForm
                 formState={formState}
-                wordEdits={wordEdits[formState.contract_type] || {}}
-                onWordEdit={(index, value, original) => setWordEdits(previous => {
-                  const type = formState.contract_type;
-                  const edits = { ...previous[type] };
-                  if (value === original) delete edits[index];
-                  else edits[index] = value;
-                  return { ...previous, [type]: edits };
-                })}
                 handleInputChange={handleInputChange}
                 handleSubmit={handleSubmit}
                 saving={saving}

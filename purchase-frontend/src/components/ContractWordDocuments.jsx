@@ -38,20 +38,20 @@ export default function ContractWordDocuments({ contract }) {
   const readOnly = contract.status === 'archived';
   return (
     <section className="space-y-3" aria-label="Word drafts">
-      <p className="text-sm">Download the Word file and open it in Word to print or save as PDF.</p>
-      {(mainDraft || (hasMaster && !readOnly)) && (
+      <p className="text-sm">The print version uses your saved contract form. Open the downloaded document in Word to print or save as PDF.</p>
+      {(mainDraft || hasMaster) && (
         <LinkedWordDraft url={url} document={mainDraft} type={mainDraft?.draft.type || contract.contract_type}
-          title={masterContractDraftTitle} reference={contract.reference_number || String(contract.id)} readOnly={readOnly} />
+          title={masterContractDraftTitle} contract={contract} readOnly={readOnly} />
       )}
       {(sla || !readOnly) && (
         <LinkedWordDraft url={url} document={sla} type="sla" title={wordTemplateTitles.sla}
-          reference={contract.reference_number || String(contract.id)} readOnly={readOnly} />
+          contract={contract} readOnly={readOnly} />
       )}
     </section>
   );
 }
 
-function LinkedWordDraft({ url, document, type, title, reference, readOnly }) {
+function LinkedWordDraft({ url, document, type, title, contract, readOnly }) {
   const [id, setId] = useState(document?.id);
   const [edits, setEdits] = useState(document?.draft.edits || {});
   const [busy, setBusy] = useState(false);
@@ -84,7 +84,8 @@ function LinkedWordDraft({ url, document, type, title, reference, readOnly }) {
     setBusy(true);
     setError('');
     try {
-      await downloadWordDraft(type, savedEdits, reference);
+      const { data: savedContract } = await api.get(`/contracts/${contract.id}`);
+      await downloadWordDraft(type, savedEdits, savedContract.reference_number || String(contract.id), savedContract);
     } catch {
       setError('Could not prepare the Word document.');
     } finally {
@@ -94,7 +95,7 @@ function LinkedWordDraft({ url, document, type, title, reference, readOnly }) {
 
   return (
     <div className="space-y-2">
-      <ContractWordEditor type={type} edits={edits} disabled={busy || readOnly} onChange={(index, value, original) => {
+      {(type === 'sla' || id) && <ContractWordEditor type={type} edits={edits} disabled={busy || readOnly} onChange={(index, value, original) => {
         setMessage('');
         setEdits(previous => {
           const next = { ...previous };
@@ -102,15 +103,15 @@ function LinkedWordDraft({ url, document, type, title, reference, readOnly }) {
           else next[index] = value;
           return next;
         });
-      }} />
+      }} />}
       <div className="flex flex-wrap items-center gap-2">
-        {!readOnly && (
+        {!readOnly && (type === 'sla' || id) && (
           <button type="button" className="rounded bg-blue-700 px-3 py-2 text-sm text-white disabled:opacity-60"
             disabled={busy || (id && edits === savedEdits)} onClick={save}>
             {id ? (type === 'sla' ? 'Save SLA changes' : 'Save contract draft changes') : (type === 'sla' ? 'Create linked SLA' : 'Save contract draft')}
           </button>
         )}
-        {id && (
+        {(id || type !== 'sla') && (
           <button type="button" className="rounded border border-slate-300 px-3 py-2 text-sm"
             disabled={busy || edits !== savedEdits} onClick={download}>
             {type === 'sla' ? 'Download SLA for printing' : 'Download contract for printing'}
