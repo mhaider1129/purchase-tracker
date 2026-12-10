@@ -1,3 +1,4 @@
+import ContractWordDocuments from '../components/ContractWordDocuments';
 import useUiTranslation from "../utils/useUiTranslation";
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import saveAs from 'file-saver';
@@ -780,6 +781,7 @@ const ContractsPage = () => {
         const { data } = await api.get(`/contracts/${routeContractId}`);
         if (isMounted) {
           handleSelectContract(data);
+          if (location.state?.showWordDrafts) setDetailTab('word_drafts');
         }
       } catch (err) {
         console.error('Failed to load contract for editing', err);
@@ -797,7 +799,7 @@ const ContractsPage = () => {
     return () => {
       isMounted = false;
     };
-  }, [isEditPage, routeContractId]);
+  }, [isEditPage, routeContractId, location.state?.showWordDrafts]);
 
   const fetchContractPayments = useCallback(async (contractId) => {
     if (!contractId) {
@@ -1223,9 +1225,10 @@ const ContractsPage = () => {
       } else {
         const { data: newContract } = await api.post('/contracts', payload);
         setSuccessMessage('Contract created successfully.');
-        handleSelectContract(newContract);
+        resetForm();
+        navigate(`/contracts/${newContract.id}/edit`, { state: { showWordDrafts: true } });
       }
-      resetForm();
+      if (editingId) resetForm();
       await fetchContracts();
       await refreshSuppliers();
     } catch (err) {
@@ -2697,12 +2700,15 @@ const ContractsPage = () => {
             {(editingId || viewingContract) && (
               <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-900">
                 <div className="mb-4 flex flex-wrap gap-2">
-                  {['documents', 'obligations', 'renewals', 'financials', 'items', 'approvals', 'consumption', 'risk', 'ai_summary'].map((tab) => (
+                  {['word_drafts', 'documents', 'obligations', 'renewals', 'financials', 'items', 'approvals', 'consumption', 'risk', 'ai_summary'].map((tab) => (
                     <button key={tab} type="button" onClick={() => setDetailTab(tab)} className={`rounded px-3 py-1 text-sm ${detailTab === tab ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'}`}>
-                      {tab === 'documents' ? uiText("Documents") : tab === 'obligations' ? 'Obligations' : tab === 'renewals' ? 'Renewals' : tab === 'financials' ? 'Financials' : tab === 'items' ? 'Items / Price Catalog' : tab === 'approvals' ? uiText("Approvals") : tab === 'consumption' ? 'Consumption' : tab === 'ai_summary' ? 'AI Summary' : 'Risk & Compliance'}
+                      {tab === 'word_drafts' ? 'Word drafts & SLA' : tab === 'documents' ? uiText("Documents") : tab === 'obligations' ? 'Obligations' : tab === 'renewals' ? 'Renewals' : tab === 'financials' ? 'Financials' : tab === 'items' ? 'Items / Price Catalog' : tab === 'approvals' ? uiText("Approvals") : tab === 'consumption' ? 'Consumption' : tab === 'ai_summary' ? 'AI Summary' : 'Risk & Compliance'}
                     </button>
                   ))}
                 </div>
+                {detailTab === 'word_drafts' && viewingContract && (
+                  <ContractWordDocuments key={viewingContract.id} contract={viewingContract} />
+                )}
                 {detailTab === 'documents' && <>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Required Documents Checklist</h3>
                 <div className="mt-4 space-y-4">

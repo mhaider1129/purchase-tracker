@@ -98,7 +98,7 @@
     },
     {
       "path": "controllers/contractsController.js",
-      "sha256": "35a9165774f6a726d1bc3b0948b3e691e3192d8ce4f9323909a3485a561c7e3f"
+      "sha256": "e7986df263717e6bd2add58e2b469641c27517835f256efb7cc6fafad81bdf77"
     },
     {
       "path": "controllers/custodyController.js",
@@ -702,7 +702,7 @@
     },
     {
       "path": "routes/contracts.js",
-      "sha256": "0dcc7a8acfcee972c05a0766d36c1ed7fc309ea351c08c7fc733e0036a6d17ae"
+      "sha256": "d042704ca7c992d5f2c0ef771721b667a298dbaa1d55e971cf88f08fcdc1a84b"
     },
     {
       "path": "routes/custody.js",
@@ -1853,7 +1853,7 @@
       "sha256": "8671e2d6e417f189858487def2880f0eb553909d8d253ea96a05da96ec53d9f2"
     }
   ],
-  "application_manifest_sha256": "9b4a69551d3708a48563af6ae3cdf6ef559cecf7b23d0cc45a89165b49135da0",
+  "application_manifest_sha256": "01144ad4d1fdc099b91cba41663dbd4925330a4b74beaee42357a60591713591",
   "highest_manual_number": 73,
   "artifacts": [
     {

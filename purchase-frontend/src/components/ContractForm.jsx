@@ -319,6 +319,7 @@ const ContractForm = ({
           <select
             id="contract_type"
             name="contract_type"
+            disabled={Boolean(editingId)}
             value={formState.contract_type}
             onChange={handleInputChange}
             className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
@@ -328,6 +329,11 @@ const ContractForm = ({
             <option value="other">{uiText("Other")}</option>
           </select>
         </div>
+        {['purchasing', 'leasing'].includes(formState.contract_type) && (
+          <p className="text-sm text-slate-600 sm:col-span-2 dark:text-slate-300">
+            Saved contract details and terms populate the printable contract under Word drafts &amp; SLA.
+          </p>
+        )}
         <div>
           <label
             className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-200"
