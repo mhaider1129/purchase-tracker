@@ -837,7 +837,7 @@ esac
   }
 });
 
-test("DB-01 recognizes only the seven approved manual configuration additions and never authorizes activation", () => {
+test("DB-01 recognizes only the eight approved manual configuration additions and never authorizes activation", () => {
   const file = "purchase-backend/database/releases/migration-inventory.json";
   assert.equal(control(audit(), "DB-01").result, "PASS");
   for (const change of [
@@ -872,6 +872,7 @@ test("DB-01 recognizes only the seven approved manual configuration additions an
       "legacy-item-master-permission.sql",
       "own-stock-procurement-permission.sql",
       "owner-access-administration.sql",
+      "preapproval-stock-procurement-permission.sql",
     ].flatMap((name) => [
       (v) => {
         v.artifacts.find((r) => r.path.endsWith(name)).classification =
