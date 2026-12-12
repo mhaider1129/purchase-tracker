@@ -15,25 +15,24 @@ const data = {
     { id: 4, name: "Section nurse", role: "Requester" },
     {
       id: 5,
-      name: "Warehouse receiver",
-      role: "WarehouseKeeper",
-      warehouse_id: 8,
+      name: "Department receiver",
+      role: "Requester",
+      department_id: 1,
     },
     {
       id: 6,
-      name: "Other warehouse keeper",
-      role: "WarehouseKeeper",
-      warehouse_id: 9,
+      name: "Other department staff",
+      role: "Requester",
+      department_id: 2,
     },
   ],
-  warehouses: [{ id: 8, name: "Surgical warehouse" }],
   settings: [],
 };
 beforeEach(() => {
   jest.resetAllMocks();
   api.settings.mockResolvedValue(data);
 });
-test("Management configures eligible surgical departments, nursing responsibility and the actual warehouse receiver", async () => {
+test("Management configures eligible surgical departments, nursing responsibility and the department receiver", async () => {
   api.saveSettings.mockImplementation(async (input) => ({
     ...data,
     settings: [{ ...input, row_version: 1 }],
@@ -45,16 +44,14 @@ test("Management configures eligible surgical departments, nursing responsibilit
   fireEvent.change(screen.getByLabelText("Responsible department nurse"), {
     target: { value: "3" },
   });
-  fireEvent.change(screen.getByLabelText("Receiving warehouse"), {
-    target: { value: "8" },
-  });
+  expect(screen.queryByLabelText("Receiving warehouse")).not.toBeInTheDocument();
   expect(
-    within(screen.getByLabelText("Responsible warehouse receiver")).queryByRole(
+    within(screen.getByLabelText("Department receiver")).queryByRole(
       "option",
-      { name: "Other warehouse keeper · WarehouseKeeper" },
+      { name: "Other department staff · Requester" },
     ),
   ).not.toBeInTheDocument();
-  fireEvent.change(screen.getByLabelText("Responsible warehouse receiver"), {
+  fireEvent.change(screen.getByLabelText("Department receiver"), {
     target: { value: "5" },
   });
   fireEvent.click(screen.getByText("Add section nurse override"));
@@ -73,7 +70,6 @@ test("Management configures eligible surgical departments, nursing responsibilit
     expect.objectContaining({
       department_id: "1",
       nurse_id: "3",
-      warehouse_id: "8",
       receiver_id: "5",
       section_nurses: [{ section_id: "10", nurse_id: "4" }],
       is_enabled: true,
@@ -89,6 +85,8 @@ test("a stale settings save preserves the draft and exposes the conflict instead
   fireEvent.change(await screen.findByLabelText("Surgical department"), {
     target: { value: "1" },
   });
+  fireEvent.change(screen.getByLabelText("Responsible department nurse"), { target: { value: "3" } });
+  fireEvent.change(screen.getByLabelText("Department receiver"), { target: { value: "5" } });
   fireEvent.change(screen.getByLabelText("Setup change reason"), {
     target: { value: "Keep my reason" },
   });
