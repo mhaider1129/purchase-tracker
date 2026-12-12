@@ -1,5 +1,5 @@
 const reporting=require('../../services/procurementReportingService');
-const {effectiveRequestStatusSql,assignedRequestSql,assignedProcurementScopeSql,assignedHistoryStatusSql,assignedCancelledStatusSql}=require('../../services/requestFulfillmentSql');
+const {effectiveRequestStatusSql,fullyPurchasedRequestSql,assignedRequestSql,assignedProcurementScopeSql,assignedHistoryStatusSql,assignedCancelledStatusSql}=require('../../services/requestFulfillmentSql');
 const pool = require('../../config/db');
 const createHttpError = require('../../utils/httpError');
 
@@ -37,7 +37,8 @@ const getCompletedAssignedRequests = async (req, res, next) => {
               assigned_scope.completed_item_count,
               assigned_scope.latest_completed_at,
               COALESCE(r.assigned_to, 0) <> $1 AS is_split_assignment,
-              assigned_scope.finalized AS assigned_procurement_finalized
+              assigned_scope.finalized AS assigned_procurement_finalized,
+              ${fullyPurchasedRequestSql('r')} AS fully_procured
        FROM requests r
        LEFT JOIN projects p ON r.project_id = p.id
        LEFT JOIN users u ON r.requester_id = u.id

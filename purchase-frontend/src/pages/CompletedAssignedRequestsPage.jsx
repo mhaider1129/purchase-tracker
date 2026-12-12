@@ -1,4 +1,4 @@
-import {CompletionBadge} from '../components/CompletionReportingSummary';
+import { isCompletedRequestStatus, isFullyProcuredRequestStatus } from "../utils/requestStatus";
 import useUiTranslation from "../utils/useUiTranslation";
 // src/pages/CompletedAssignedRequestsPage.jsx
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -8,6 +8,18 @@ import useRequestAttachments from "../hooks/useRequestAttachments";
 import { printRequest } from "../api/requests";
 import { getRequesterDisplay } from "../utils/requester";
 import { Archive, FileText, RotateCcw, Search, Settings2 } from "lucide-react";
+
+function procurementHistoryLabel(request) {
+  if (request.fully_procured ?? isFullyProcuredRequestStatus(request.status)) return "Fully Procured";
+  if (request.assigned_procurement_finalized) return "Procurement finalized";
+
+  const status = request.status?.trim().toLowerCase();
+  if (status === "closed") return "Closed";
+  if (status === "received") return "Received";
+  if (status === "completed") return "Completed";
+  if (isCompletedRequestStatus(status)) return "Available in Stock";
+  return "Procurement history";
+}
 
 const PRINT_TRANSLATIONS = {
   en: {
@@ -883,11 +895,9 @@ const CompletedAssignedRequestsPage = () => {
               const requesterDisplay = getRequesterDisplay(req);
               return (
                 <article key={req.id} className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm transition hover:border-blue-200">
-                  {req.assigned_procurement_finalized ? (
-                    <span className="inline-block rounded border border-blue-100 bg-blue-50 px-2 py-1 text-xs text-blue-900">
-                      {uiText("Procurement finalized")}
-                    </span>
-                  ) : <CompletionBadge completion={req.completion} requestStatus={req.status} />}
+                  <span className="inline-block rounded border border-blue-100 bg-blue-50 px-2 py-1 text-xs text-blue-900">
+                    {uiText(procurementHistoryLabel(req))}
+                  </span>
                   <header className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-3 flex-wrap">

@@ -242,7 +242,7 @@
     },
     {
       "path": "controllers/requests/procurementHistoryController.js",
-      "sha256": "8f0bc8618666942fe36c4cdffbe765d88b8d33448cf4c7c5c43a93ce085aebc9"
+      "sha256": "0c03bfad02abcedc611bcfe272cc2aecf26f0d07b9eb81d628ce5a3c30836d2c"
     },
     {
       "path": "controllers/requests/procurementItemEventsController.js",
@@ -1853,7 +1853,7 @@
       "sha256": "8671e2d6e417f189858487def2880f0eb553909d8d253ea96a05da96ec53d9f2"
     }
   ],
-  "application_manifest_sha256": "18f155860480e880d2c26d925e2d9c2c9fddb203ecebffed4a899a644e04fa13",
+  "application_manifest_sha256": "a9ab379378f33ad519a42c210f9353ee206554cea39e2a66c873e9196fe0e8c0",
   "highest_manual_number": 73,
   "artifacts": [
     {

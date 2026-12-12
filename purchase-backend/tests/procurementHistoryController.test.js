@@ -54,10 +54,11 @@ describe('procurementHistoryController.getCompletedAssignedRequests', () => {
     pool.query.mockResolvedValueOnce({ rows: [] });
     await getCompletedAssignedRequests({ query: {}, user: { id: 7, institute_id: 1 } }, buildRes(), jest.fn());
     const [sql] = pool.query.mock.calls[0];
-    const { assignedProcurementScopeSql } = require('../services/requestFulfillmentSql');
+    const { assignedProcurementScopeSql, fullyPurchasedRequestSql } = require('../services/requestFulfillmentSql');
     expect(sql).toContain(assignedProcurementScopeSql('r', '$1'));
     expect(sql).toContain('OR assigned_scope.finalized)');
     expect(sql).not.toContain('OR COALESCE(assigned_scope.completed_item_count, 0) > 0');
     expect(sql).toContain('assigned_scope.finalized AS assigned_procurement_finalized');
+    expect(sql).toContain(`${fullyPurchasedRequestSql('r')} AS fully_procured`);
   });
 });
