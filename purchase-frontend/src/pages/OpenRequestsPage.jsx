@@ -6,6 +6,7 @@ import {
   sortTrackedRequests,
 } from '../utils/openRequestTracking';
 import { matchesSearchTokens } from '../utils/search';
+import { isCompletedRequestStatus, requestMatchesStatusFilter, summarizeRequestStatuses } from '../utils/requestStatus';
 import WorkspaceSectionNav from '../components/workspaces/WorkspaceSectionNav';
 import WorkspaceTableScroll from '../components/workspaces/WorkspaceTableScroll';
 import './OperationalWorkspaces.css';
@@ -46,6 +47,9 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+
+const isFinalizedStatus = status =>
+  isCompletedRequestStatus(status) || ['approved', 'rejected', 'cancelled'].includes(status?.trim().toLowerCase());
 
 const ITEMS_PER_PAGE = 10;
 
@@ -109,7 +113,7 @@ const OpenRequestsPage = () => {
   const [requests, setRequests] = useState([]);
   const [search, setSearch] = useState('');
   const [requestType, setRequestType] = useState('all');
-  const [statusFilter, setStatusFilter] = useState('all');
+  const [statusFilter, setStatusFilter] = useState('open');
   const [sortOrder, setSortOrder] = useState('newest');
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
@@ -199,36 +203,19 @@ const OpenRequestsPage = () => {
     toDate,
   ]);
 
-  const statusCounts = useMemo(() => {
-    return requests.reduce((acc, req) => {
-      const key = (req.status || '').toLowerCase();
-      if (!key) {
-        return acc;
-      }
-
-      acc[key] = (acc[key] || 0) + 1;
-      return acc;
-    }, {});
-  }, [requests]);
+  const statusCounts = useMemo(() => summarizeRequestStatuses(requests), [requests]);
 
   const statusCards = useMemo(() => {
-    const finalizedStatuses = [
-      'approved',
-      'rejected',
-      'completed',
-      'received',
-      'cancelled',
-    ];
     const pendingCount = requests.reduce((count, req) => {
       const status = (req?.status || '').toLowerCase();
-      return finalizedStatuses.includes(status) ? count : count + 1;
+      return isFinalizedStatus(status) ? count : count + 1;
     }, 0);
 
     return [
       {
         key: 'total',
         label: tr('cards.total'),
-        count: requests.length,
+        count: requests.length - statusCounts.completed,
         isTotal: true,
       },
       {
@@ -267,27 +254,19 @@ const OpenRequestsPage = () => {
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
-    const normalizedStatus =
-      statusFilter === 'all' ? '' : statusFilter.toLowerCase();
     const normalizedType =
       requestType === 'all' ? '' : requestType.toLowerCase();
 
-    const finalizedStatuses = [
-      'completed',
-      'received',
-      'approved',
-      'rejected',
-      'cancelled',
-    ];
 
     return requests.filter((req) => {
       const status = (req.status || '').toLowerCase();
       const type = (req.request_type || '').toLowerCase();
-      const matchesStatus = !normalizedStatus
-        ? true
-        : normalizedStatus === 'pending'
-          ? !finalizedStatuses.includes(status)
-          : status === normalizedStatus;
+      const isCompleted = isCompletedRequestStatus(status);
+      const matchesStatus = statusFilter === 'open'
+        ? !isCompleted
+        : statusFilter === 'pending'
+          ? !isFinalizedStatus(status)
+          : requestMatchesStatusFilter(status, statusFilter);
       const matchesType = !normalizedType || type === normalizedType;
 
       const matchesSearch = matchesSearchTokens(term, [
@@ -314,7 +293,7 @@ const OpenRequestsPage = () => {
   const activeFilterCount = [
     search.trim(),
     requestType !== 'all',
-    statusFilter !== 'all',
+    statusFilter !== 'open',
     fromDate,
     toDate,
   ].filter(Boolean).length;
@@ -322,7 +301,7 @@ const OpenRequestsPage = () => {
   const clearFilters = () => {
     setSearch('');
     setRequestType('all');
-    setStatusFilter('all');
+    setStatusFilter('open');
     setSortOrder('newest');
     setFromDate('');
     setToDate('');
@@ -338,7 +317,7 @@ const OpenRequestsPage = () => {
     if (!req.status)
       return tr('stageUnknown', { defaultValue: 'Status unavailable' });
 
-    if (['approved', 'rejected', 'completed'].includes(normalizedStatus)) {
+    if (isCompletedRequestStatus(normalizedStatus) || ['approved', 'rejected'].includes(normalizedStatus)) {
       return tr('stageFinalized', { status: req.status });
     }
 
@@ -420,16 +399,7 @@ const OpenRequestsPage = () => {
   }, []);
 
   const canEditRequest = useCallback((req) => {
-    const normalizedStatus = (req?.status || '').toLowerCase();
-    const approvalsStarted = Boolean(req?.has_approval_activity);
-    const finalizedStatuses = [
-      'approved',
-      'rejected',
-      'completed',
-      'received',
-      'cancelled',
-    ];
-    return !approvalsStarted && !finalizedStatuses.includes(normalizedStatus);
+    return !req?.has_approval_activity && !isFinalizedStatus(req?.status);
   }, []);
 
   const prepareEditableItems = useCallback((rawItems = []) => {
@@ -622,7 +592,7 @@ const OpenRequestsPage = () => {
       return;
     }
 
-    setStatusFilter((prev) => (prev === value ? 'all' : value));
+    setStatusFilter((prev) => (prev === value ? 'open' : value));
   };
 
   const renderApprovalButtonText = (requestId) =>
@@ -664,6 +634,11 @@ const OpenRequestsPage = () => {
     );
 
     if (targetIndex === -1) {
+      if (statusFilter === 'open' && requests.some(req =>
+        String(req.id) === rawFocusId && isCompletedRequestStatus(req.status)
+      )) {
+        setStatusFilter('completed');
+      }
       setFocusedRequestId(null);
       return;
     }
@@ -699,7 +674,9 @@ const OpenRequestsPage = () => {
     location.key,
     openRequestDetails,
     searchParams,
+    requests,
     sorted,
+    statusFilter,
   ]);
 
   return (
@@ -938,7 +915,7 @@ const OpenRequestsPage = () => {
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
               >
-                <option value="all">{tr('filters.allStatuses')}</option>
+                <option value="open">{tr('filters.openStatuses')}</option>
                 {statusCards
                   .filter(({ isTotal }) => !isTotal)
                   .map(({ key, label }) => (

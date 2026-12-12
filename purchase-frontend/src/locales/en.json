@@ -2253,6 +2253,7 @@
       "type": "Request Type",
       "allTypes": "All Types",
       "status": "Status",
+      "openStatuses": "Open requests",
       "allStatuses": "All Statuses",
       "sort": "Sort By",
       "clear": "Clear Filters"
@@ -2262,7 +2263,7 @@
       "oldest": "Oldest first"
     },
     "cards": {
-      "total": "Total Requests"
+      "total": "Open Requests"
     },
     "statuses": {
       "completed": "Completed",
