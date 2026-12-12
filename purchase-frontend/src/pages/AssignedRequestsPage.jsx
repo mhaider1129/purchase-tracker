@@ -1475,7 +1475,7 @@ const AssignedRequestsPage = () => {
                     className={`h-1.5 ${isUrgent ? "bg-rose-500" : completionState.canComplete ? "bg-emerald-500" : "bg-blue-600"}`}
                     aria-hidden="true"
                   />
-                  <CompletionBadge completion={request.completion} />
+                  <CompletionBadge completion={request.completion} requestStatus={request.status} />
                   <div className="p-5 sm:p-6">
                     <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                       <div className="min-w-0 flex-1">

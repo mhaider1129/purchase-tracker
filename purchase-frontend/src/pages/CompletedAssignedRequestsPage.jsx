@@ -207,7 +207,7 @@ const CompletedAssignedRequestsPage = () => {
       }
 
       if (dateFilter !== "all") {
-        const completedAt = new Date(req.completed_at);
+        const completedAt = new Date(req.latest_completed_at || req.completed_at || "");
         if (Number.isNaN(completedAt.getTime())) {
           return false;
         }
@@ -880,19 +880,14 @@ const CompletedAssignedRequestsPage = () => {
         ) : (
           <div className="space-y-4">
             {filteredRequests.map((req) => {
-              const isUrgent = Boolean(req?.is_urgent);
               const requesterDisplay = getRequesterDisplay(req);
-              const articleClasses = [
-                "rounded-lg border border-gray-200 bg-white p-5 shadow-sm transition hover:border-blue-200",
-                isUrgent
-                  ? "border-red-300 hover:border-red-300 ring-1 ring-red-200/70 bg-red-50/70"
-                  : "",
-              ]
-                .filter(Boolean)
-                .join(" ");
               return (
-                <article key={req.id} className={articleClasses}>
-                  <CompletionBadge completion={req.completion}/>
+                <article key={req.id} className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm transition hover:border-blue-200">
+                  {req.assigned_procurement_finalized ? (
+                    <span className="inline-block rounded border border-blue-100 bg-blue-50 px-2 py-1 text-xs text-blue-900">
+                      {uiText("Procurement finalized")}
+                    </span>
+                  ) : <CompletionBadge completion={req.completion} requestStatus={req.status} />}
                   <header className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-3 flex-wrap">
@@ -903,15 +898,9 @@ const CompletedAssignedRequestsPage = () => {
                             {req.request_type}
                           </span>
                         )}
-                        {isUrgent && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-red-100 text-red-700 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide">
-                            <span
-                              className="block h-2 w-2 rounded-full bg-red-500"
-                              aria-hidden="true"
-                            />{uiText("Urgent")}</span>
-                        )}
+
                       </div>
-                      <p className="text-sm text-gray-500 mt-1">{uiText("Completed")}{" "}{formatDateTime(req.completed_at)}
+                      <p className="text-sm text-gray-500 mt-1">{uiText("Completed")}{" "}{formatDateTime(req.latest_completed_at || req.completed_at)}
                       </p>
                     </div>
                     <div className="text-sm text-gray-500">

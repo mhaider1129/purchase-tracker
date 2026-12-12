@@ -218,7 +218,7 @@
     },
     {
       "path": "controllers/requests/fetchRequestsController.js",
-      "sha256": "e431c1c913e14d7b26c2ccf8767271f585fad86e3f8659c88b16a213bb178188"
+      "sha256": "7bdd64d4bcb1fbd642e6ccbd04a1b28e0e9b342e857b9f041b5e459686e6499d"
     },
     {
       "path": "controllers/requests/generateRfxController.js",
@@ -242,7 +242,7 @@
     },
     {
       "path": "controllers/requests/procurementHistoryController.js",
-      "sha256": "2d5290fa0e9bfc98097ed144bd1a75b5912fdc129c40702f94d0720a93a73945"
+      "sha256": "8f0bc8618666942fe36c4cdffbe765d88b8d33448cf4c7c5c43a93ce085aebc9"
     },
     {
       "path": "controllers/requests/procurementItemEventsController.js",
@@ -1434,7 +1434,7 @@
     },
     {
       "path": "services/requestFulfillmentSql.js",
-      "sha256": "425fd00ff31cd39a263d7f584dbd352b273885f2444f69598e22209bb1a06f41"
+      "sha256": "384bbd212e599b9433269ce29efb5787b916de5d25b9bf783a416f9cf0f42275"
     },
     {
       "path": "services/requestItemResolutionService.js",
@@ -1853,7 +1853,7 @@
       "sha256": "8671e2d6e417f189858487def2880f0eb553909d8d253ea96a05da96ec53d9f2"
     }
   ],
-  "application_manifest_sha256": "01144ad4d1fdc099b91cba41663dbd4925330a4b74beaee42357a60591713591",
+  "application_manifest_sha256": "18f155860480e880d2c26d925e2d9c2c9fddb203ecebffed4a899a644e04fa13",
   "highest_manual_number": 73,
   "artifacts": [
     {
