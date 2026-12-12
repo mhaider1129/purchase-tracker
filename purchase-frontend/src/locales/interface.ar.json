@@ -1006,6 +1006,8 @@
   "Monthly figures use request creation cohorts in UTC. Historical archive rates are not fulfillment rates.": "تعتمد الأرقام الشهرية على مجموعات إنشاء الطلبات بتوقيت UTC. نسب الأرشيف التاريخي لا تمثل نسب تلبية الاحتياج.",
   "Awaiting approval": "بانتظار الموافقة",
   "Awaiting procurement": "بانتظار الشراء",
+  "Procurement history": "سجل الشراء",
+  "Procurement finalized": "تم إنهاء إجراءات الشراء",
   "Procurement in progress": "الشراء قيد التنفيذ",
   "Awaiting delivery": "بانتظار التسليم",
   "Partially received": "تم الاستلام جزئياً",

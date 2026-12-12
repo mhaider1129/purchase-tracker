@@ -1006,6 +1006,8 @@
   "Monthly figures use request creation cohorts in UTC. Historical archive rates are not fulfillment rates.": "Monthly figures use request creation cohorts in UTC. Historical archive rates are not fulfillment rates.",
   "Awaiting approval": "Awaiting approval",
   "Awaiting procurement": "Awaiting procurement",
+  "Procurement history": "Procurement history",
+  "Procurement finalized": "Procurement finalized",
   "Procurement in progress": "Procurement in progress",
   "Awaiting delivery": "Awaiting delivery",
   "Partially received": "Partially received",
