@@ -5,16 +5,11 @@ const empty = {
   department_id: "",
   is_enabled: true,
   nurse_id: "",
-  warehouse_id: "",
   receiver_id: "",
   row_version: 0,
   section_nurses: [],
 };
 const box = "block w-full rounded border p-2";
-const role = (u) =>
-  String(u.role || "")
-    .toLowerCase()
-    .replace(/[\s_]/g, "");
 export default function SurgicalConsignmentSettings() {
   const uiText = useUiTranslation();
   const [data, setData] = useState(null),
@@ -47,7 +42,6 @@ export default function SurgicalConsignmentSettings() {
             ...setting,
             department_id: String(id),
             nurse_id: String(setting.nurse_id || ""),
-            warehouse_id: String(setting.warehouse_id || ""),
             receiver_id: String(setting.receiver_id || ""),
           }
         : { ...empty, department_id: id },
@@ -70,7 +64,6 @@ export default function SurgicalConsignmentSettings() {
         ...setting,
         department_id: String(setting.department_id),
         nurse_id: String(setting.nurse_id || ""),
-        warehouse_id: String(setting.warehouse_id || ""),
         receiver_id: String(setting.receiver_id || ""),
       });
       setReason("");
@@ -101,10 +94,10 @@ export default function SurgicalConsignmentSettings() {
     sections = (data.sections || []).filter(
       (s) => String(s.department_id) === form.department_id,
     ),
-    receivers = users.filter(
-      (u) =>
-        String(u.warehouse_id) === form.warehouse_id &&
-        ["warehousekeeper", "warehousemanager"].includes(role(u)),
+    receivers = users.filter(u =>
+      String(u.department_id) === form.department_id &&
+      String(u.id) !== form.nurse_id &&
+      !form.section_nurses.some(section => String(section.nurse_id) === String(u.id)),
     );
   const choices = (list) =>
     list.map((u) => (
@@ -118,7 +111,7 @@ export default function SurgicalConsignmentSettings() {
       <h2 className="text-xl font-semibold">Surgical consignment setup</h2>
       <p>
         Enable only the departments where surgery is performed. Surgeons see
-        this limited list. Set the responsible nurse and receiving warehouse
+        this limited list. Set the responsible nurse and department receiver
         once; staff and authorization are assigned automatically.
       </p>
       <p className="text-sm text-slate-600">
@@ -214,42 +207,20 @@ export default function SurgicalConsignmentSettings() {
           </select>
         </label>
         <label className="block">
-          Receiving warehouse
+          Department receiver
           <select
             required={form.is_enabled}
             disabled={busy || !data.configured}
             className={box}
-            value={form.warehouse_id}
-            onChange={(e) =>
-              setForm({
-                ...form,
-                warehouse_id: e.target.value,
-                receiver_id: "",
-              })
-            }
-          >
-            <option value="">Choose receiving warehouse</option>
-            {choices(data.warehouses)}
-          </select>
-        </label>
-        <label className="block">
-          Responsible warehouse receiver
-          <select
-            disabled={busy || !data.configured || !form.warehouse_id}
-            className={box}
             value={form.receiver_id}
             onChange={(e) => setForm({ ...form, receiver_id: e.target.value })}
           >
-            <option value="">
-              Resolve automatically from warehouse responsibility
-            </option>
+            <option value="">Choose department receiver</option>
             {choices(receivers)}
           </select>
         </label>
         <p className="text-sm text-slate-500">
-          Only active warehouse managers/keepers assigned to this warehouse are
-          eligible. If more than one is assigned, select the responsible
-          receiver here; surgeons never select it.
+          Choose an active staff member in this department who can record deliveries and returns and sign separately from the nurse.
         </p>
         <details className="rounded border p-3">
           <summary>Section-specific responsible nurses (optional)</summary>

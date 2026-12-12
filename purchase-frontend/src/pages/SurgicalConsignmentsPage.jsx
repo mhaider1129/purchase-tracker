@@ -728,11 +728,10 @@ export default function SurgicalConsignmentsPage() {
                       {[
                         ["surgeon", "Surgeon"],
                         ["nurse", "Responsible nurse"],
-                        ["receiver", "Warehouse receiver"],
+                        ["receiver", "Department receiver"],
                         ["manager", "Department HOD"],
                         ["cmo", "CMO"],
                         ["scm", "SCM"],
-                        ["warehouse", "Receiving warehouse"],
                       ].map(([field, title]) => (
                         <div key={field}>
                           <dt>{title}</dt>
