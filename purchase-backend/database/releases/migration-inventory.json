@@ -246,11 +246,11 @@
     },
     {
       "path": "controllers/requests/procurementItemEventsController.js",
-      "sha256": "03aadd4dbd1410ae6cde03c2e6ec86ea56023ea421fd97cd36256297e825d460"
+      "sha256": "eff658ac2246d140d073b6ba7ce797e0ecf7af0840ae79e8b3f12356422a0fdf"
     },
     {
       "path": "controllers/requests/requestWorkspaceController.js",
-      "sha256": "6838e6f5fa64684eba2de3cb67f1f2361302e39bf22a018c9236553d2fa77bae"
+      "sha256": "3e4bdfa1193bed102bb6ec23e2097b9e0a8a8199e08fd91239628f4ed307d466"
     },
     {
       "path": "controllers/requests/saveRequestAttachments.js",
@@ -1218,7 +1218,7 @@
     },
     {
       "path": "services/ownStockProcurementPolicy.js",
-      "sha256": "4ce52c0ce0bf5d507d73c9b9445536ef8606fdd63f44c17fa41c67da846c66e5"
+      "sha256": "8ad6025e4264be6dd7896ad5e84b9945064a8faf2088948efd7130292555e18c"
     },
     {
       "path": "services/ownerAdministrationService.js",
@@ -1853,7 +1853,7 @@
       "sha256": "8671e2d6e417f189858487def2880f0eb553909d8d253ea96a05da96ec53d9f2"
     }
   ],
-  "application_manifest_sha256": "a9ab379378f33ad519a42c210f9353ee206554cea39e2a66c873e9196fe0e8c0",
+  "application_manifest_sha256": "93201273e2e1dda5510e6a7f0a8eca8ad4a6602ea3220814c1145ff0483378d9",
   "highest_manual_number": 73,
   "artifacts": [
     {
@@ -3011,6 +3011,17 @@
       "classification": "manual_configuration_migration",
       "sha256": "3f5a1468760dbf00e44f18f7f99d241076dd8dac69e4ff603985684d3a3567fd",
       "bytes": 1518,
+      "execution_evidence": "UNVERIFIED",
+      "ddl_statements": 0,
+      "header": "-- MANUAL DATABASE MIGRATION REQUIRED. Add catalog metadata only; no grants.\nBEGIN;\nSET LOCAL lock_timeout='3s';\nLOCK TABLE public.permissions IN SHARE ROW EXCLUSIVE MODE;\nDO $sequence$ DECLARE sequence_name text; last_used bigint; maximum_id bigint; BEGIN\n  sequence_name := pg_get_serial_sequence('public.permissions','id');",
+      "note": "Optional access configuration only; never enter an automatic release plan or claim historical execution."
+    },
+    {
+      "path": "sql/operator-configuration/preapproval-stock-procurement-permission.sql",
+      "id": null,
+      "classification": "manual_configuration_migration",
+      "sha256": "30a37e03095795fea8edf32c93eb09a2f43edca16b20affa34a484b8fe1d55ec",
+      "bytes": 1576,
       "execution_evidence": "UNVERIFIED",
       "ddl_statements": 0,
       "header": "-- MANUAL DATABASE MIGRATION REQUIRED. Add catalog metadata only; no grants.\nBEGIN;\nSET LOCAL lock_timeout='3s';\nLOCK TABLE public.permissions IN SHARE ROW EXCLUSIVE MODE;\nDO $sequence$ DECLARE sequence_name text; last_used bigint; maximum_id bigint; BEGIN\n  sequence_name := pg_get_serial_sequence('public.permissions','id');",
